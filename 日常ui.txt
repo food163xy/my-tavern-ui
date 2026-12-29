@@ -2523,20 +2523,22 @@ async function doXinmoChallenge() {
     if (!data.stat_data.敌人) data.stat_data.敌人 = {};
     data.stat_data.敌人[xinmoKey] = {
       基础信息: {
+        ...JSON.parse(JSON.stringify(p.基础信息 || {})),
         姓名: xinmoKey,
-        性别: p.基础信息?.性别 || '男',
         称号: '幻影映像',
-        等级: p.基础信息?.等级 || 1,
       },
       核心状态: {
-        血量: { 当前: p.核心状态?.血量?.上限 || 100, 上限: p.核心状态?.血量?.上限 || 100 },
-        内力: { 当前: p.核心状态?.内力?.上限 || 100, 上限: p.核心状态?.内力?.上限 || 100 },
+        血量: { 当前: Number(p.核心状态?.血量?.上限 ?? p.核心状态?.血量?.当前 ?? 100), 上限: Number(p.核心状态?.血量?.上限 ?? 100) },
+        内力: { 当前: Number(p.核心状态?.内力?.上限 ?? p.核心状态?.内力?.当前 ?? 100), 上限: Number(p.核心状态?.内力?.上限 ?? 100) },
+        体力: { 当前: Number(p.核心状态?.体力?.上限 ?? p.核心状态?.体力?.当前 ?? 100), 上限: Number(p.核心状态?.体力?.上限 ?? 100) },
+        护盾: { 当前: Number(p.核心状态?.护盾?.上限 ?? p.核心状态?.护盾?.当前 ?? 0), 上限: Number(p.核心状态?.护盾?.上限 ?? 0) },
         状态列表: [],
       },
       属性: { ...(p.属性 || {}) },
-      基本功: { ...(p.基本功加点?.基本功 || {}) },
+      基本功加点: JSON.parse(JSON.stringify(p.基本功加点 || { 点数: 0, 基本功: {} })),
       领悟功法: [...(p.领悟功法 || [])],
       主运内功: p.主运内功 || '',
+      装备: JSON.parse(JSON.stringify(p.装备 || {})),
     };
     await Mvu.replaceMvuData(data, { type: 'message', message_id: aiMsgId });
     localStorage.setItem(`wx_${chatId}_心魔_${gameDate}`, '1');
@@ -2551,9 +2553,14 @@ async function doXinmoChallenge() {
 // ── 星界回廊 ──
 let _lyOverlay = null;
 function _getJueXuePool() {
-  const lib = window.parent.WX_GET_ALL_KUNGFU?.() || {};
-  const valid = new Set(['战技','法术','被动技能','职业能力','种族能力','生活技能','普通','内功','轻功','绝学']);
-  return Object.keys(lib).filter(name => lib[name] && (valid.has(lib[name].类别) || lib[name].名字));
+  let lib = {};
+  try { lib = window.parent.WX_GET_ALL_ABILITIES?.() || window.parent.WX_GET_ALL_KUNGFU?.() || {}; } catch (_) {}
+  const learned = new Set(Array.isArray(_state?.玩家?.领悟功法) ? _state.玩家.领悟功法 : []);
+  const valid = new Set(['战技','法术','职业能力','种族能力','被动技能']);
+  return Object.entries(lib).filter(([name, item]) => {
+    const category = typeof item === 'string' ? item : item?.类别;
+    return !!item && valid.has(category) && !learned.has(name) && (typeof item !== 'object' || item?.可抽取 !== false);
+  }).map(([name]) => name);
 }
 function _getLyPrize(chatId) {
   const pool = _getJueXuePool();
@@ -2565,10 +2572,8 @@ function _getLyPrize(chatId) {
   return selected;
 }
 function _getStarterAbility() {
-  const lib = window.parent.WX_GET_ALL_KUNGFU?.() || {};
-  const entries = Object.entries(lib);
-  const preferred = entries.find(([,item]) => ['法术','战技','种族能力','职业能力'].includes(item?.类别));
-  return preferred?.[0] || entries[0]?.[0] || '';
+  const pool = _getJueXuePool();
+  return pool.find(name => ['法术','战技','种族能力','职业能力'].includes((window.parent.WX_GET_ABILITY?.(name)||{}).类别)) || pool[0] || '';
 }
 function _getLyProb(chatId) {
   return parseFloat(localStorage.getItem(`wx_${chatId}_梦境概率`)) || 1;
@@ -3422,7 +3427,7 @@ function buildKungfuPanel(charKey,char){
   const normal=learned.map(name=>{
     const d=_abilityMeta(name),cat=d.类别||'战技',opened=_expandedKungfu[charKey]?.[name]||false,isFocused=name===focused;
     const canUse=!!(d.影响状态&&d.影响状态.名称&&d.影响状态.名称!=='无');
-    const range=d.作用范围||d.目标范围||'未注明',mana=d.魔力消耗??d.消耗魔力??d.魔力消耗??0;
+    const _effect=d.效果类型||d.效果||'',_rawRange=d.作用范围||d.目标范围||d.目标类型||d.目标||'',range=_rawRange&&_rawRange!=='未注明'?_rawRange:(['治疗','护盾','净化','增益','魔力恢复','体力恢复'].includes(_effect)?'我方单体':(_effect==='被动'?'仅自身':'敌方单体')),mana=d.魔力消耗??d.消耗魔力??d.内力消耗??d.消耗内力??0;
     const cooldown=Array.isArray(d.冷却)?d.冷却[0]:(d.冷却回合??0),req=d.职业要求||d.种族要求||d.专精要求||d.基本功要求||{};
     const boosts=d.属性增幅||d.基本功和属性增幅||{};
     return `<div class="wx-kungfu-item" data-kungfu="${name}" data-key="${charKey}"><div class="wx-kungfu-item-head"><div class="wx-kungfu-item-name">${name}${isFocused?'<span style="font-size:9px;color:var(--jade-l);margin-left:6px;border:1px solid var(--jade-glow);padding:1px 6px;border-radius:3px">当前专注</span>':''}</div><span class="wx-kungfu-cat">${cat}</span></div>

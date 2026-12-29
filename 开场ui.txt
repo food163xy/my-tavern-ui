@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>艾瑟兰异界物语 · 角色创建</title>
+<meta name="description" content="Aetherland Chronicles — 在群界交汇后的艾瑟兰大陆，选择你的种族、职业与命运。">
+<style>
+:root{
+  --void:hsl(224,28%,5%);--deep:hsl(222,25%,8%);--surface:hsl(221,22%,11%);--surface2:hsl(220,20%,15%);
+  --gold:hsl(42,62%,57%);--gold-bright:hsl(45,78%,72%);--gold-dim:hsl(40,38%,38%);--gold-glow:hsla(42,72%,55%,.18);
+  --crimson:hsl(350,48%,43%);--jade:hsl(157,38%,43%);--azure:hsl(207,48%,57%);--violet:hsl(267,38%,62%);
+  --text:hsl(39,35%,88%);--text-soft:hsla(39,30%,86%,.65);--text-dim:hsla(39,25%,85%,.38);
+  --border:hsla(42,58%,58%,.18);--border-hover:hsla(42,72%,72%,.48);--glass:hsla(40,22%,90%,.035);
+  --font-body:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  --font-display:"Cinzel","Times New Roman",serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);--radius:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:var(--void);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.65;position:relative;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}button{color:inherit}
+#particle-canvas,.ambient-glow,.noise-overlay{position:fixed;inset:0;pointer-events:none;z-index:0}
+#particle-canvas{opacity:.42}.ambient-glow{background:radial-gradient(ellipse 60% 50% at 12% 12%,hsla(207,55%,30%,.13),transparent 70%),radial-gradient(ellipse 50% 60% at 90% 85%,hsla(157,42%,25%,.1),transparent 70%),radial-gradient(ellipse 45% 45% at 50% 50%,hsla(42,60%,25%,.075),transparent 75%)}
+.noise-overlay{opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:5px}::-webkit-scrollbar-track{background:transparent}
+#app{position:relative;z-index:1;width:100%;height:100vh;max-width:1040px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.header-bar{padding:16px 28px 12px;display:flex;flex-direction:column;align-items:center;position:relative}
+.header-bar:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--azure),var(--gold),var(--jade),transparent)}
+.header-bar:after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.title-lockup{text-align:center}.title-main{font-family:var(--font-display),var(--font-body);font-size:clamp(25px,4vw,40px);font-weight:600;letter-spacing:.22em;color:var(--gold-bright);text-shadow:0 0 30px hsla(42,72%,55%,.3)}
+.title-sub{font-family:var(--font-display);font-size:9px;letter-spacing:.45em;color:var(--text-dim);margin-top:1px;text-transform:uppercase}
+.progress-row{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px 20px;position:relative}
+.progress-row:before{content:"";position:absolute;left:20%;right:20%;top:50%;height:1px;background:var(--border);z-index:-1}
+.prog-dot{width:7px;height:7px;border:1px solid var(--gold-dim);border-radius:50%;background:var(--void);transition:all .35s var(--ease)}
+.prog-dot.active{width:25px;border-radius:4px;background:var(--gold);border-color:var(--gold-bright);box-shadow:0 0 12px var(--gold-glow)}.prog-dot.done{background:var(--jade);border-color:var(--jade)}
+.page-wrap{min-height:0;overflow:hidden;position:relative}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:14px 36px 20px;overflow-y:auto;overflow-x:hidden;opacity:0;transform:translateX(45px);pointer-events:none;transition:opacity .42s var(--ease),transform .42s var(--ease);scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent}
+.page.active{opacity:1;transform:none;pointer-events:auto}.page.exit{opacity:0;transform:translateX(-45px)}
+.page-inner{width:100%;max-width:820px;margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+.eyebrow{font-family:var(--font-display);font-size:9px;letter-spacing:.36em;color:var(--gold-dim);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim))}.eyebrow:after{transform:scaleX(-1)}
+.page-title{font-size:clamp(24px,3vw,34px);font-weight:500;letter-spacing:.18em;color:var(--gold-bright);text-shadow:0 0 24px hsla(42,72%,55%,.22);text-align:center}
+.page-subtitle{font-size:12px;letter-spacing:.08em;color:var(--text-dim);text-align:center;max-width:680px}
+.ornament{display:flex;align-items:center;gap:9px;width:150px;margin:2px auto 8px}.ornament:before,.ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold-dim))}.ornament:after{transform:scaleX(-1)}.ornament i{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 8px var(--gold)}
+.prose{width:100%;max-width:740px;color:var(--text-soft);font-size:clamp(13px,1.3vw,16px);line-height:2.05;text-align:justify}.prose p{margin-bottom:1em;text-indent:2em}.prose p:last-child{margin-bottom:0}.hl-gold{color:var(--gold-bright);font-weight:600}.hl-blue{color:#9bc6e6}.hl-jade{color:#8fc8ae}.hl-violet{color:#c2a7e5}
+.glass-panel{width:100%;max-width:820px;background:linear-gradient(145deg,hsla(220,20%,14%,.88),hsla(224,28%,7%,.84));border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.5vw,26px);box-shadow:0 12px 38px hsla(0,0%,0%,.28),inset 0 1px 0 hsla(42,60%,80%,.035);position:relative}
+.glass-panel:before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:2px;background:linear-gradient(180deg,transparent,var(--gold-dim),transparent)}
+.section-label{font-size:11px;letter-spacing:.25em;color:var(--gold);display:flex;align-items:center;gap:8px;margin:5px 0 9px}.section-label:before{content:"";width:4px;height:4px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.muted-note{font-size:11px;color:var(--text-dim);line-height:1.8}.hint-box{padding:10px 13px;border-left:2px solid var(--gold-dim);background:hsla(42,35%,35%,.08);color:var(--text-soft);font-size:12px;line-height:1.85;border-radius:0 5px 5px 0;margin-bottom:12px}
+.form-input,.form-select{display:block;width:100%;border:1px solid var(--border);border-radius:5px;background:hsla(220,24%,5%,.72);color:var(--text);padding:10px 12px;outline:none;transition:border-color .2s,box-shadow .2s;margin-bottom:12px;font-size:13px}
+.form-input:focus,.form-select:focus{border-color:var(--border-hover);box-shadow:0 0 0 3px hsla(42,60%,55%,.08)}.form-input::placeholder{color:var(--text-dim)}textarea.form-input{resize:vertical;min-height:76px;line-height:1.8}
+.form-select option{background:#151b28;color:var(--text)}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.field{min-width:0}.field.full{grid-column:1/-1}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%}.choice-card{min-height:86px;text-align:left;padding:12px 13px;border:1px solid var(--border);border-radius:6px;background:var(--glass);cursor:pointer;transition:all .22s var(--ease);position:relative;overflow:hidden}
+.choice-card:hover{border-color:var(--border-hover);background:hsla(42,30%,55%,.06);transform:translateY(-2px)}.choice-card.selected{border-color:var(--gold);background:linear-gradient(135deg,hsla(42,48%,35%,.20),hsla(207,40%,28%,.12));box-shadow:0 0 0 1px hsla(42,70%,60%,.12),0 6px 20px hsla(0,0%,0%,.2)}
+.choice-card.selected:after{content:"✦";position:absolute;top:7px;right:9px;color:var(--gold-bright);font-size:12px}.choice-name{font-size:13px;color:var(--gold-bright);letter-spacing:.06em;margin-bottom:4px}.choice-desc{font-size:10.5px;line-height:1.65;color:var(--text-dim)}
+.choice-card .choice-tag{display:inline-block;font-size:9px;color:var(--azure);letter-spacing:.08em;margin-bottom:4px}
+.radio-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.radio-btn{flex:1;min-width:76px;padding:9px 12px;border:1px solid var(--border);border-radius:5px;background:transparent;color:var(--text-soft);cursor:pointer;transition:all .2s;font-size:12px;letter-spacing:.08em}.radio-btn:hover,.radio-btn.selected{border-color:var(--gold);color:var(--gold-bright);background:hsla(42,45%,40%,.12)}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.region-card{padding:13px;border:1px solid var(--border);background:var(--glass);border-radius:6px}.region-title{color:var(--gold-bright);font-size:13px;letter-spacing:.1em;margin-bottom:5px}.region-desc{font-size:11px;color:var(--text-dim);line-height:1.75}
+.progress-panel{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 13px;margin:5px 0 10px;border:1px solid var(--border);background:hsla(42,45%,35%,.07);border-radius:5px}.progress-value{font-family:var(--font-display);font-size:24px;color:var(--gold-bright)}
+.alloc-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.alloc-row{display:grid;grid-template-columns:94px 1fr 28px 26px 26px;align-items:center;gap:7px;padding:6px 7px;border:1px solid hsla(42,45%,55%,.09);border-radius:5px;background:hsla(220,20%,90%,.018)}.alloc-name{font-size:11px;color:var(--text-soft);white-space:nowrap}.alloc-track{height:4px;background:hsla(40,30%,90%,.08);border-radius:5px;overflow:hidden}.alloc-fill{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold-bright));transition:width .2s}.alloc-val{font-family:var(--font-display);font-size:13px;color:var(--gold-bright);text-align:center}.alloc-btn{width:25px;height:25px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--gold);cursor:pointer}.alloc-btn:hover:not(:disabled){background:var(--gold-glow);border-color:var(--gold)}.alloc-btn:disabled{opacity:.2;cursor:not-allowed}
+.training-list{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}.training-row{display:grid;grid-template-columns:90px 1fr 28px 25px 25px;align-items:center;gap:6px;padding:6px 8px;border:1px solid hsla(207,40%,60%,.10);border-radius:5px;background:hsla(207,30%,40%,.035)}.training-name{font-size:11px;color:var(--text-soft);white-space:nowrap}.training-level{font-size:12px;color:#a8c9e4;text-align:center;font-family:var(--font-display)}.training-btn{width:24px;height:24px;border:1px solid hsla(207,50%,65%,.22);border-radius:4px;background:transparent;color:#9cc9e8;cursor:pointer}.training-btn:disabled{opacity:.2;cursor:not-allowed}.training-btn:hover:not(:disabled){border-color:var(--azure);background:hsla(207,50%,55%,.12)}
+.spec-list{display:flex;gap:7px;flex-wrap:wrap}.spec-chip{font-size:11px;border:1px solid var(--border);border-radius:20px;padding:6px 11px;background:transparent;color:var(--text-soft);cursor:pointer}.spec-chip.selected{color:var(--gold-bright);border-color:var(--gold);background:var(--gold-glow)}
+.ability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ability-card{border:1px solid var(--border);border-radius:5px;padding:11px 12px;background:var(--glass);cursor:pointer;text-align:left;transition:all .2s}.ability-card.selected{border-color:var(--jade);background:hsla(157,40%,30%,.12);box-shadow:0 0 0 1px hsla(157,45%,55%,.12)}.ability-name{font-size:12px;color:var(--gold-bright);margin-bottom:3px}.ability-meta{font-size:9px;color:var(--jade);letter-spacing:.08em;margin-bottom:4px}.ability-desc{font-size:10.5px;color:var(--text-dim);line-height:1.65}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.review-item{border:1px solid var(--border);background:var(--glass);border-radius:5px;padding:10px 12px;min-width:0}.review-item.full{grid-column:1/-1}.review-label{font-size:9px;color:var(--text-dim);letter-spacing:.2em;margin-bottom:4px}.review-value{font-size:12px;color:var(--gold-bright);overflow-wrap:anywhere}.review-chips{display:flex;flex-wrap:wrap;gap:5px}.review-chip{font-size:10px;padding:3px 7px;border-radius:4px;border:1px solid var(--border);color:var(--text-soft)}
+.bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 28px 16px;position:relative}.bottom-bar:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.nav-btn,.confirm-btn{display:flex;align-items:center;gap:7px;padding:9px 17px;border:1px solid var(--border);border-radius:5px;background:transparent;color:var(--text-soft);cursor:pointer;letter-spacing:.12em;font-size:11px;transition:all .2s}.nav-btn:hover:not(:disabled){border-color:var(--border-hover);color:var(--gold-bright)}.nav-btn:disabled{opacity:.2;cursor:not-allowed}.page-counter{font-family:var(--font-display);font-size:10px;color:var(--text-dim);letter-spacing:.22em;margin-left:auto;margin-right:auto}
+.confirm-btn{border-color:hsla(42,65%,60%,.45);background:linear-gradient(120deg,hsla(207,45%,30%,.45),hsla(157,40%,25%,.34));color:var(--gold-bright);padding:10px 24px;font-size:14px;letter-spacing:.2em}.confirm-btn:hover:not(:disabled){border-color:var(--gold-bright);box-shadow:0 0 24px var(--gold-glow);transform:translateY(-1px)}.confirm-btn:disabled{opacity:.35;cursor:wait}
+#success-overlay{position:fixed;inset:0;z-index:500;background:hsla(224,28%,4%,.97);display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .65s,visibility .65s}.success-overlay.show{opacity:1;visibility:visible}.success-mark{width:72px;height:72px;border:1px solid var(--gold-dim);border-radius:50%;display:grid;place-items:center;color:var(--gold-bright);font-size:27px;box-shadow:0 0 36px var(--gold-glow);margin-bottom:20px}.success-title{font-family:var(--font-display);font-size:25px;color:var(--gold-bright);letter-spacing:.24em}.success-sub{font-size:11px;color:var(--text-dim);letter-spacing:.15em;margin-top:10px}
+#notice-overlay{position:fixed;inset:0;z-index:600;display:none;align-items:center;justify-content:center;padding:20px;background:hsla(224,30%,3%,.78);backdrop-filter:blur(5px)}.notice-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border-hover);border-radius:8px;padding:22px;box-shadow:0 18px 60px #0008}.notice-title{font-size:15px;color:var(--gold-bright);letter-spacing:.12em;margin-bottom:10px}.notice-body{font-size:12px;color:var(--text-soft);line-height:1.9}.notice-button{display:block;margin:16px 0 0 auto;padding:7px 18px;background:transparent;border:1px solid var(--border-hover);border-radius:4px;color:var(--gold-bright);cursor:pointer;font-size:11px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:720px){.page{padding:10px 14px 16px}.header-bar{padding:13px 14px 10px}.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.alloc-list,.training-list{grid-template-columns:1fr}.field-grid,.split-grid{grid-template-columns:1fr}.bottom-bar{padding:10px 14px 13px}.nav-btn{padding:8px 12px}.review-grid{grid-template-columns:1fr}.review-item.full{grid-column:auto}}
+@media(max-width:420px){.choice-grid{grid-template-columns:1fr}.ability-grid{grid-template-columns:1fr}.alloc-row{grid-template-columns:84px 1fr 24px 24px 24px}.training-row{grid-template-columns:82px 1fr 24px 23px 23px}.page-title{letter-spacing:.1em}.title-main{letter-spacing:.12em}.progress-row{gap:7px}}
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas><div class="ambient-glow"></div><div class="noise-overlay"></div>
+<div id="app">
+  <header class="header-bar"><div class="title-lockup"><h1 class="title-main">艾瑟兰异界物语</h1><p class="title-sub">AETHERLAND CHRONICLES · CHARACTER CREATION</p></div></header>
+  <nav class="progress-row" id="progress-row" aria-label="创建进度"></nav>
+  <main class="page-wrap" id="page-wrap"></main>
+  <footer class="bottom-bar">
+    <button class="nav-btn" id="btn-prev" onclick="navigate(-1)" aria-label="上一页">← 上一步</button>
+    <span class="page-counter" id="page-counter"></span>
+    <button class="nav-btn" id="btn-next" onclick="navigate(1)" aria-label="下一页">下一步 →</button>
+    <button class="confirm-btn" id="btn-confirm" onclick="confirmSetup()" style="display:none">启程　✦</button>
+  </footer>
+</div>
+<div id="success-overlay"><div class="success-mark">✦</div><div class="success-title">旅程即将开始</div><div class="success-sub">THE WORLD AWAITS YOUR CHOICE</div></div>
+<div id="notice-overlay"><div class="notice-card"><div class="notice-title">角色档案已写入世界书</div><div class="notice-body" id="notice-text"></div><button class="notice-button" onclick="document.getElementById('notice-overlay').style.display='none'">明白</button></div></div>
+<script>
+'use strict';
+
+// ── 本向导使用的字段与艾瑟兰 MVU Schema 一致 ───────────────────────────
+const PAGES = [
+  {id:'lore1',label:'群界交汇'},
+  {id:'lore2',label:'艾瑟兰大陆'},
+  {id:'origin',label:'出身路径'},
+  {id:'identity',label:'身份与种族'},
+  {id:'profession',label:'职业与专精'},
+  {id:'opening',label:'开场地点'},
+  {id:'build',label:'属性与能力'},
+  {id:'review',label:'角色确认'},
+];
+
+const ATTRS = [
+  {key:'力量',desc:'体能、负重与力量型行动'},
+  {key:'速度',desc:'反应、移动与行动速度'},
+  {key:'防御力',desc:'格挡、护甲运用与防守能力'},
+  {key:'内功修为',label:'魔力操控',desc:'控制、引导与稳定魔力流动的能力'},
+  {key:'身法',desc:'平衡、闪避与机动能力'},
+  {key:'体质',desc:'耐久、健康与持续行动能力'},
+  {key:'智力',desc:'推理、记忆与知识理解能力'},
+  {key:'感知',desc:'观察、直觉与环境辨识能力'},
+  {key:'意志',desc:'专注、精神抵抗与信念强度'},
+  {key:'魅力',desc:'沟通、表达与个人影响力'},
+  {key:'幸运',desc:'偶然机遇与风险波动'},
+  {key:'魔法亲和',desc:'感知、容纳与引导魔力的适应性'},
+];
+const TRAININGS = [
+  {key:'近战技艺',desc:'近战武器、徒手格斗与近身战术'},
+  {key:'远程技艺',desc:'弓弩、投射器与远程攻击'},
+  {key:'防护技艺',desc:'盾牌、护甲运用与防御训练'},
+  {key:'奥术学识',desc:'奥术理论、符文与元素法术'},
+  {key:'神术学识',desc:'祈祷、圣印与神术体系'},
+  {key:'自然魔法',desc:'自然灵性、植物与元素协调'},
+  {key:'精神魔法',desc:'意志、幻术与心灵力量'},
+  {key:'召唤学识',desc:'契约、召唤与使魔学识'},
+  {key:'炼金术',desc:'药剂、炼成与魔法材料'},
+  {key:'锻造工艺',desc:'武器、防具与魔导器制作'},
+  {key:'潜行',desc:'隐匿、侦察与无声行动'},
+  {key:'生存',desc:'野外求生、追踪与环境适应'},
+  {key:'交涉',desc:'沟通、谈判与影响他人'},
+];
+const LEGACY_TRAINING_KEYS = ['拳掌','棍枪','剑','刀','暗器','内功底蕴'];
+const WORLD_TIMES = [
+  '黎明前初','黎明前中','黎明前末','黎明初','黎明中','黎明末','清晨初','清晨中','清晨末',
+  '上午初','上午中','上午末','正午初','正午中','正午末','午后初','午后中','午后末',
+  '傍晚初','傍晚中','傍晚末','黄昏初','黄昏中','黄昏末','入夜初','入夜中','入夜末',
+  '深夜初','深夜中','深夜末','午夜初','午夜中','午夜末','凌晨初','凌晨中','凌晨末'
+];
+const GENDERS = ['男','女','无性','双性','未知'];
+const ALIGNMENTS = ['守序善良','中立善良','混乱善良','守序中立','绝对中立','混乱中立','守序邪恶','中立邪恶','混乱邪恶'];
+
+const RACES = {
+  '人类': {
+    desc:'分布广泛，擅长适应、组织与跨文化合作。',
+    subraces:['帝国裔','自由城邦裔','赤沙遗民','其他人类族群'],
+    bonus:{}, traits:['适应力','多语言学习'],
+  },
+  '高等精灵': {
+    desc:'寿命漫长，重视魔法、历史与自然契约。',
+    subraces:['银月王庭裔','流亡高等精灵','古老王族支系'],
+    bonus:{智力:1,魔法亲和:2,体质:-1}, traits:['长寿','奥术敏感'],
+  },
+  '森林精灵': {
+    desc:'居于古林与树海，擅长弓术、自然魔法与隐秘道路。',
+    subraces:['古林守望者','树海游猎者','翠岚森林裔'],
+    bonus:{速度:1,感知:2,力量:-1}, traits:['林地适应','自然感应'],
+  },
+  '矮人': {
+    desc:'山城与地下炉堡的居民，精于锻造、工程、符文与矿业。',
+    subraces:['铁砧山脉氏族','地下炉堡裔','流浪工匠氏族'],
+    bonus:{体质:2,防御力:1,速度:-1}, traits:['黑暗视觉','工艺传承'],
+  },
+  '兽人': {
+    desc:'拥有多样部族与城镇社会，涵盖草原游牧者、山地工匠与海岸猎手。',
+    subraces:['霜狼诸族','山地氏族','海岸猎手部族','城市兽人'],
+    bonus:{力量:2,体质:1,智力:-1}, traits:['强健体魄','部族传统'],
+  },
+  '龙裔': {
+    desc:'体内承载古龙血脉或龙魂印记，出身与社会身份差异很大。',
+    subraces:['古龙印记','龙魂承载者','失落龙裔支系'],
+    bonus:{力量:1,意志:1,魔法亲和:2}, traits:['龙裔抗性','龙语回响'],
+  },
+  '半身人': {
+    desc:'擅长农业、物流、餐饮与商贸，拥有成熟的乡镇自治和旅店网络。',
+    subraces:['翡翠河谷裔','商路半身人','自由城镇裔'],
+    bonus:{幸运:2,魅力:1,力量:-1}, traits:['灵巧身手','旅途熟识'],
+  },
+  '地精': {
+    desc:'工匠、炼金师、机械师与商人的传统并存，发明常常大胆超前。',
+    subraces:['工坊地精','游商地精','矿坑地精'],
+    bonus:{智力:1,速度:2,体质:-1}, traits:['巧手机巧','器械直觉'],
+  },
+  '海族': {
+    desc:'包括人鱼、海精灵与潮汐民，拥有海底聚落、珊瑚城和港口同盟。',
+    subraces:['人鱼','海精灵','潮汐民'],
+    bonus:{感知:2,魅力:1}, traits:['水下适应','潮汐感知'],
+  },
+  '天裔': {
+    desc:'与高位元素或古老神性有关的稀少族群，并非神明，也有自己的生存困境。',
+    subraces:['星裔','曙光裔','高位元素后裔'],
+    bonus:{意志:2,魔法亲和:1}, traits:['神性回响','精神韧性'],
+  },
+  '魔裔': {
+    desc:'祖先曾与深渊或恶魔力量接触；血统不决定道德，社会偏见可能真实存在。',
+    subraces:['深渊接触者','混血魔裔','旧契约后裔'],
+    bonus:{意志:1,魔法亲和:2,魅力:1}, traits:['深渊抗性','异质感知'],
+  },
+  '不死者': {
+    desc:'包括拥有合法身份的觉醒亡者、守墓灵与被诅咒者，权利取决于当地法律。',
+    subraces:['觉醒亡者','守墓灵','被诅咒者'],
+    bonus:{意志:2,体质:-1}, traits:['亡者感知','不眠'],
+  },
+};
+
+const CLASSES = {
+  '战士':{desc:'以武器、体能和战术训练为核心的前线职业。',spec:['重武器专精','盾卫','双持技艺','战术指挥'],training:{近战技艺:2,防护技艺:1},abilities:[['基础斩击','战技','经过训练的基础近战攻击。'],['防御架势','职业能力','稳定姿势，提升防守与抗冲击能力。'],['战场直觉','被动技能','在混乱环境中保持警觉。']]},
+  '游侠':{desc:'熟悉野外、远程技艺、追踪与边境路线的探索者。',spec:['弓术','追踪','驯兽','荒野向导'],training:{远程技艺:2,生存:1},abilities:[['精准射击','战技','专注观察后进行一次精准远程行动。'],['猎踪','生活技能','识别足迹、气味与野外活动痕迹。'],['野外警戒','被动技能','对周围环境变化保持敏锐。']]},
+  '骑士':{desc:'以誓约、守护责任、纪律和战斗训练立身的武装职业。',spec:['守护誓约','骑术','防御阵列','领地守备'],training:{防护技艺:2,近战技艺:1},abilities:[['守誓防护','职业能力','以誓约意志稳固防线，保护身边同伴。'],['骑士冲锋','战技','借助坐骑或助跑形成强势突进。'],['坚定意志','被动技能','面对恐惧与精神干扰时保持镇定。']]},
+  '刺客':{desc:'擅长潜行、观察、情报获取与迅速脱离危险的职业。',spec:['潜行','侦察','灵巧行动','伪装'],training:{潜行:2,远程技艺:1},abilities:[['潜行步','职业能力','降低行动声响并利用环境遮蔽身形。'],['环境观察','生活技能','寻找守卫路线、隐蔽处与可用出口。'],['迅捷脱离','战技','在不利局面中迅速拉开距离。']]},
+  '斗士':{desc:'以身体协调、近身技巧、反击与持续作战见长。',spec:['徒手格斗','反击','破势','竞技场技艺'],training:{近战技艺:2,生存:1},abilities:[['连贯攻势','战技','将数个基础动作衔接为连续攻势。'],['稳固架势','职业能力','保持重心，降低被打乱节奏的风险。'],['临场反应','被动技能','对突发变化作出快速应对。']]},
+  '牧师':{desc:'通过信仰、誓言或神圣契约施展神术，承担医疗、救济或教团职责。',spec:['神术','治疗','净化','圣堂学识'],training:{神术学识:2,防护技艺:1},abilities:[['圣光疗愈','法术','以神圣力量缓和伤势并恢复生命。'],['祈祷庇护','法术','短暂形成保护性的祝福。'],['净化祷言','职业能力','尝试解除轻度异常状态。']]},
+  '德鲁伊':{desc:'与林地、野兽、季节和自然灵性建立联系的施法者。',spec:['自然魔法','草药学','驯兽','林地结界'],training:{自然魔法:2,生存:1},abilities:[['藤蔓缠绕','法术','引导植物生长，限制通路或目标行动。'],['自然感应','被动技能','感知附近生态与自然魔力变化。'],['草药辨识','生活技能','识别常见药草与自然素材。']]},
+  '术士':{desc:'依靠天赋、血脉或特殊契约引导魔力，施法方式往往个性鲜明。',spec:['元素亲和','血脉奥术','魔力塑形','咒能控制'],training:{奥术学识:1,精神魔法:1,自然魔法:1},abilities:[['元素脉冲','法术','释放一股可塑形的基础元素能量。'],['魔力感知','被动技能','察觉附近明显的魔力活动。'],['超载引导','职业能力','短时提高魔力输出，但需要承担额外负担。']]},
+  '法师':{desc:'通过理论、公式、符文与长期研究理解并操纵奥术。',spec:['元素塑形','结界','奥术理论','符文构筑'],training:{奥术学识:2,炼金术:1},abilities:[['奥术飞弹','法术','释放稳定的奥术能量弹。'],['魔法护幕','法术','形成短暂的奥术防护层。'],['符文辨识','生活技能','读取常见符文与基础魔法结构。']]},
+  '召唤师':{desc:'借助契约、召唤阵与灵体沟通建立召唤关系。',spec:['契约术','灵体召唤','召唤阵','使魔培育'],training:{召唤学识:2,精神魔法:1},abilities:[['灵体侦察','职业能力','召请微弱灵体协助观察周边。'],['契约共鸣','被动技能','辨别契约媒介与召唤痕迹。'],['简易召唤阵','法术','构筑短暂而基础的召唤阵式。']]},
+  '吟游诗人':{desc:'以音乐、故事、修辞和社交技艺影响听众与同伴。',spec:['鼓舞旋律','史诗传唱','交涉','幻音技艺'],training:{交涉:2,精神魔法:1},abilities:[['鼓舞旋律','职业能力','通过演奏稳定同伴情绪并鼓舞士气。'],['旅者传闻','生活技能','从交谈与民间故事中整理线索。'],['迷音小调','法术','以声音引导注意力或制造短暂干扰。']]},
+  '炼金师':{desc:'研究药剂、素材反应、炼成工艺与魔法材料的职业。',spec:['药剂调配','素材辨识','炼金阵','魔导试剂'],training:{炼金术:2,锻造工艺:1},abilities:[['素材辨识','生活技能','辨识常见矿物、药草与怪物素材。'],['基础药剂调和','生活技能','按配方制作简单的恢复药剂。'],['炼金投剂','职业能力','使用准备好的炼金试剂产生辅助效果。']]},
+  '无职业':{desc:'尚未选择固定职业，能够在旅途中探索不同道路。',spec:['自学者','自由冒险者','多面手'],training:{生存:1,交涉:1},abilities:[['基础观察','生活技能','留意周围环境与可用信息。'],['基础自卫','战技','掌握最基本的防身动作。'],['旅途常识','被动技能','拥有一般旅行与日常生活经验。']]},
+};
+
+const OPENINGS = [
+  {id:1,name:'冒险者公会·初次登记',tag:'自由城邦',desc:'你来到一座贸易与冒险者活动频繁的城镇，准备在公会登记身份、领取第一份委托。这里有商人、向导、护卫、学者与形形色色的旅人。',place:'长歌冒险者公会',type:'城镇内',event:'玩家准备完成冒险者登记，并了解当地委托、规则与物价。',quest:'完成冒险者公会的初次登记'},
+  {id:2,name:'风门要塞·边境委托',tag:'边境地区',desc:'你身处阿尔登帝国北部边境的风门要塞。近来商路与村镇受到异常魔物活动影响，守备军与冒险者公会正在招募可靠的向导和协助者。',place:'风门要塞',type:'组织领地内',event:'边境商路出现异常活动，守备方正在核实情报并招募协助者。',quest:'向风门要塞守备官了解边境委托'},
+  {id:3,name:'学院与修会·见习者',tag:'学术与信仰',desc:'你来到一处拥有学院、神殿或修会的城镇。这里的知识并不免费，学习需要时间、材料、引荐与资格；不同学派之间也存在分歧。',place:'晨曦城',type:'城镇内',event:'当地学院与修会正在招收见习者，申请者需要说明来历、能力与学习目的。',quest:'拜访当地学院或修会，了解见习资格'},
+  {id:4,name:'自定义开场',tag:'自由设定',desc:'自行描述你的出生地、当前处境、同行者、事件与故事起点。AI 将以艾瑟兰世界设定为边界展开剧情。',place:'未设定',type:'城镇内',event:'由玩家自定义开场情境。',quest:'根据自定义开场确定首个目标',editable:true},
+];
+
+const CLASS_EQUIPMENT = {
+  '战士':{weapon:'边境佣兵长剑',armor:'初级链甲',offhand:'训练盾',wb:{力量:1},ab:{护甲值:2,体质:1},ob:{防御力:1}},
+  '游侠':{weapon:'猎人短弓',armor:'旅行皮甲',offhand:'猎具腰包',wb:{速度:1,感知:1},ab:{护甲值:1,速度:1},ob:{感知:1}},
+  '骑士':{weapon:'守备骑士剑',armor:'巡卫铠甲',offhand:'纹章盾',wb:{力量:1},ab:{护甲值:3,体质:1},ob:{护甲值:1,防御力:1}},
+  '刺客':{weapon:'轻型折刃',armor:'暗色旅行服',offhand:'烟雾工具匣',wb:{速度:1},ab:{护甲值:1,速度:1},ob:{速度:1}},
+  '斗士':{weapon:'强化护手',armor:'竞技者护衣',offhand:'护腕',wb:{力量:1,体质:1},ab:{护甲值:1,体质:1},ob:{防御力:1}},
+  '牧师':{weapon:'修会仪式锤',armor:'修会旅行袍',offhand:'银质圣徽',wb:{意志:1},ab:{护甲值:1,意志:1},ob:{魔法亲和:1}},
+  '德鲁伊':{weapon:'白蜡木法杖',armor:'林地披衣',offhand:'橡木护符',wb:{感知:1,魔法亲和:1},ab:{护甲值:1,感知:1},ob:{魔法亲和:1}},
+  '术士':{weapon:'元素水晶杖',armor:'旅行法袍',offhand:'聚焦水晶',wb:{魔法亲和:2},ab:{护甲值:0,智力:1},ob:{魔法亲和:1}},
+  '法师':{weapon:'学徒奥术杖',armor:'学者法袍',offhand:'符文焦点',wb:{智力:1,魔法亲和:1},ab:{护甲值:0,智力:1},ob:{魔法亲和:1}},
+  '召唤师':{weapon:'契约召唤书',armor:'召唤师外衣',offhand:'契约媒介',wb:{意志:1,智力:1},ab:{护甲值:0,意志:1},ob:{魔法亲和:1}},
+  '吟游诗人':{weapon:'旅诗人竖琴',armor:'轻旅行装',offhand:'旅者徽记',wb:{魅力:1},ab:{护甲值:1,魅力:1},ob:{魅力:1}},
+  '炼金师':{weapon:'炼金师短杖',armor:'工匠围衣',offhand:'药剂工具包',wb:{智力:1},ab:{护甲值:1,智力:1},ob:{智力:1}},
+  '无职业':{weapon:'旅行短剑',armor:'旅行皮甲',offhand:'旅者工具袋',wb:{力量:1},ab:{护甲值:1},ob:{感知:1}},
+};
+
+const ATTR_POINTS = 24, TRAINING_POINTS = 18, ATTR_BASE = 10, ATTR_MAX_ADD = 8, TRAINING_MAX = 8, MAX_ABILITIES = 2;
+const TRAINING_ATTR_MAP = {
+  近战技艺:{力量:.35,速度:.15},远程技艺:{速度:.35,感知:.25},防护技艺:{防御力:.35,体质:.25},
+  奥术学识:{智力:.35,魔法亲和:.30},神术学识:{意志:.35,魔法亲和:.20},自然魔法:{感知:.30,魔法亲和:.25},
+  精神魔法:{意志:.35,智力:.20},召唤学识:{意志:.25,智力:.25},炼金术:{智力:.35,感知:.15},
+  锻造工艺:{力量:.20,体质:.30},潜行:{速度:.30,感知:.20},生存:{体质:.20,感知:.30},交涉:{魅力:.35,意志:.15},
+};
+
+let currentPage = 0;
+let state = {
+  origin:'', name:'', race:'人类', subrace:'帝国裔', gender:'', age:'', appearance:'', personality:'', background:'',
+  profession:'', subProfession:'', specializations:[], alignment:'中立', faction:'',
+  openingId:0, openingCustom:'',
+  attributes:Object.fromEntries(ATTRS.map(x=>[x.key,0])), attrPointsLeft:ATTR_POINTS,
+  training:Object.fromEntries(TRAININGS.map(x=>[x.key,0])), trainingPointsLeft:TRAINING_POINTS,
+  abilities:[],
+};
+
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
+function parentApi(name){
+  try{if(typeof window.parent?.[name]==='function')return window.parent[name].bind(window.parent);}catch(e){}
+  try{if(typeof window[name]==='function')return window[name].bind(window);}catch(e){}
+  return null;
+}
+function getMvu(){try{return window.parent?.Mvu||window.Mvu||window.parent?.parent?.Mvu||null;}catch(e){return window.Mvu||null;}}
+function currentRace(){return RACES[state.race]||RACES['人类'];}
+function currentClass(){return CLASSES[state.profession]||CLASSES['无职业'];}
+function selectedOpening(){return OPENINGS.find(x=>x.id===state.openingId)||null;}
+function raceSubraceOptions(){return currentRace().subraces||[];}
+function raceStatBonus(){return currentRace().bonus||{};}
+function classTrainingBonus(){return currentClass().training||{};}
+function effectiveAttributes(){
+  const out={};const racial=raceStatBonus();
+  for(const a of ATTRS)out[a.key]=ATTR_BASE+(Number(racial[a.key])||0)+(Number(state.attributes[a.key])||0);
+  return out;
+}
+function effectiveTraining(){
+  const out={};const bonus=classTrainingBonus();
+  for(const t of TRAININGS)out[t.key]=Math.max(0,(Number(bonus[t.key])||0)+(Number(state.training[t.key])||0));
+  return out;
+}
+function calcTrainingAttributeBonus(training){
+  const out=Object.fromEntries(ATTRS.map(a=>[a.key,0]));
+  for(const [key,value] of Object.entries(training||{})){
+    const map=TRAINING_ATTR_MAP[key];if(!map)continue;
+    for(const [attr,rate] of Object.entries(map))out[attr]=(out[attr]||0)+Math.floor((Number(value)||0)*rate);
+  }
+  return out;
+}
+
+// ── 页面内容 ───────────────────────────────────────────────────────────
+function pageContent(id){
+  if(id==='lore1')return `<div class="page-inner"><div class="eyebrow">PROLOGUE · THE CONVERGENCE</div><h2 class="page-title">群界交汇</h2><div class="ornament"><i></i></div><div class="prose"><p>数百年前，星界发生了一场被后世称为<span class="hl-gold">「群界交汇」</span>的灾变。多个世界的大陆、岛屿、地下城、神殿与生态，被汹涌的位面潮汐拼接进同一个世界。</p><p>曾经彼此陌生的文明带着各自的历史、语言、法律、信仰与冲突来到这里。古老的城市出现在陌生山脉之间，沉睡的遗迹漂浮于云层，时空裂谷连接着尚未被绘入地图的异界。</p><p>交汇没有抹去差异。陌生人不会因此共享记忆，敌对势力也不会自然化解旧怨。贸易、迁徙、战争、婚盟与知识交换，正在缓慢塑造新的秩序。</p></div><div class="glass-panel"><div class="section-label">世界运行的基本事实</div><div class="split-grid"><div class="region-card"><div class="region-title">多重文明</div><div class="region-desc">不同种族、政权与组织拥有独立利益，不存在天然正确的单一阵营。</div></div><div class="region-card"><div class="region-title">魔法有代价</div><div class="region-desc">奥术、神术、自然魔法、符文术与契约术拥有不同知识、媒介与限制。</div></div><div class="region-card"><div class="region-title">世界不会围绕你</div><div class="region-desc">重要人物有自己的目标、记忆与判断，不会因为你是玩家就自动认可你。</div></div><div class="region-card"><div class="region-title">成长来自实践</div><div class="region-desc">训练、战斗、探索、生产、学习、调查、交涉与承担责任都能带来成长。</div></div></div></div></div>`;
+  if(id==='lore2')return `<div class="page-inner"><div class="eyebrow">THE KNOWN WORLD · AETHERLAND</div><h2 class="page-title">艾瑟兰大陆</h2><div class="ornament"><i></i></div><div class="prose"><p>艾瑟兰并非单一王国，而是一片由诸国、城邦、山城、古林、海域与异界遗迹共同构成的广阔大陆。人类并非世界唯一的主宰，种族也不决定一个人的善恶。</p></div><div class="split-grid">
+    <div class="region-card"><div class="region-title">阿尔登帝国</div><div class="region-desc">大陆中部的人类帝国。王廷、骑士团、法师学院与边境军团集中于此。</div></div>
+    <div class="region-card"><div class="region-title">银月精灵王庭</div><div class="region-desc">东部永昼森林中的精灵政体，王庭、长老议会与森林守望者并存。</div></div>
+    <div class="region-card"><div class="region-title">铁砧山脉诸城</div><div class="region-desc">矮人氏族组成的山城联盟，以矿业、符文锻造与地下商路维系。</div></div>
+    <div class="region-card"><div class="region-title">霜狼诸族联盟</div><div class="region-desc">北境草原诸部的盟约政体，部族议会、骑兵与季节贸易交错。</div></div>
+    <div class="region-card"><div class="region-title">赤沙王国</div><div class="region-desc">西境沙海中的绿洲王国，炼金、星象与水源权力极为重要。</div></div>
+    <div class="region-card"><div class="region-title">苍蓝海盟</div><div class="region-desc">海族、港口城邦与自由商船组成的松散联盟，重视航道与海上仲裁。</div></div>
+    <div class="region-card"><div class="region-title">翡翠南境诸邦</div><div class="region-desc">雨林、沼泽与高地相连的多族群地区，德鲁伊环与地方城镇影响深远。</div></div>
+    <div class="region-card"><div class="region-title">自由城邦同盟</div><div class="region-desc">商贸城市、学术城、佣兵城与中立港组成的同盟，契约和议会制度各异。</div></div>
+  </div><div class="muted-note">当前默认纪年：王历742年·春季。地区边界与局势会随战争、贸易、迁徙和魔物灾害而变化。</div></div>`;
+  if(id==='origin')return `<div class="page-inner"><div class="eyebrow">YOUR BEGINNING · ORIGIN</div><h2 class="page-title">你从何处而来</h2><p class="page-subtitle">选择你的出身路径。它影响开场背景，不决定你的种族、职业或未来立场。</p><div class="ornament"><i></i></div><div class="choice-grid">
+    <button class="choice-card ${state.origin==='异界来客'?'selected':''}" onclick="selectOrigin('异界来客')"><div class="choice-tag">OUTWORLD VISITOR</div><div class="choice-name">异界来客</div><div class="choice-desc">你来自艾瑟兰之外。你保留部分原世界记忆，却需要重新理解这里的语言、法律、魔法和社会秩序。</div></button>
+    <button class="choice-card ${state.origin==='本土居民'?'selected':''}" onclick="selectOrigin('本土居民')"><div class="choice-tag">NATIVE OF AETHERLAND</div><div class="choice-name">艾瑟兰本土居民</div><div class="choice-desc">你出生并成长于这片大陆。你对自己的家乡、文化、语言与日常规则有基本认识。</div></button>
+  </div><div class="glass-panel"><div class="section-label">出身说明</div><div class="prose" style="font-size:13px"><p>异界来客并不自动拥有强大力量、特殊血统或预言身份。本土居民也不会被限制在出生地的职业与社会阶层之中。你的能力来自之后的选择、训练、关系和经历。</p></div></div></div>`;
+  if(id==='identity')return `<div class="page-inner"><div class="eyebrow">CHARACTER PROFILE · SPECIES</div><h2 class="page-title">身份与种族</h2><p class="page-subtitle">选择一个主要种族与亚种，再填写姓名及个人特征。</p><div class="ornament"><i></i></div><div class="glass-panel">
+    <div class="field-grid"><div class="field full"><label class="section-label" for="name-input">角色姓名（使用西方奇幻风格姓名）</label><input id="name-input" class="form-input" maxlength="40" value="${esc(state.name)}" placeholder="例如：Aldric, Elowen, Rorik" oninput="state.name=this.value.trim()"></div>
+    <div class="field"><label class="section-label" for="age-input">年龄</label><input id="age-input" class="form-input" maxlength="24" value="${esc(state.age)}" placeholder="例如：24岁 / 约120岁" oninput="state.age=this.value.trim()"></div>
+    <div class="field"><label class="section-label" for="subrace-select">亚种 / 族群支系</label><select id="subrace-select" class="form-select" onchange="state.subrace=this.value">${raceSubraceOptions().map(x=>`<option value="${esc(x)}" ${state.subrace===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div></div>
+    <div class="section-label">主要种族</div><div class="choice-grid" id="race-grid">${Object.entries(RACES).map(([name,r])=>`<button class="choice-card ${state.race===name?'selected':''}" onclick="selectRace('${name}')"><div class="choice-name">${name}</div><div class="choice-desc">${r.desc}</div></button>`).join('')}</div>
+    <div class="section-label" style="margin-top:14px">性别</div><div class="radio-row" id="gender-row">${GENDERS.map(g=>`<button class="radio-btn ${state.gender===g?'selected':''}" onclick="selectGender('${g}')">${g}</button>`).join('')}</div>
+    <div class="field-grid"><div class="field full"><label class="section-label" for="appearance-input">外貌特征</label><textarea id="appearance-input" class="form-input" rows="2" placeholder="描述外貌、体态、发色、瞳色、服饰或显著种族特征……" oninput="state.appearance=this.value.trim()">${esc(state.appearance)}</textarea></div><div class="field full"><label class="section-label" for="personality-input">性格特点</label><textarea id="personality-input" class="form-input" rows="2" placeholder="描述性格、处事方式、价值观与习惯……" oninput="state.personality=this.value.trim()">${esc(state.personality)}</textarea></div><div class="field full"><label class="section-label" for="background-input">个人经历 / 出身背景（选填）</label><textarea id="background-input" class="form-input" rows="3" placeholder="家庭、成长地、受教育经历、曾经的工作或重要经历……" oninput="state.background=this.value.trim()">${esc(state.background)}</textarea></div></div>
+    <div class="hint-box">种族会影响部分天赋倾向与社会经历，但不会决定角色的性格、道德或职业上限。不同地区对同一种族的法律地位和社会看法可能不同。</div>
+  </div></div>`;
+  if(id==='profession')return `<div class="page-inner"><div class="eyebrow">CALLING · PROFESSION</div><h2 class="page-title">职业与专精</h2><p class="page-subtitle">职业代表你的训练方向，而非不可更改的身份枷锁。</p><div class="ornament"><i></i></div><div class="glass-panel"><div class="choice-grid" id="class-grid">${Object.entries(CLASSES).map(([name,c])=>`<button class="choice-card ${state.profession===name?'selected':''}" onclick="selectProfession('${name}')"><div class="choice-name">${name}</div><div class="choice-desc">${c.desc}</div></button>`).join('')}</div>
+    <div class="field-grid" style="margin-top:14px"><div class="field"><label class="section-label" for="subprofession-input">副职业（选填）</label><input id="subprofession-input" class="form-input" maxlength="32" value="${esc(state.subProfession)}" placeholder="例如：草药师、抄写员、商队向导" oninput="state.subProfession=this.value.trim()"></div><div class="field"><label class="section-label" for="faction-input">所属势力（选填）</label><input id="faction-input" class="form-input" maxlength="48" value="${esc(state.faction)}" placeholder="例如：自由城邦同盟、银月王庭" oninput="state.faction=this.value.trim()"></div><div class="field"><label class="section-label" for="alignment-select">阵营 / 行事倾向</label><select id="alignment-select" class="form-select" onchange="state.alignment=this.value">${ALIGNMENTS.map(x=>`<option ${state.alignment===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label class="section-label">职业初始方向</label><div class="muted-note" id="class-desc">${currentClass().desc}</div></div></div>
+    <div class="section-label">职业专精（最多选择三项）</div><div class="spec-list" id="specialization-list">${renderSpecializations()}</div><div class="hint-box" style="margin-top:14px">职业专精记录你的重点训练方向。13 项通用训练会在下一页单独分配；职业提供的初始训练倾向会自动计入角色数据。</div>
+  </div></div>`;
+  if(id==='opening')return `<div class="page-inner"><div class="eyebrow">FIRST CHAPTER · STARTING POINT</div><h2 class="page-title">选择故事起点</h2><p class="page-subtitle">选择你将从何处开始。开场只提供初始处境，不保证安全、财富或他人的好感。</p><div class="ornament"><i></i></div><div class="glass-panel"><div class="choice-grid" id="opening-grid">${OPENINGS.map(o=>`<button class="choice-card ${state.openingId===o.id?'selected':''}" onclick="selectOpening(${o.id})"><div class="choice-tag">${o.tag}</div><div class="choice-name">${o.name}</div><div class="choice-desc">${o.desc}</div></button>`).join('')}</div>
+    <div id="opening-custom-wrap" style="display:${selectedOpening()?.editable?'block':'none'};margin-top:14px"><label class="section-label" for="opening-custom-input">自定义开场描述</label><textarea id="opening-custom-input" class="form-input" rows="4" placeholder="描述初始地点、当前事件、在场人物、你正在做什么，以及希望从哪个矛盾或目标开始……" oninput="state.openingCustom=this.value.trim()">${esc(state.openingCustom)}</textarea></div>
+    <div id="opening-detail" class="hint-box" style="margin-top:14px">${selectedOpening()?selectedOpening().desc:'请选择一个开场以查看详情。'}</div>
+  </div></div>`;
+  if(id==='build')return renderBuildPage();
+  if(id==='review')return renderReviewPage();
+  return '';
+}
+
+function renderSpecializations(){
+  const options=currentClass().spec||[];
+  return options.map(x=>`<button class="spec-chip ${state.specializations.includes(x)?'selected':''}" onclick="toggleSpecialization('${esc(x)}')">${esc(x)}</button>`).join('');
+}
+function renderAllocRows(items,values,type,maxAdd){
+  return items.map(item=>{
+    const value=Number(values[item.key])||0;
+    const max=type==='attr'?maxAdd:TRAINING_MAX;
+    const manual=type==='attr'?value:(Number(state.training[item.key])||0);
+    const pct=Math.min(100,value/max*100);
+    const label=type==='attr'?ATTR_BASE+(Number(raceStatBonus()[item.key])||0)+value:value;
+    const left=type==='attr'?state.attrPointsLeft:state.trainingPointsLeft;
+    const minusDisabled=manual<=0;
+    const plusDisabled=left<=0||value>=max;
+    return `<div class="${type==='attr'?'alloc-row':'training-row'}" title="${esc(item.desc)}"><div class="${type==='attr'?'alloc-name':'training-name'}">${esc(type==='attr'?(item.label||item.key):item.key)}</div><div class="alloc-track"><div class="alloc-fill" style="width:${pct}%"></div></div><div class="${type==='attr'?'alloc-val':'training-level'}">${label}</div><button class="${type==='attr'?'alloc-btn':'training-btn'}" onclick="adjustPoint('${type}','${esc(item.key)}',-1)" ${minusDisabled?'disabled':''}>−</button><button class="${type==='attr'?'alloc-btn':'training-btn'}" onclick="adjustPoint('${type}','${esc(item.key)}',1)" ${plusDisabled?'disabled':''}>＋</button></div>`;
+  }).join('');
+}
+function renderAbilityCards(){
+  const abilities=currentClass().abilities||[];
+  return abilities.map(([name,category,desc])=>`<button class="ability-card ${state.abilities.includes(name)?'selected':''}" onclick="toggleAbility('${esc(name)}')"><div class="ability-meta">${esc(category)}</div><div class="ability-name">${esc(name)}</div><div class="ability-desc">${esc(desc)}</div></button>`).join('');
+}
+function renderBuildPage(){
+  const training=effectiveTraining();
+  return `<div class="page-inner"><div class="eyebrow">CHARACTER BUILD · ATTRIBUTES & TALENTS</div><h2 class="page-title">初始属性与能力</h2><p class="page-subtitle">属性分配决定你的基础倾向，职业训练代表已经投入的练习时间。</p><div class="ornament"><i></i></div>
+  <div class="glass-panel"><div class="section-label">基础属性 · ${ATTR_POINTS} 点自由分配</div><div class="hint-box">所有属性以 10 为基础，种族天赋会产生小幅调整。你有 ${ATTR_POINTS} 点可以自由分配，每项最多额外增加 ${ATTR_MAX_ADD} 点。最终属性还会计入职业训练与初始装备带来的增幅。</div><div class="progress-panel"><span>剩余属性点</span><span class="progress-value" id="attr-points-left">${state.attrPointsLeft}</span></div><div class="alloc-list" id="attr-alloc-list">${renderAllocRows(ATTRS,state.attributes,'attr',ATTR_MAX_ADD)}</div>
+  <div class="section-label" style="margin-top:20px">职业与魔法训练 · ${TRAINING_POINTS} 点自由分配</div><div class="hint-box">13 项训练对应艾瑟兰通用职业体系。职业会提供少量初始训练倾向，不消耗自由分配点；每项自由训练最多增加 ${TRAINING_MAX} 点。</div><div class="progress-panel"><span>剩余训练点</span><span class="progress-value" id="training-points-left">${state.trainingPointsLeft}</span></div><div class="training-list" id="training-alloc-list">${renderAllocRows(TRAININGS,training,'training',TRAINING_MAX)}</div>
+  <div class="section-label" style="margin-top:20px">初始掌握能力 · 最多选择 ${MAX_ABILITIES} 项</div><div class="muted-note" style="margin-bottom:8px">能力将登记到 MVU 的「技能」目录，并写入角色已掌握能力列表。选择应符合你的职业道路。</div><div class="ability-grid" id="ability-grid">${renderAbilityCards()}</div><div class="muted-note" id="ability-count" style="margin-top:8px">已选择 ${state.abilities.length} / ${MAX_ABILITIES} 项</div>
+  </div></div>`;
+}
+function renderReviewPage(){
+  const race=currentRace(),cls=currentClass(),opening=selectedOpening(),preview=buildInitialStatData(),attrs=preview.玩家.属性,training=effectiveTraining();
+  const resources=preview.玩家.核心状态;
+  const attrTags=ATTRS.map(a=>`<span class="review-chip">${esc(a.label||a.key)} ${attrs[a.key]}</span>`).join('');
+  const trainingTags=TRAININGS.filter(t=>training[t.key]>0).map(t=>`<span class="review-chip">${t.key} ${training[t.key]}</span>`).join('');
+  const abilityTags=state.abilities.map(x=>`<span class="review-chip">${esc(x)}</span>`).join('');
+  const specs=state.specializations.map(x=>`<span class="review-chip">${esc(x)}</span>`).join('');
+  return `<div class="page-inner"><div class="eyebrow">FINAL REVIEW · YOUR CHRONICLE BEGINS</div><h2 class="page-title">确认角色档案</h2><p class="page-subtitle">确认后将初始化当前开场楼层的 MVU 数据，并把角色背景写入主世界书（若角色卡已绑定世界书）。</p><div class="ornament"><i></i></div><div class="review-grid">
+    <div class="review-item"><div class="review-label">姓名</div><div class="review-value">${esc(state.name||'未命名')}</div></div>
+    <div class="review-item"><div class="review-label">出身路径</div><div class="review-value">${esc(state.origin||'未选择')}</div></div>
+    <div class="review-item"><div class="review-label">种族与亚种</div><div class="review-value">${esc(state.race)} · ${esc(state.subrace)}</div></div>
+    <div class="review-item"><div class="review-label">年龄 / 性别</div><div class="review-value">${esc(state.age||'未知')} · ${esc(state.gender||'未知')}</div></div>
+    <div class="review-item"><div class="review-label">职业</div><div class="review-value">${esc(state.profession)}${state.subProfession?' / '+esc(state.subProfession):''}</div></div>
+    <div class="review-item"><div class="review-label">阵营 / 势力</div><div class="review-value">${esc(state.alignment)} · ${esc(state.faction||'暂无所属势力')}</div></div>
+    <div class="review-item full"><div class="review-label">职业专精</div><div class="review-chips">${specs||'<span class="muted-note">尚未选择专精</span>'}</div></div>
+    <div class="review-item full"><div class="review-label">属性</div><div class="review-chips">${attrTags}</div></div>
+    <div class="review-item full"><div class="review-label">职业训练</div><div class="review-chips">${trainingTags||'<span class="muted-note">职业自带训练倾向</span>'}</div></div>
+    <div class="review-item full"><div class="review-label">初始能力</div><div class="review-chips">${abilityTags||'<span class="muted-note">未选择初始能力</span>'}</div></div>
+    <div class="review-item full"><div class="review-label">初始资源（已计入种族、训练与装备增幅）</div><div class="review-chips"><span class="review-chip">生命 ${resources.血量.当前} / ${resources.血量.上限}</span><span class="review-chip">魔力 ${resources.内力.当前} / ${resources.内力.上限}</span><span class="review-chip">体力 ${resources.体力.当前} / ${resources.体力.上限}</span><span class="review-chip">护盾 ${resources.护盾.当前} / ${resources.护盾.上限}</span></div></div>
+    <div class="review-item full"><div class="review-label">开场</div><div class="review-value">${esc(opening?.name||'未选择')}</div><div class="muted-note" style="margin-top:4px">${esc(opening?.editable?(state.openingCustom||'尚未填写自定义内容'):opening?.desc||'')}</div></div>
+  </div><div class="glass-panel"><div class="section-label">创建后写入的数据</div><div class="muted-note">角色身份、种族特性、职业特性、12 项属性、13 项训练、四类核心资源、初始能力、装备、物品、任务记录与世界时间。所有字段均采用当前艾瑟兰 MVU Schema 的字段名。</div></div></div>`;
+}
+
+// ── 渲染与导航 ─────────────────────────────────────────────────────────
+function buildProgress(){ $('progress-row').innerHTML=PAGES.map((p,i)=>`<span class="prog-dot" id="dot-${i}" title="${p.label}"></span>`).join(''); }
+function buildPages(){const wrap=$('page-wrap');wrap.innerHTML='';PAGES.forEach((p,i)=>{const node=document.createElement('section');node.className='page'+(i===0?' active':'');node.id='page-'+p.id;node.setAttribute('aria-label',p.label);node.innerHTML=pageContent(p.id);wrap.appendChild(node);});}
+function updateProgress(){PAGES.forEach((p,i)=>{const d=$('dot-'+i);d.className='prog-dot'+(i===currentPage?' active':i<currentPage?' done':'');});$('page-counter').textContent=`${currentPage+1} / ${PAGES.length}`;$('btn-prev').disabled=currentPage===0;const last=currentPage===PAGES.length-1;$('btn-next').style.display=last?'none':'';$('btn-confirm').style.display=last?'':'none';}
+function validatePage(id){
+  if(id==='origin'&&!state.origin){alert('请选择你的出身路径。');return false;}
+  if(id==='identity'){
+    state.name=($('name-input')?.value||state.name).trim();state.age=($('age-input')?.value||state.age).trim();
+    state.appearance=($('appearance-input')?.value||state.appearance).trim();state.personality=($('personality-input')?.value||state.personality).trim();state.background=($('background-input')?.value||state.background).trim();
+    if(!state.name){alert('请填写角色姓名。');return false;}
+    if(!/^[A-Za-zÀ-ÖØ-öø-ÿĀ-ž .’'\-]{2,40}$/.test(state.name)){alert('角色姓名请使用拉丁字母及常见西方奇幻姓名标点，不使用中文、日文或其他东方姓名。');return false;}
+    if(!state.race||!state.gender){alert('请选择种族与性别。');return false;}
+  }
+  if(id==='profession'){
+    state.subProfession=($('subprofession-input')?.value||state.subProfession).trim();state.faction=($('faction-input')?.value||state.faction).trim();
+    state.alignment=$('alignment-select')?.value||state.alignment;
+    if(!state.profession){alert('请选择职业。');return false;}
+  }
+  if(id==='opening'){
+    state.openingCustom=($('opening-custom-input')?.value||state.openingCustom).trim();
+    if(!state.openingId){alert('请选择开场地点或自定义开场。');return false;}
+    if(selectedOpening()?.editable&&!state.openingCustom){alert('请填写自定义开场描述。');return false;}
+  }
+  if(id==='build'&&state.abilities.length===0){alert('请至少选择一项初始能力。');return false;}
+  return true;
+}
+function navigate(direction){
+  const oldId=PAGES[currentPage].id;
+  if(direction>0&&!validatePage(oldId))return;
+  const next=Math.max(0,Math.min(PAGES.length-1,currentPage+direction));if(next===currentPage)return;
+  const oldNode=$('page-'+oldId);oldNode.classList.remove('active');oldNode.classList.add('exit');
+  currentPage=next;const newId=PAGES[currentPage].id;
+  if(newId==='build'||newId==='review')$('page-'+newId).innerHTML=pageContent(newId);
+  const newNode=$('page-'+newId);void newNode.offsetWidth;newNode.classList.add('active');
+  setTimeout(()=>oldNode.classList.remove('exit'),450);updateProgress();
+}
+
+// ── 选择器 ─────────────────────────────────────────────────────────────
+function selectOrigin(value){state.origin=value;$('page-origin').innerHTML=pageContent('origin');}
+function selectRace(value){
+  state.race=value;const options=raceSubraceOptions();if(!options.includes(state.subrace))state.subrace=options[0]||'';
+  const grid=$('race-grid');if(grid)grid.innerHTML=Object.entries(RACES).map(([name,r])=>`<button class="choice-card ${state.race===name?'selected':''}" onclick="selectRace('${name}')"><div class="choice-name">${name}</div><div class="choice-desc">${r.desc}</div></button>`).join('');
+  const select=$('subrace-select');if(select)select.innerHTML=options.map(x=>`<option value="${esc(x)}" ${state.subrace===x?'selected':''}>${esc(x)}</option>`).join('');
+}
+function selectGender(value){state.gender=value;$('gender-row').innerHTML=GENDERS.map(g=>`<button class="radio-btn ${state.gender===g?'selected':''}" onclick="selectGender('${g}')">${g}</button>`).join('');}
+function selectProfession(value){
+  state.profession=value;state.specializations=[];
+  $('class-grid').innerHTML=Object.entries(CLASSES).map(([name,c])=>`<button class="choice-card ${state.profession===name?'selected':''}" onclick="selectProfession('${name}')"><div class="choice-name">${name}</div><div class="choice-desc">${c.desc}</div></button>`).join('');
+  $('class-desc').textContent=currentClass().desc;$('specialization-list').innerHTML=renderSpecializations();
+}
+function toggleSpecialization(value){
+  const at=state.specializations.indexOf(value);if(at>=0)state.specializations.splice(at,1);else{if(state.specializations.length>=3){alert('最多选择三项职业专精。');return;}state.specializations.push(value);}
+  $('specialization-list').innerHTML=renderSpecializations();
+}
+function selectOpening(id){state.openingId=id;const open=selectedOpening();$('opening-grid').innerHTML=OPENINGS.map(o=>`<button class="choice-card ${state.openingId===o.id?'selected':''}" onclick="selectOpening(${o.id})"><div class="choice-tag">${o.tag}</div><div class="choice-name">${o.name}</div><div class="choice-desc">${o.desc}</div></button>`).join('');
+  $('opening-custom-wrap').style.display=open?.editable?'block':'none';$('opening-detail').textContent=open?.desc||'';}
+function adjustPoint(type,key,delta){
+  const isAttr=type==='attr';const bucket=isAttr?state.attributes:state.training;const prop=isAttr?'attrPointsLeft':'trainingPointsLeft';const max=isAttr?ATTR_MAX_ADD:TRAINING_MAX;
+  const manual=Number(bucket[key])||0;
+  const visible=isAttr?manual:(Number(classTrainingBonus()[key])||0)+manual;
+  if(delta>0&&(state[prop]<=0||visible>=max))return;
+  // 职业自带的训练点是固定天赋，只能调整玩家额外分配的点数，不能扣成负数。
+  if(delta<0&&manual<=0)return;
+  bucket[key]=manual+delta;state[prop]-=delta;
+  const list=$(isAttr?'attr-alloc-list':'training-alloc-list');const rows=isAttr?ATTRS:TRAININGS;list.innerHTML=renderAllocRows(rows,isAttr?state.attributes:effectiveTraining(),type,max);
+  $(isAttr?'attr-points-left':'training-points-left').textContent=state[prop];
+}
+function toggleAbility(name){
+  const at=state.abilities.indexOf(name);if(at>=0)state.abilities.splice(at,1);else{if(state.abilities.length>=MAX_ABILITIES){alert(`初始能力最多选择 ${MAX_ABILITIES} 项。`);return;}state.abilities.push(name);}
+  $('ability-grid').innerHTML=renderAbilityCards();$('ability-count').textContent=`已选择 ${state.abilities.length} / ${MAX_ABILITIES} 项`;
+}
+
+// ── MVU 初始数据构建 ────────────────────────────────────────────────────
+function createEquipmentEntry(name,category,profession,boost,other=''){
+  return {佩戴要求:{等级:1,职业限制:[profession]},增幅效果:clone(boost||{}),其他特效:other};
+}
+function buildStarterEquipment(profession){
+  const spec=CLASS_EQUIPMENT[profession]||CLASS_EQUIPMENT['无职业'];
+  const equipment={主武器:spec.weapon,防具:spec.armor,副手:spec.offhand,饰品:[null,null]};
+  const items={主武器类:{},防具类:{},副手类:{},饰品类:{},技能类:{},武功类:{},其他类:{}};
+  items.主武器类[spec.weapon]=createEquipmentEntry(spec.weapon,'主武器类',profession,spec.wb,'初始职业装备；可在冒险中更换。');
+  items.防具类[spec.armor]=createEquipmentEntry(spec.armor,'防具类',profession,spec.ab,'初始防护装备。');
+  items.副手类[spec.offhand]=createEquipmentEntry(spec.offhand,'副手类',profession,spec.ob,'初始副手或职业媒介。');
+  items.其他类['基础生命药剂']={数量:2,类型:'生命恢复',回复数值:30,成功概率:100,描述:'恢复少量生命值的基础药剂。'};
+  items.其他类['基础魔力药剂']={数量:2,类型:'魔力恢复',回复数值:25,成功概率:100,描述:'恢复少量魔力值的基础药剂。'};
+  items.其他类['旅行口粮']={数量:3,类型:'其他',回复数值:0,成功概率:100,描述:'普通旅行食物，可在旅途中食用。'};
+  return {equipment,items};
+}
+function buildInitialStatData(){
+  const race=currentRace(),cls=currentClass(),opening=selectedOpening();
+  const training=effectiveTraining();
+  const attrBase=effectiveAttributes();
+  const trainingBonus=calcTrainingAttributeBonus(training);
+  const {equipment,items}=buildStarterEquipment(state.profession);
+  const equippedNames=[
+    ['主武器类',equipment.主武器],['防具类',equipment.防具],['副手类',equipment.副手]
+  ];
+  const equipmentAttrBonus=Object.fromEntries(ATTRS.map(a=>[a.key,0]));
+  let hpBonus=0,mpBonus=0,staminaBonus=0,shieldBonus=0;
+  for(const [category,name] of equippedNames){
+    const effect=items[category]?.[name]?.增幅效果||{};
+    for(const attr of ATTRS)equipmentAttrBonus[attr.key]+=Number(effect[attr.key])||0;
+    hpBonus+=Number(effect.生命值??effect.血量值)||0;
+    mpBonus+=Number(effect.魔力值??effect.内力值)||0;
+    staminaBonus+=Number(effect.体力值)||0;
+    shieldBonus+=Number(effect.护盾值??effect.护盾)||0;
+  }
+  const attributes={};
+  for(const a of ATTRS)attributes[a.key]=(attrBase[a.key]||ATTR_BASE)+(trainingBonus[a.key]||0)+(equipmentAttrBonus[a.key]||0);
+  const level=1;
+  const hpMax=Math.max(1,100+attributes.体质*5+attributes.力量*2+hpBonus);
+  const mpMax=Math.max(1,60+attributes.智力*4+attributes.魔法亲和*5+attributes.内功修为*2+mpBonus);
+  const staminaMax=Math.max(1,80+attributes.体质*4+attributes.速度*2+staminaBonus);
+  const shieldMax=Math.max(0,shieldBonus);
+  const selectedAbilities=[];
+  for(const name of state.abilities){
+    const meta=cls.abilities.find(item=>item[0]===name);
+    if(meta)selectedAbilities.push(name);
+  }
+  // 将当前职业可选的起步能力登记进全局技能目录；只有玩家勾选的能力写入已掌握列表。
+  const skillRegistry=Object.fromEntries((cls.abilities||[]).map(item=>[item[0],item[1]]));
+  const trainingValues={};
+  for(const key of LEGACY_TRAINING_KEYS)trainingValues[key]=0;
+  for(const t of TRAININGS)trainingValues[t.key]=training[t.key]||0;
+  const specialty=[...state.specializations];
+  const player={
+    基础信息:{
+      姓名:state.name,种族:state.race,亚种:state.subrace,性别:state.gender,年龄:state.age||'未知',
+      职业:state.profession,副职业:state.subProfession||'',职业专精:specialty,
+      阵营:state.alignment||'中立',所属势力:state.faction||'',冒险者阶位:'未评级',
+      称号:state.origin==='异界来客'?'异界旅者':'初出茅庐',等级:level,经验值:0,下一级所需经验:60,
+    },
+    核心状态:{
+      血量:{当前:hpMax,上限:hpMax},内力:{当前:mpMax,上限:mpMax},体力:{当前:staminaMax,上限:staminaMax},护盾:{当前:shieldMax,上限:shieldMax},状态列表:[],
+    },
+    属性:attributes,
+    基本功加点:{点数:state.trainingPointsLeft,基本功:trainingValues},
+    领悟功法:selectedAbilities,主运内功:'',
+    装备:equipment,物品:items,金钱:25,
+    任务记录:[opening?.quest||'确认当前处境并确定下一步目标'],
+    种族特性:[...(race.traits||[])],
+    职业特性:[...(cls.spec||[]).filter(x=>specialty.includes(x)),...selectedAbilities.map(x=>`初始能力：${x}`)],
+  };
+  const world={
+    日期:'王历742年·春季·第十二日',时辰:'清晨初',地点类型:opening?.type||'城镇内',
+    区域名称:opening?.place||'未设定',天气:'晴朗',当前事件:opening?.editable?state.openingCustom:(opening?.event||''),
+  };
+  return {
+    $剧情控制:opening?.id||0,$抽奖:0,$mod:{艾瑟兰初始化:1,角色创建版本:100,异界来客:state.origin==='异界来客'?1:0},
+    世界:world,玩家:player,我方队友:{},角色:{},敌人:{},技能:skillRegistry,武功:clone(skillRegistry),后台操作记录:{},
+  };
+}
+
+// ── SillyTavern / TavernHelper 接口 ────────────────────────────────────
+async function confirmSetup(){
+  // 已经在最后确认页；再次按顺序校验所有必填项，避免漏掉隐藏页面中的未保存输入。
+  const checks=['origin','identity','profession','opening','build'];
+  for(const id of checks){if(!validatePage(id))return;}
+  const btn=$('btn-confirm');btn.disabled=true;btn.innerHTML='<span style="animation:spin 1s linear infinite">◌</span> 正在写入世界…';
+  try{
+    const Mvu=getMvu();if(!Mvu?.getMvuData||!Mvu?.replaceMvuData)throw new Error('未检测到 TavernHelper MVU 接口。请确认 MVU 插件已启用并且角色卡 Schema 已加载。');
+    let data=await Mvu.getMvuData({type:'message',message_id:0});
+    if(!data||typeof data!=='object')data={stat_data:{}};
+    data.stat_data=buildInitialStatData();
+    await Mvu.replaceMvuData(data,{type:'message',message_id:0});
+    await writeWorldbook();
+    fillInput();
+    $('success-overlay').classList.add('show');
+  }catch(error){
+    console.error('[艾瑟兰开场 UI] 初始化失败：',error);
+    btn.disabled=false;btn.textContent='启程　✦';
+    alert('角色初始化失败：'+(error?.message||String(error))+'\n\n请打开浏览器控制台查看详细信息。');
+  }
+}
+async function writeWorldbook(){
+  try{
+    const getNames=parentApi('getCharWorldbookNames');const createEntries=parentApi('createWorldbookEntries');
+    if(!getNames||!createEntries){console.warn('[艾瑟兰开场 UI] 世界书 API 不可用，跳过背景档案写入。');return;}
+    const books=await getNames('current');if(!books?.primary){console.warn('[艾瑟兰开场 UI] 角色卡未绑定主世界书，跳过档案写入。');return;}
+    const opening=selectedOpening();const entryName=`冒险者档案·${state.name}`;
+    const content=[
+      `【角色身份】${state.name}`,
+      `出身路径：${state.origin}`,
+      `种族：${state.race}；亚种：${state.subrace}`,
+      `性别：${state.gender}；年龄：${state.age||'未知'}`,
+      `职业：${state.profession}${state.subProfession?'；副职业：'+state.subProfession:''}`,
+      `职业专精：${state.specializations.join('、')||'尚未选择'}`,
+      `阵营：${state.alignment}；所属势力：${state.faction||'暂无'}`,
+      `外貌：${state.appearance||'未特别说明'}`,
+      `性格：${state.personality||'由后续经历展现'}`,
+      `个人经历：${state.background||'尚未补充'}`,
+      `种族特性：${(currentRace().traits||[]).join('、')}`,
+      `初始能力：${state.abilities.join('、')}`,
+      `开场：${opening?.name||'自定义开场'}`,
+      `开场描述：${opening?.editable?state.openingCustom:opening?.desc||''}`,
+      '叙事要求：角色姓名、种族与职业以此档案和 MVU 数据为准；不得擅自改写玩家已选择的身份。角色不是预设勇者或命定救世主，NPC 拥有独立目标与判断。'
+    ].join('\n');
+    await createEntries(books.primary,[{
+      name:entryName,strategy:{type:'constant',keys:[]},position:{type:'before_character_definition',order:100},content,
+      enabled:true,probability:100,recursion:{prevent_incoming:true,prevent_outgoing:true,delay_until:null},effect:{sticky:null,cooldown:null,delay:null},
+    }]);
+    const text=$('notice-text');if(text)text.textContent=`已在主世界书创建「${entryName}」。角色档案会随世界书一同参与后续剧情；如需重新开始，请先检查并处理旧档案条目。`;
+    $('notice-overlay').style.display='flex';
+  }catch(error){console.warn('[艾瑟兰开场 UI] 世界书写入失败，但 MVU 数据已写入：',error);}
+}
+function fillInput(){
+  const docs=[];try{if(window.top?.document)docs.push(window.top.document);}catch(e){}try{if(window.parent?.document)docs.push(window.parent.document);}catch(e){}docs.push(document);
+  let textarea=null;for(const doc of docs){try{textarea=doc.getElementById('send_textarea');if(textarea)break;}catch(e){}}
+  const opening=selectedOpening();const openingText=opening?.editable?state.openingCustom:opening?.desc||'';
+  const message=`【艾瑟兰角色创建完成】\n请读取已经写入本楼层 MVU 的「玩家」与「世界」数据，并以其为准展开第一幕。\n\n角色：${state.name}\n出身路径：${state.origin}\n种族：${state.race}（${state.subrace}）\n职业：${state.profession}${state.subProfession?' / '+state.subProfession:''}\n职业专精：${state.specializations.join('、')||'尚未选择'}\n阵营：${state.alignment}\n所属势力：${state.faction||'暂无'}\n外貌：${state.appearance||'未特别说明'}\n性格：${state.personality||'由后续经历展现'}\n个人经历：${state.background||'尚未补充'}\n种族特性：${(currentRace().traits||[]).join('、')}\n职业倾向：${(currentClass().spec||[]).join('、')}\n初始能力：${state.abilities.join('、')}\n开场：${opening?.name||'自定义'}\n开场设定：${openingText}\n\n请从当前地点、当前事件与在场人物开始叙事。不要重新分配或擅自改写已创建的种族、职业、属性、专精、能力、装备与资源；让 NPC 按其身份、利益和认知自然行动。`;
+  if(textarea){textarea.value=message;textarea.dispatchEvent(new Event('input',{bubbles:true}));textarea.dispatchEvent(new Event('change',{bubbles:true}));textarea.dispatchEvent(new KeyboardEvent('keyup',{bubbles:true}));textarea.focus();}
+  else console.warn('[艾瑟兰开场 UI] 未找到 SillyTavern send_textarea；MVU 数据已写入，但开场提示未自动填入。');
+}
+
+// ── 粒子背景与初始化 ───────────────────────────────────────────────────
+(function initParticles(){
+  const canvas=$('particle-canvas');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0,particles=[];
+  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:42},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.2,a:.15+Math.random()*.42,s:.12+Math.random()*.35,p:Math.random()*Math.PI*2}));}
+  let frame=0;function draw(){ctx.clearRect(0,0,w,h);for(const p of particles){p.y-=p.s;p.x+=Math.sin((frame/70)+p.p)*.12;if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(211,183,119,${p.a})`;ctx.fill();}frame++;requestAnimationFrame(draw);}resize();window.addEventListener('resize',resize);draw();
+})();
+function init(){
+  buildProgress();buildPages();updateProgress();
+  $('notice-overlay').addEventListener('click',e=>{if(e.target===$('notice-overlay'))$('notice-overlay').style.display='none';});
+  console.log('[艾瑟兰开场 UI] Aetherland opening-ui 1.0.0 已载入。');
+}
+init();
+</script>
+</body>
+</html>

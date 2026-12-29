@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>艾瑟兰异界物语 · 战斗界面</title>
+<meta name="description" content="艾瑟兰异界物语——多种族奇幻冒险战斗界面。">
+<style>
+:root{
+  --void:hsl(224,30%,5%);--deep:hsl(224,27%,8%);--surface:hsl(224,23%,12%);--surface2:hsl(224,20%,16%);
+  --gold:hsl(43,62%,57%);--gold-bright:hsl(46,78%,73%);--gold-dim:hsl(42,38%,38%);--gold-glow:hsla(43,70%,58%,.18);
+  --crimson:hsl(355,62%,52%);--jade:hsl(155,48%,48%);--azure:hsl(207,68%,62%);--violet:hsl(273,58%,68%);
+  --parchment:hsl(40,35%,90%);--parchment2:hsl(38,23%,70%);--text-dim:hsla(38,25%,85%,.45);
+  --border:hsla(43,62%,57%,.18);--border-hover:hsla(46,78%,73%,.48);--glass:hsla(224,25%,12%,.62);
+  --font-display:Georgia,'Noto Serif SC',serif;--font-body:'Noto Serif SC','Songti SC','SimSun',serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;overflow:hidden;background:var(--void);color:var(--parchment);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42}
+.ambient-glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 12% 15%,hsla(273,55%,32%,.13),transparent 70%),radial-gradient(ellipse 48% 55% at 88% 78%,hsla(207,60%,30%,.12),transparent 70%),radial-gradient(ellipse 80% 80% at 50% 50%,hsla(224,30%,3%,.5),transparent 100%)}
+.noise-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#root{position:relative;z-index:1;padding:9px;display:flex;flex-direction:column;gap:8px;max-width:1100px;margin:0 auto}
+.zone-lbl{position:relative;text-align:center;color:var(--gold);font-family:var(--font-display);font-size:13px;letter-spacing:5px;opacity:.86;margin-bottom:6px}
+.zone-lbl:before,.zone-lbl:after{content:'';position:absolute;top:50%;width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim))}
+.zone-lbl:before{right:calc(50% + 62px)}.zone-lbl:after{left:calc(50% + 62px);transform:rotate(180deg)}
+#atb-wrap,#enemy-zone,#ally-zone,#action-zone,#log-zone{border-radius:8px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#atb-wrap{background:var(--glass);border:1px solid var(--border);padding:6px 12px 8px;box-shadow:0 4px 20px #0005,inset 0 1px 0 hsla(43,62%,57%,.06)}
+#atb-track{height:48px;position:relative}
+#atb-track:before{content:'';position:absolute;left:1%;right:3%;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim) 15%,var(--gold-dim) 85%,transparent)}
+#atb-track:after{content:'行动';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:8px;color:var(--gold);border-left:1px solid var(--gold-dim);padding-left:3px;writing-mode:vertical-rl}
+.atb-tok{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2;transition:left .15s var(--ease)}
+.atb-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;border:2px solid;box-shadow:0 0 10px #0008}
+.dot-player{background:radial-gradient(circle at 35% 35%,var(--gold-bright),#5d4621);border-color:var(--gold)}
+.dot-ally{background:radial-gradient(circle at 35% 35%,#78c8ad,#174b3b);border-color:var(--jade)}
+.dot-enemy{background:radial-gradient(circle at 35% 35%,#e88b98,#5e1b2a);border-color:var(--crimson)}
+.atb-tok.acting .atb-dot{animation:tokenPulse .65s ease-in-out infinite alternate;box-shadow:0 0 18px var(--gold-glow)}
+@keyframes tokenPulse{to{transform:scale(1.22)}}
+.atb-lbl{font-size:9px;color:var(--parchment2);max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 4px #000}
+#enemy-zone{background:hsla(355,30%,10%,.34);border:1px solid hsla(355,62%,52%,.18);padding:8px 10px}
+#ally-zone{background:hsla(155,30%,10%,.3);border:1px solid hsla(155,48%,48%,.18);padding:8px 10px}
+#enemy-cards,#ally-cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.char-card{position:relative;min-width:148px;max-width:225px;flex:1 1 165px;padding:9px 11px;border-radius:8px;backdrop-filter:blur(8px);transition:transform .2s var(--ease),border-color .2s,box-shadow .2s;cursor:default}
+.char-card:hover{transform:translateY(-2px)}.c-enemy{background:linear-gradient(145deg,hsla(355,32%,16%,.62),hsla(224,22%,9%,.7));border:1px solid hsla(355,62%,52%,.25)}
+.c-player{background:linear-gradient(145deg,hsla(43,32%,16%,.65),hsla(224,22%,9%,.7));border:1px solid hsla(43,62%,57%,.3)}
+.c-ally{background:linear-gradient(145deg,hsla(155,28%,15%,.6),hsla(224,22%,9%,.7));border:1px solid hsla(155,48%,48%,.24)}
+.char-card.dead{opacity:.28;filter:grayscale(.9)}.char-card.selectable{cursor:pointer}.char-card.selectable:hover{border-color:var(--gold-bright);box-shadow:0 0 18px var(--gold-glow);transform:translateY(-3px)}
+.char-card.targeted{border-color:var(--gold-bright);box-shadow:0 0 18px var(--gold-glow);animation:targetPulse 1.5s infinite}
+.char-card.acting-now{border-color:var(--gold-bright)!important;box-shadow:0 0 16px var(--gold-glow);animation:actingPulse 1.6s infinite}
+@keyframes actingPulse{50%{box-shadow:0 0 24px hsla(43,72%,58%,.36)}}
+.tgt-arr{display:none;position:absolute;top:-13px;left:50%;transform:translateX(-50%);color:var(--gold-bright);animation:arrBounce .45s infinite alternate}.targeted .tgt-arr{display:block}@keyframes arrBounce{to{top:-6px}}
+.guard-tag{display:none;position:absolute;top:4px;right:5px;font-size:9px;color:var(--jade);border:1px solid hsla(155,48%,48%,.4);padding:1px 5px;border-radius:4px}.char-card.guarding .guard-tag{display:block}
+.c-header{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}.c-lv{font-size:9px;color:var(--gold);border:1px solid var(--border);padding:0 4px;border-radius:3px;flex-shrink:0}.c-name{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--parchment)}
+.c-title{font-size:10px;color:var(--parchment2);margin-bottom:5px}.c-meta{font-size:9px;color:var(--text-dim);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-wrap{margin-bottom:4px}.bar-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}.bar-lbl{font-size:9px;color:var(--parchment2)}.bar-val{font-size:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar-track{height:6px;border-radius:4px;background:hsla(224,20%,24%,.6);overflow:hidden;position:relative;box-shadow:inset 0 1px 3px #0008}.bar-fill{height:100%;border-radius:4px;transition:width .35s var(--ease)}
+.f-hp{background:linear-gradient(90deg,#762b3a,var(--crimson));box-shadow:0 0 7px hsla(355,62%,52%,.3)}.f-mp{background:linear-gradient(90deg,#275080,var(--azure));box-shadow:0 0 7px hsla(207,68%,62%,.3)}
+.f-stamina{background:linear-gradient(90deg,#72531d,var(--gold));}.f-shield{background:linear-gradient(90deg,#334d8b,#8ba9f0)}
+.hp-low .f-hp{animation:hpPulse 1.2s infinite}@keyframes hpPulse{50%{opacity:.55;box-shadow:0 0 16px hsla(355,62%,52%,.6)}}
+.st-row{display:flex;flex-wrap:wrap;gap:3px;min-height:15px;margin-top:4px}.s-bd{font-size:9px;padding:1px 5px;border-radius:4px;line-height:14px;white-space:nowrap}.s-buff{background:hsla(155,48%,48%,.12);color:#80d5b6;border:1px solid hsla(155,48%,48%,.25)}.s-ctrl{background:hsla(273,58%,68%,.12);color:#d0a4ed;border:1px solid hsla(273,58%,68%,.25)}.s-debuff{background:hsla(355,62%,52%,.12);color:#e88f9a;border:1px solid hsla(355,62%,52%,.25)}
+#turn-banner{text-align:center;font-family:var(--font-display);font-size:15px;color:var(--gold-bright);letter-spacing:3px;min-height:22px;padding:2px;text-shadow:0 0 18px var(--gold-glow)}
+#tgt-hint{display:none;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--gold);font-size:12px;letter-spacing:2px;padding:2px}#tgt-hint.show{display:flex}.cancel-btn{font-size:10px;color:var(--parchment2);cursor:pointer;background:var(--surface);border:1px solid var(--border);padding:2px 9px;border-radius:4px}
+#ctrl-row{display:flex;gap:5px;justify-content:flex-start;padding:0 7px}.ctrl-btn{height:28px;padding:0 9px;border-radius:4px;font-family:var(--font-body);font-size:10px;cursor:pointer;border:1px solid var(--border);color:var(--parchment2);background:hsla(224,20%,10%,.75);transition:all .2s}.ctrl-btn:hover,.ctrl-btn.active{border-color:var(--gold);color:var(--gold-bright);background:var(--gold-glow)}.spd-btn.active{border-color:var(--azure);color:var(--azure)}
+#action-zone{background:var(--glass);border:1px solid var(--border);padding:8px 10px;box-shadow:0 4px 20px #0005;transition:opacity .2s}#action-zone.off{opacity:.3;pointer-events:none}#actor-lbl{text-align:center;font-size:11px;color:var(--parchment2);letter-spacing:2px;margin-bottom:6px}
+#btn-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}.act-btn{flex:1;min-width:65px;max-width:115px;height:42px;border-radius:6px;border:1px solid var(--border);background:hsla(224,20%,8%,.7);color:var(--gold-dim);font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}.act-btn:hover:not(:disabled){border-color:var(--border-hover);color:var(--gold-bright);transform:translateY(-2px);box-shadow:0 4px 12px #0005}.act-btn:disabled{opacity:.25;cursor:not-allowed}.act-btn.on{border-color:var(--gold);color:var(--gold-bright);background:var(--gold-glow)}.btn-atk{border-color:hsla(355,62%,52%,.35);color:#df8794}.btn-def{border-color:hsla(207,68%,62%,.32);color:#92bce9}.btn-flee{border-color:hsla(155,48%,48%,.25);color:#90cdb6}
+.sub-panel{display:none;margin-top:8px;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;background:hsla(224,26%,7%,.94)}.sub-panel.open{display:block}.sub-panel::-webkit-scrollbar,#log-zone::-webkit-scrollbar{width:4px}.sub-panel::-webkit-scrollbar-thumb,#log-zone::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:3px}
+.ability-row,.item-row,.guard-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center;padding:9px 11px;border-bottom:1px solid hsla(43,62%,57%,.07);cursor:pointer;transition:background .15s}.ability-row:last-child,.item-row:last-child,.guard-row:last-child{border-bottom:0}.ability-row:hover:not(.disabled),.item-row:hover:not(.disabled),.guard-row:hover{background:hsla(43,62%,57%,.08)}.ability-row.disabled,.item-row.disabled{opacity:.34;cursor:not-allowed}.ability-name{font-size:12px;color:var(--parchment);font-weight:600}.ability-category{font-size:9px;color:var(--violet);border:1px solid hsla(273,58%,68%,.3);padding:1px 5px;border-radius:3px;margin-left:5px}.ability-desc{font-size:10px;color:var(--parchment2);opacity:.75;line-height:1.5;margin-top:3px}.ability-cost{font-size:10px;color:var(--azure);white-space:nowrap;text-align:right}.ability-state{font-size:9px;color:var(--crimson);text-align:right}.item-name,.guard-name{font-size:12px;color:var(--parchment)}.item-desc,.guard-sub{font-size:10px;color:var(--parchment2);margin-top:2px}.item-count{font-size:10px;color:var(--gold);white-space:nowrap}
+#log-zone{background:hsla(224,26%,7%,.78);border:1px solid var(--border);padding:8px 11px;max-height:155px;overflow-y:auto;font-size:11px;line-height:1.85;color:hsla(40,35%,90%,.78)}#log-zone>div{animation:logIn .2s var(--ease)}@keyframes logIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.l-sys{color:var(--gold);font-weight:700;text-align:center;letter-spacing:1px}.l-dmg{color:#e68a96}.l-heal{color:#80d5b6}.l-buff{color:#91bce9}.l-miss{color:var(--parchment2);font-style:italic}.l-crit{color:var(--gold-bright);font-weight:700}.l-flee{color:#80d5b6}.l-warn{color:#ef939b;font-weight:700;text-align:center}
+#modal-bg{display:none;position:fixed;inset:0;z-index:200;background:hsla(224,30%,3%,.88);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px}#modal-bg.open{display:flex}#modal-box{width:min(390px,100%);max-height:88vh;display:flex;flex-direction:column;text-align:center;padding:19px;background:linear-gradient(155deg,var(--surface2),var(--deep));border:1px solid var(--border-hover);border-radius:11px;box-shadow:0 20px 60px #000b,0 0 40px var(--gold-glow);animation:modalIn .3s var(--ease)}@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}#modal-title{font-family:var(--font-display);font-size:25px;letter-spacing:5px;margin-bottom:9px;flex-shrink:0}#modal-title.win{color:var(--gold-bright)}#modal-title.lose{color:var(--crimson)}#modal-title.flee{color:var(--jade)}#modal-sum{font-size:11px;color:var(--parchment2);line-height:1.85;text-align:left;border-top:1px solid var(--border);padding:10px 4px 12px;overflow-y:auto;flex:1}#modal-btns{flex-shrink:0}.mbtn{width:100%;height:38px;margin-bottom:7px;border-radius:6px;border:1px solid var(--gold-dim);background:var(--gold-glow);color:var(--parchment);font-family:var(--font-body);font-size:12px;cursor:pointer;letter-spacing:2px}.mbtn:hover{border-color:var(--gold);background:hsla(43,62%,57%,.2)}.mbtn:disabled{opacity:.3;cursor:not-allowed}.mbtn.sec{font-size:10px;color:var(--parchment2);background:transparent;border-color:var(--border)}.settle-choices{display:flex;gap:6px;margin:8px 0}.settle-choice{flex:1;padding:7px 2px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--parchment2);font-size:10px;cursor:pointer}.settle-choice.selected{border-color:var(--gold);color:var(--gold-bright);background:var(--gold-glow)}
+.float-txt{position:fixed;z-index:300;pointer-events:none;font-family:var(--font-display);font-weight:800;text-shadow:0 2px 8px #000,0 0 12px currentColor;animation:floatUp 1s ease-out forwards}@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1.08)}35%{opacity:1;transform:translateY(-17px) scale(1.15)}100%{opacity:0;transform:translateY(-43px) scale(.75)}}
+.fx-ring{position:fixed;z-index:299;pointer-events:none;width:72px;height:72px;border-radius:50%;border:2px solid var(--fx-color,var(--gold-bright));box-shadow:0 0 18px var(--fx-color,var(--gold-bright)),inset 0 0 18px var(--fx-color,var(--gold-bright));animation:ringOut .55s ease-out forwards}@keyframes ringOut{from{opacity:.9;transform:translate(-50%,-50%) scale(.2)}to{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+.fx-flash{animation:flashCard .5s ease-out}@keyframes flashCard{0%{box-shadow:inset 0 0 18px var(--fx-color,var(--gold))}100%{box-shadow:none}}
+#toast{position:fixed;bottom:13px;left:50%;transform:translateX(-50%) translateY(10px);z-index:400;opacity:0;pointer-events:none;max-width:90%;white-space:nowrap;padding:7px 17px;border-radius:20px;border:1px solid var(--border);background:hsla(224,28%,7%,.95);color:var(--parchment);font-size:11px;transition:all .25s}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:560px){#root{padding:6px;gap:6px}.char-card{min-width:135px;flex-basis:145px;padding:8px}.c-name{font-size:12px}.act-btn{min-width:58px;max-width:none;font-size:10px}.ability-row{padding:8px}.zone-lbl{font-size:11px}.bar-val{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas><div class="ambient-glow"></div><div class="noise-overlay"></div>
+<div id="root">
+  <section id="atb-wrap"><div class="zone-lbl">行 动 顺 序</div><div id="atb-track"></div></section>
+  <section id="enemy-zone"><div class="zone-lbl">敌 对 单 位</div><div id="enemy-cards"></div></section>
+  <div id="turn-banner"></div>
+  <div id="tgt-hint"><span>选择目标</span><button class="cancel-btn" onclick="cancelSelect()">取消</button></div>
+  <section id="ally-zone"><div class="zone-lbl">冒 险 者 队 伍</div><div id="ally-cards"></div></section>
+  <div id="ctrl-row">
+    <button class="ctrl-btn" id="b-auto" onclick="toggleAuto()">自动</button>
+    <button class="ctrl-btn spd-btn" id="b-spd2" onclick="toggleSpeed(2)">2x</button>
+    <button class="ctrl-btn spd-btn" id="b-spd4" onclick="toggleSpeed(4)">4x</button>
+    <button class="ctrl-btn active" id="b-sfx" onclick="toggleSfx()">音效开</button>
+  </div>
+  <section id="action-zone" class="off">
+    <div id="actor-lbl"></div>
+    <div id="btn-row">
+      <button class="act-btn btn-atk" id="b-atk" onclick="onAct('attack')">普通攻击</button>
+      <button class="act-btn" id="b-ability" onclick="onAct('ability')">能力</button>
+      <button class="act-btn btn-def" id="b-def" onclick="onAct('defend')">防御</button>
+      <button class="act-btn btn-def" id="b-guard" onclick="onAct('guard')">护卫</button>
+      <button class="act-btn" id="b-item" onclick="onAct('item')">道具</button>
+      <button class="act-btn btn-flee" id="b-flee" onclick="onAct('flee')">撤退</button>
+    </div>
+    <div class="sub-panel" id="p-ability"></div>
+    <div class="sub-panel" id="p-item"></div>
+    <div class="sub-panel" id="p-guard"></div>
+  </section>
+  <section id="log-zone" aria-live="polite"></section>
+</div>
+<div id="modal-bg"><div id="modal-box"><div id="modal-title"></div><div id="modal-sum"></div><div id="modal-btns"><button class="mbtn" id="btn-settle" onclick="doSettle()">保存战斗结果</button><button class="mbtn sec" onclick="doRetry()">重新读取战场</button></div></div></div>
+<div id="toast"></div>
+<script>
+'use strict';
+
+// 艾瑟兰战斗 UI：直接读取最新版 MVU 的玩家、队友、敌人、技能和资源字段。
+// 战斗在界面内暂存，点击结算后一次性写回当前 AI 回复楼层。
+
+const RESOURCES = [
+  {key:'血量',local:'hp',label:'生命',color:'hp'},
+  {key:'内力',local:'mp',label:'魔力',color:'mp'},
+  {key:'体力',local:'stamina',label:'体力',color:'stamina'},
+  {key:'护盾',local:'shield',label:'护盾',color:'shield'},
+];
+const STAT_KEYS = ['力量','速度','防御力','内功修为','身法','体质','智力','感知','意志','魅力','幸运','魔法亲和'];
+const TRAINING_KEYS = ['近战技艺','远程技艺','防护技艺','奥术学识','神术学识','自然魔法','精神魔法','召唤学识','炼金术','锻造工艺','潜行','生存','交涉'];
+const CATEGORY_LABEL = {战技:'战技',法术:'法术',被动技能:'被动',职业能力:'职业',种族能力:'种族',生活技能:'生活'};
+const CONTROL_STATUS = ['眩晕','冰冻','束缚','恐惧','沉默'];
+const DEBUFF_STATUS = ['中毒','灼烧','流血','虚弱','迟缓','沉默','恐惧','束缚','冰冻','眩晕'];
+const BUFF_STATUS = ['力量强化','防御强化','速度强化','迅捷','专注','生命恢复','魔力恢复','体力恢复','免疫','护盾强化'];
+const q = id => document.getElementById(id);
+const clamp = (v,min,max) => Math.min(max,Math.max(min,Number(v)||0));
+const rand = (a,b) => a + Math.random()*(b-a);
+const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
+const esc = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const host = (()=>{try{return window.parent||window;}catch(_){return window;}})();
+function hostApi(name){try{return host[name]||window[name]||null;}catch(_){return window[name]||null;}}
+function getMvu(){return hostApi('Mvu');}
+function getLastMessageId(){const fn=hostApi('getLastMessageId');try{return typeof fn==='function'?Number(fn()):-1;}catch(_){return -1;}}
+
+let ABILITY_LIB = Object.create(null);
+let G = {
+  phase:'boot',actors:{},pKeys:[],eKeys:[],atbProg:{},curKey:null,pending:null,tgtMode:null,
+  defending:new Set(),guardMap:{},statuses:{},initialStatusNames:{},cooldowns:{},roundCount:0,result:null,
+  aiMsgId:null,mvuEnvelope:null,battleLog:[],itemsUsed:{},expGained:0,goldGained:0,
+  charExp:{},charCurLv:{},charCurExp:{},trainingPoints:{},levelUps:{},settleChoice:null,
+  itemUsageLimit:0,
+};
+let _speedMul=1,_autoMode=false,_sfxOn=true,_toastTimer=null,_atbTimer=null,_audioCtx=null;
+const allKeys=()=>[...G.pKeys,...G.eKeys];
+const getActor=key=>G.actors[key]||null;
+const aliveParty=()=>G.pKeys.filter(k=>getActor(k)?.alive);
+const aliveEnemies=()=>G.eKeys.filter(k=>getActor(k)?.alive);
+function toast(message,ms=2300){const el=q('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(_toastTimer);_toastTimer=setTimeout(()=>el.classList.remove('show'),ms);}
+function log(message,cls=''){const box=q('log-zone');if(!box)return;const row=document.createElement('div');row.className=cls;row.textContent=message;box.appendChild(row);box.scrollTop=box.scrollHeight;}
+function floatText(key,text,color='var(--gold-bright)',size='17px'){const card=q(`card-${key}`);if(!card)return;const r=card.getBoundingClientRect();const el=document.createElement('div');el.className='float-txt';el.style.cssText=`left:${r.left+r.width/2-14}px;top:${r.top+r.height*.3}px;color:${color};font-size:${size}`;el.textContent=text;document.body.appendChild(el);setTimeout(()=>el.remove(),1050);}
+function visualPulse(key,color='var(--gold-bright)'){const card=q(`card-${key}`);if(!card)return;card.classList.add('fx-flash');card.style.setProperty('--fx-color',color);setTimeout(()=>card.classList.remove('fx-flash'),520);const r=card.getBoundingClientRect();const ring=document.createElement('div');ring.className='fx-ring';ring.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--fx-color:${color}`;document.body.appendChild(ring);setTimeout(()=>ring.remove(),600);}
+function sound(kind='hit'){if(!_sfxOn)return;try{_audioCtx=_audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(_audioCtx.state==='suspended')_audioCtx.resume();const osc=_audioCtx.createOscillator(),gain=_audioCtx.createGain();const tones={hit:[180,.09],magic:[520,.16],heal:[740,.18],shield:[320,.12],win:[880,.26],lose:[110,.3]};const [freq,dur]=tones[kind]||tones.hit;osc.type=kind==='magic'?'sine':'triangle';osc.frequency.setValueAtTime(freq,_audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(Math.max(55,freq*.62),_audioCtx.currentTime+dur);gain.gain.setValueAtTime(.045,_audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,_audioCtx.currentTime+dur);osc.connect(gain);gain.connect(_audioCtx.destination);osc.start();osc.stop(_audioCtx.currentTime+dur);}catch(_){}}
+function toggleSfx(){_sfxOn=!_sfxOn;const b=q('b-sfx');b.textContent=_sfxOn?'音效开':'音效关';b.classList.toggle('active',_sfxOn);}
+function toggleAuto(){_autoMode=!_autoMode;const b=q('b-auto');b.textContent=_autoMode?'停止自动':'自动';b.classList.toggle('active',_autoMode);syncButtons();if(_autoMode&&G.phase==='waitInput'&&G.curKey){G.phase='autoTurn';setTimeout(()=>autoPartyAct(G.curKey),tick(360));}}
+function toggleSpeed(value){_speedMul=_speedMul===value?1:value;q('b-spd2').classList.toggle('active',_speedMul===2);q('b-spd4').classList.toggle('active',_speedMul===4);}
+function tick(ms){return Math.max(20,ms/_speedMul);}
+function syncButtons(){['b-atk','b-ability','b-def','b-guard','b-item','b-flee'].forEach(id=>{const el=q(id);if(el){el.disabled=_autoMode;el.style.opacity=_autoMode?'.35':'';}});}
+
+async function resolveLatestAssistantId(){
+  const id=getLastMessageId();
+  const getMessages=hostApi('getChatMessages');
+  if(typeof getMessages==='function'&&Number.isFinite(id)&&id>=0){
+    try{const messages=await getMessages(`0-${id}`);for(let i=(messages||[]).length-1;i>=0;i--){const m=messages[i];if(m?.role==='assistant'||m?.is_user===false)return m.message_id??m.mes_id??id;}}catch(_){}
+  }
+  try{const chat=host.SillyTavern?.getContext?.()?.chat||window.SillyTavern?.getContext?.()?.chat;if(Array.isArray(chat)){for(let i=chat.length-1;i>=0;i--){if(chat[i]&&chat[i].is_user===false)return chat[i].message_id??chat[i].mes_id??i;}}}catch(_){}
+  return Number.isFinite(id)&&id>=0?id:null;
+}
+async function loadBattleData(){
+  const stateFn=hostApi('WX_GET_STATE');
+  if(typeof stateFn==='function'){
+    try{const state=await stateFn();if(state?.ok&&state.stat_data){const messageId=state.aiMsgId??await resolveLatestAssistantId();const Mvu=getMvu();let envelope=null;if(Mvu?.getMvuData&&messageId!=null)envelope=await Mvu.getMvuData({type:'message',message_id:messageId});if(envelope?.stat_data){G.aiMsgId=messageId;G.mvuEnvelope=envelope;return envelope;}return {stat_data:state.stat_data};}}catch(error){console.warn('[艾瑟兰战斗] 控制器状态接口不可用，尝试 MVU 直读：',error);}
+  }
+  const Mvu=getMvu();if(!Mvu?.getMvuData)throw new Error('MVU 未就绪，请确认 TavernHelper 和艾瑟兰 MVU Schema 已启用。');
+  const messageId=await resolveLatestAssistantId();if(messageId==null)throw new Error('无法定位当前 AI 回复楼层。');
+  const envelope=await Mvu.getMvuData({type:'message',message_id:messageId});if(!envelope?.stat_data)throw new Error('当前 AI 回复没有有效的 stat_data。');
+  G.aiMsgId=messageId;G.mvuEnvelope=envelope;return envelope;
+}
+function readAbilityLibrary(stat){
+  ABILITY_LIB=Object.create(null);
+  const api=hostApi('WX_GET_ALL_ABILITIES');
+  try{const result=typeof api==='function'?api():null;if(result&&typeof result==='object')ABILITY_LIB={...result};}catch(error){console.warn('[艾瑟兰战斗] 读取能力目录失败：',error);}
+  for(const [name,raw] of Object.entries(stat?.技能||{}))if(!ABILITY_LIB[name])ABILITY_LIB[name]=raw;
+  const bag=stat?.玩家?.物品||{};
+  for(const [name,raw] of Object.entries(bag.技能类||{}))if(!ABILITY_LIB[name])ABILITY_LIB[name]=raw;
+}
+function normalizeCategory(raw){const cat=typeof raw==='string'?raw:(raw?.类别||'战技');return CATEGORY_LABEL[cat]?cat:'战技';}
+function abilityMeta(name,actor){
+  const raw=ABILITY_LIB[name]&&typeof ABILITY_LIB[name]==='object'?ABILITY_LIB[name]:{};
+  const cat=normalizeCategory(ABILITY_LIB[name]??raw);
+  const desc=raw.描述||raw.说明||'';
+  const text=`${name} ${desc}`;
+  const isMagic=cat==='法术'||/奥术|魔法|神术|咒文|元素|施法|魔力/.test(text);
+  let effect=raw.效果类型||raw.效果||'';
+  const effectAliases={攻击:'伤害',物理伤害:'伤害',魔法伤害:'伤害',恢复生命:'治疗',生命恢复:'治疗',恢复生命值:'治疗',治疗术:'治疗',恢复魔力:'魔力恢复',回复魔力:'魔力恢复',恢复体力:'体力恢复',回复体力:'体力恢复',护盾生成:'护盾',屏障:'护盾',驱散:'净化',清除状态:'净化',清除负面状态:'净化',强化:'增益',控制类:'控制'};
+  effect=effectAliases[effect]||effect;
+  if(!effect){
+    if(/治疗|治愈|疗愈|恢复生命|圣疗|愈合/.test(text))effect='治疗';
+    else if(/恢复魔力|回复魔力|回魔/.test(text))effect='魔力恢复';
+    else if(/恢复体力|回复体力/.test(text))effect='体力恢复';
+    else if(/护盾|屏障|守护|防护/.test(text))effect='护盾';
+    else if(/净化|驱散/.test(text))effect='净化';
+    else if(/束缚|冰冻|沉默|恐惧|眩晕|定身/.test(text))effect='控制';
+    else if(cat==='被动技能'||cat==='生活技能')effect='被动';
+    else effect='伤害';
+  }
+  const rawRange=raw.作用范围||raw.目标范围||raw.目标||'';
+  let range=rawRange;
+  if(!range||range==='未注明'){range=['治疗','护盾','净化','增益','魔力恢复','体力恢复'].includes(effect)?'我方单体':'敌方单体';}
+  if(/自身|仅我|自己/.test(range))range='仅我';
+  else if(/我方.*(群体|全体|全员)|友方.*(群体|全体|全员)|盟友.*(群体|全体|全员)/.test(range))range='我方群体';
+  else if(/我方|友方|盟友/.test(range))range='我方单体';
+  else if(/敌方.*(群体|全体|全员)|群体|全体|范围/.test(range))range='敌方群体';
+  else range='敌方单体';
+  const levelReq=Number(raw.等级要求??raw.等级??1)||1;
+  const manaRaw=raw.魔力消耗??raw.消耗魔力;
+  const staminaRaw=raw.体力消耗??raw.消耗体力;
+  const manaValue=Number(manaRaw);
+  const staminaValue=Number(staminaRaw);
+  const manaDefault=cat==='法术'?8:(isMagic&&cat!=='被动技能'&&cat!=='生活技能'?5:0);
+  const staminaDefault=cat==='战技'?7:(cat==='职业能力'&&!isMagic?5:0);
+  const manaCost=manaRaw==null||(!Number.isNaN(manaValue)&&manaValue===0&&manaDefault>0&&raw.免费施法!==true)?manaDefault:Math.max(0,manaValue||0);
+  const staminaCost=staminaRaw==null||(!Number.isNaN(staminaValue)&&staminaValue===0&&staminaDefault>0&&raw.无需体力消耗!==true)?staminaDefault:Math.max(0,staminaValue||0);
+  const cdRaw=raw.冷却回合 ?? ((Array.isArray(raw.冷却)?raw.冷却[0]:raw.冷却) || 0);
+  const cooldown=Math.max(0,Number(cdRaw)||0);
+  const explicitPower=raw.基础效果值??raw.基础威力??raw.威力??raw.效果值;
+  const statKey=raw.属性附加影响||(isMagic?'魔法亲和':cat==='战技'?'力量':cat==='职业能力'?'意志':'智力');
+  const trainingKey=raw.训练要求||raw.专精|| (cat==='战技'?'近战技艺':cat==='法术'?( /神术|圣/.test(text)?'神术学识':/自然|德鲁伊/.test(text)?'自然魔法':'奥术学识'):'');
+  const status=raw.影响状态&&raw.影响状态.名称!=='无'?clone(raw.影响状态):null;
+  if(status){const chance=Number(status.成功率??status.触发率??1);status.成功率=chance>1?clamp(chance/100,0,1):clamp(chance,0,1);}
+  const rawHit=Number(raw.命中率??.94);
+  const hitRate=rawHit>1?clamp(rawHit/100,.2,1):clamp(rawHit,.2,1);
+  const varianceRaw=Array.isArray(raw.伤害浮动)?raw.伤害浮动:[.9,1.1];
+  const variance=varianceRaw.map(v=>Number(v)>1?Number(v)/100:Number(v));
+  const toList=value=>Array.isArray(value)?value:(value? [String(value)] : []);
+  const professionReq=toList(raw.职业要求||raw.职业限制);
+  const raceReq=toList(raw.种族要求||raw.种族限制);
+  const active=effect!=='被动'&&cat!=='被动技能'&&cat!=='生活技能';
+  return {名字:name,类别:cat,描述:desc,效果类型:effect,作用范围:range,主动:active,active,魔力消耗:manaCost,体力消耗:staminaCost,冷却回合:cooldown,等级要求:levelReq,属性附加影响:statKey,训练要求:trainingKey,基础效果值:explicitPower==null?null:Math.max(0,Number(explicitPower)||0),命中率:hitRate,伤害浮动:variance,影响状态:status,职业要求:professionReq,种族要求:raceReq,专精要求:raw.专精要求||raw.佩戴要求||{},原始:raw};
+}
+function getLearnedAbilities(actor){return (actor?.abilities||[]).map(name=>abilityMeta(name,actor));}
+function parseStatuses(list){if(!Array.isArray(list))return[];return list.map(s=>{if(typeof s==='string')return s&&s!=='无'?{名称:s,数值:0,剩余回合:2}:null;if(s&&typeof s==='object'&&s.名称)return {...s,数值:Number(s.数值)||0,剩余回合:s.剩余回合??2};return null;}).filter(Boolean);}
+function resource(value,max,fallback){const upper=Math.max(0,Number(max??fallback)||0);return{cur:clamp(value??upper,0,upper),max:upper};}
+function buildActor(key,type,data,stat){
+  const info=data?.基础信息||{},core=data?.核心状态||{},attr=data?.属性||{};
+  const lv=Math.max(1,Number(info.等级)||1);
+  const hpFallback=100+(Number(attr.体质)||10)*5+(Number(attr.力量)||10)*2;
+  const mpFallback=60+(Number(attr.智力)||10)*4+(Number(attr.魔法亲和)||10)*5+(Number(attr.内功修为)||10)*2;
+  const staminaFallback=80+(Number(attr.体质)||10)*4+(Number(attr.速度)||10)*2;
+  const hp=resource(core.血量?.当前,core.血量?.上限,hpFallback);
+  const mp=resource(core.内力?.当前,core.内力?.上限,mpFallback);
+  const stamina=resource(core.体力?.当前,core.体力?.上限,staminaFallback);
+  const shield=resource(core.护盾?.当前,Math.max(Number(core.护盾?.上限)||0,Number(core.护盾?.当前)||0),0);
+  const learned=Array.isArray(data?.领悟功法)?[...data.领悟功法]:[];
+  const training=data?.基本功加点?.基本功||data?.基本功||{};
+  const equipment=data?.装备||{};
+  return {key,type,name:info.姓名||key,title:info.称号||'',race:info.种族||'未设定',subrace:info.亚种||'',profession:info.职业||'未设定',secondaryProfession:info.副职业||'',specializations:Array.isArray(info.职业专精)?[...info.职业专精]:[],faction:info.阵营||'',rank:info.冒险者阶位||'',level:lv,
+    hp,mp,stamina,shield,attr:{...attr},training:{...training},abilities:learned,focusAbility:data?.主运内功||'',
+    equipment:clone(equipment),weaponName:equipment.主武器||'',items:data?.物品||{},status:parseStatuses(core.状态列表),alive:hp.cur>0,exp:Number(info.经验值)||0,nextExp:Number(info.下一级所需经验)||0,
+    threat:data?.威胁等级||'',tendency:data?.行为倾向||'',gold:Number(data?.金钱)||0};
+}
+function getAttr(key,name){const a=getActor(key);if(!a)return 0;let value=Number(a.attr[name])||0;const statuses=G.statuses[key]||[];if(name==='力量'&&statuses.some(s=>s.名称==='力量强化'))value*=1.2;if(name==='防御力'&&statuses.some(s=>s.名称==='防御强化'))value*=1.3;if(name==='速度'&&statuses.some(s=>s.名称==='迅捷'||s.名称==='速度强化'))value*=1.2;return Math.floor(value);}
+function getTraining(key,name){const a=getActor(key);return Math.max(0,Number(a?.training?.[name])||0);}
+function abilityAllowed(key,meta){const a=getActor(key);if(!a||!meta?.active)return false;if(a.level<meta.等级要求)return false;if(meta.职业要求.length&&!meta.职业要求.includes(a.profession))return false;if(meta.种族要求.length&&!meta.种族要求.includes(a.race)&&!meta.种族要求.includes(a.subrace))return false;for(const [k,v] of Object.entries(meta.专精要求||{})){if(typeof v!=='number')continue;if(STAT_KEYS.includes(k)){if(getAttr(key,k)<v)return false;}else if(getTraining(key,k)<v)return false;}return true;}
+function abilityPower(key,meta){const base=meta.基础效果值;if(base!=null)return base;const stat=getAttr(key,meta.属性附加影响);const train=getTraining(key,meta.训练要求);if(meta.效果类型==='治疗')return Math.max(12,24+stat*1.15+train*.7);if(meta.效果类型==='护盾')return Math.max(12,22+stat*.95+train*.65);if(meta.效果类型==='净化'||meta.效果类型==='增益'||meta.效果类型==='控制')return 0;return Math.max(10,20+stat*1.2+train*.8);}
+function getMvuStatEnvelope(messageId){const Mvu=getMvu();if(!Mvu?.getMvuData)throw new Error('MVU 读取接口不可用。');return Mvu.getMvuData({type:'message',message_id:messageId});}
+
+function initParticles(){const canvas=q('particle-canvas');if(!canvas)return;const ctx=canvas.getContext('2d');let particles=[],raf;const resize=()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;};const create=()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.22,vy:-Math.random()*.26-.05,r:.5+Math.random()*1.2,a:.12+Math.random()*.35,life:150+Math.random()*160});resize();window.addEventListener('resize',resize);for(let i=0;i<30;i++)particles.push(create());const draw=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.life--;if(p.life<=0||p.y<-5)particles[i]=create();ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`hsla(210,65%,75%,${p.a})`;ctx.fill();}raf=requestAnimationFrame(draw);};draw();window._aetherlandStopParticles=()=>cancelAnimationFrame(raf);}
+
+async function init(){
+  clearInterval(_atbTimer);G.phase='boot';q('log-zone').innerHTML='';q('turn-banner').textContent='';q('modal-bg').classList.remove('open');q('action-zone').classList.add('off');
+  log('✦ 艾瑟兰战场正在汇聚 ✦','l-sys');
+  try{
+    const envelope=await loadBattleData();const stat=envelope?.stat_data;
+    if(!stat||(!stat.玩家&&!Object.keys(stat.敌人||{}).length)){log('没有读取到角色或敌对单位数据。请确认当前 AI 回复已生成战斗数据。','l-warn');return;}
+    readAbilityLibrary(stat);G.mvuEnvelope=envelope;
+    G.actors={};G.pKeys=[];G.eKeys=[];G.statuses={};G.initialStatusNames={};G.cooldowns={};G.atbProg={};G.defending=new Set();G.guardMap={};G.roundCount=0;G.result=null;G.battleLog=[];G.itemsUsed={};G.expGained=0;G.goldGained=0;G.charExp={};G.charCurLv={};G.charCurExp={};G.trainingPoints={};G.levelUps={};G.settleChoice=null;
+    if(stat.玩家){const actor=buildActor('player','player',stat.玩家,stat);G.actors.player=actor;G.pKeys.push('player');G.statuses.player=actor.status;G.charExp.player=actor.exp;G.charCurExp.player=actor.exp;G.charCurLv.player=actor.level;G.trainingPoints.player=0;}
+    for(const [name,data] of Object.entries(stat.我方队友||{})){if(data.是否参战===false)continue;const actor=buildActor(name,'ally',data,stat);G.actors[name]=actor;G.pKeys.push(name);G.statuses[name]=actor.status;G.charExp[name]=actor.exp;G.charCurExp[name]=actor.exp;G.charCurLv[name]=actor.level;G.trainingPoints[name]=0;}
+    for(const [key,data] of Object.entries(stat.敌人||{})){const actor=buildActor(key,'enemy',data,stat);G.actors[key]=actor;G.eKeys.push(key);G.statuses[key]=actor.status;}
+    if(!G.pKeys.length){log('当前没有可参战的冒险者。','l-warn');return;}
+    if(!G.eKeys.length){log('当前没有敌对单位，战斗界面不会启动。','l-warn');return;}
+    const itemBag=stat.玩家?.物品||{};for(const key of G.pKeys)G.actors[key].playerItemsRef=itemBag;
+    for(const key of allKeys())G.initialStatusNames[key]=new Set((G.statuses[key]||[]).map(status=>status.名称));
+    G.itemUsageLimit=Math.max(10,G.pKeys.length*8);
+    for(const key of allKeys()){G.cooldowns[key]={};G.atbProg[key]=Math.random()*20;}
+    renderAll();G.phase='atb';syncButtons();_atbTimer=setInterval(atbLoop,80);
+    log(`遭遇战开始：${G.eKeys.map(k=>getActor(k).name).join('、')}。`,'l-sys');
+  }catch(error){console.error('[艾瑟兰战斗] 初始化失败：',error);log(`战斗初始化失败：${error.message||error}`,'l-warn');}
+}
+
+function atbLoop(){if(G.phase!=='atb')return;let ready=null;for(const key of allKeys()){const a=getActor(key);if(!a?.alive)continue;const speed=Math.max(1,getAttr(key,'速度')+getAttr(key,'身法')*.25);G.atbProg[key]=Math.min(100,(G.atbProg[key]||0)+(1.3+speed*.045)*_speedMul);if(!ready&&G.atbProg[key]>=100)ready=key;}renderAtb();if(ready){G.phase='acting';G.curKey=ready;onActorReady(ready);}}
+function onActorReady(key){const a=getActor(key);if(!a?.alive){resumeAtb();return;}G.roundCount++;document.querySelectorAll('.char-card').forEach(el=>el.classList.remove('acting-now'));q(`card-${key}`)?.classList.add('acting-now');G.defending.delete(key);let guardExpired=false;for(const [target,guard] of Object.entries(G.guardMap)){if(guard===key){delete G.guardMap[target];guardExpired=true;}}if(guardExpired)updateCard(key);if(controlled(key)){log(`${a.name} 受到控制效果，暂时无法行动。`,'l-buff');endTurn(key);return;}log(`— ${a.name} 的行动时机 —`,'l-sys');q('turn-banner').textContent=`✦ ${a.name} 行动中 ✦`;
+  if(a.type==='enemy'){G.phase='enemyTurn';q('action-zone').classList.add('off');setTimeout(()=>enemyAct(key),tick(520));return;}
+  if(_autoMode){G.phase='autoTurn';q('action-zone').classList.remove('off');q('actor-lbl').textContent=`${a.name} · 自动行动`;setTimeout(()=>autoPartyAct(key),tick(360));return;}
+  G.phase='waitInput';q('action-zone').classList.remove('off');q('actor-lbl').textContent=`${a.name} · 请选择行动`;clearPanels();clearButtons();q('b-flee').style.display=key==='player'?'':'none';syncButtons();
+}
+function resumeAtb(){G.curKey=null;G.phase='atb';}
+function controlled(key){return(G.statuses[key]||[]).some(s=>CONTROL_STATUS.includes(s.名称));}
+function clearPanels(){['p-ability','p-item','p-guard'].forEach(id=>{const el=q(id);el.classList.remove('open');el.innerHTML='';});}
+function clearButtons(){document.querySelectorAll('.act-btn').forEach(b=>b.classList.remove('on'));}
+function enterSelect(side){G.tgtMode=side;G.phase='selectTarget';q('tgt-hint').classList.add('show');q('tgt-hint').querySelector('span').textContent=side==='enemy'?'选择敌对目标':'选择队伍目标';const keys=side==='enemy'?aliveEnemies():aliveParty();for(const k of keys)q(`card-${k}`)?.classList.add('selectable');}
+function exitSelect(){G.tgtMode=null;q('tgt-hint').classList.remove('show');document.querySelectorAll('.char-card').forEach(el=>el.classList.remove('selectable','targeted'));}
+function cancelSelect(){if(G.phase!=='selectTarget')return;const wasItem=G.pending?.type==='item';G.pending=null;exitSelect();G.phase='waitInput';q('action-zone').classList.remove('off');clearButtons();clearPanels();if(wasItem){q('b-item').classList.add('on');buildItemPanel();}}
+function onAct(type){if(!['waitInput','selectTarget'].includes(G.phase))return;if(G.phase==='selectTarget'){G.pending=null;exitSelect();G.phase='waitInput';}clearPanels();clearButtons();if(type==='attack'){G.pending={type:'attack'};q('b-atk').classList.add('on');enterSelect('enemy');}else if(type==='ability'){q('b-ability').classList.add('on');buildAbilityPanel();}else if(type==='defend'){doDefend();}else if(type==='guard'){q('b-guard').classList.add('on');buildGuardPanel();}else if(type==='item'){q('b-item').classList.add('on');buildItemPanel();}else if(type==='flee'){doFlee();}}
+function onCardClick(key){if(G.phase!=='selectTarget')return;const a=getActor(key);if(!a?.alive)return;const enemy=G.eKeys.includes(key);if(G.tgtMode==='enemy'&&!enemy)return;if(G.tgtMode==='ally'&&enemy)return;exitSelect();q(`card-${key}`)?.classList.add('targeted');G.phase='acting';const action=G.pending;G.pending=null;if(!action)return;if(action.type==='attack')normalAttack(G.curKey,key);else if(action.type==='guard')doGuard(G.curKey,key);else if(action.type==='ability')executeAbility(G.curKey,action.name,[key]);else if(action.type==='item')useItem(G.curKey,key,action.name,action.item);}
+function sideKeys(actorKey,ownSide=true){const actorIsParty=G.pKeys.includes(actorKey);const keys=(ownSide===actorIsParty)?G.pKeys:G.eKeys;return keys.filter(k=>getActor(k)?.alive);}
+function getAbilityTargets(meta,actorKey=G.curKey){if(meta.作用范围==='仅我')return [actorKey];if(meta.作用范围==='我方群体')return sideKeys(actorKey,true);if(meta.作用范围==='敌方群体')return sideKeys(actorKey,false);return null;}
+function getAbilityTargetSide(meta,actorKey=G.curKey){return meta.作用范围==='我方单体'?(G.pKeys.includes(actorKey)?'ally':'enemy'):'enemy';}
+function selectAbility(name){const key=G.curKey,a=getActor(key);if(!a)return;const meta=abilityMeta(name,a);if(!abilityAllowed(key,meta)){toast('当前角色无法使用该能力');return;}if(a.mp.cur<meta.魔力消耗||a.stamina.cur<meta.体力消耗){toast('魔力或体力不足');return;}if((G.cooldowns[key]?.[name]||0)>0){toast('能力仍在冷却');return;}clearPanels();clearButtons();const group=getAbilityTargets(meta,key);if(group){G.phase='acting';executeAbility(key,name,group);return;}G.pending={type:'ability',name};enterSelect(getAbilityTargetSide(meta,key));}
+function buildAbilityPanel(){const panel=q('p-ability');panel.innerHTML='';panel.classList.add('open');const key=G.curKey,a=getActor(key);if(!a)return;const list=getLearnedAbilities(a);let shown=0;for(const meta of list){if(meta.类别==='被动技能'||meta.类别==='生活技能')continue;shown++;const cd=G.cooldowns[key]?.[meta.名字]||0;const allowed=abilityAllowed(key,meta);const affordable=a.mp.cur>=meta.魔力消耗&&a.stamina.cur>=meta.体力消耗;const disabled=!allowed||!affordable||cd>0;const row=document.createElement('div');row.className='ability-row'+(disabled?' disabled':'');row.innerHTML=`<div><div><span class="ability-name">${esc(meta.名字)}</span><span class="ability-category">${esc(CATEGORY_LABEL[meta.类别]||meta.类别)}</span></div><div class="ability-desc">${esc(meta.描述||'尚无详细说明。')} · ${esc(meta.作用范围)}</div></div><div><div class="ability-cost">${meta.魔力消耗?`魔力 ${meta.魔力消耗}`:''}${meta.体力消耗?` ${meta.魔力消耗?'· ':''}体力 ${meta.体力消耗}`:''}${!meta.魔力消耗&&!meta.体力消耗?'无消耗':''}</div><div class="ability-state">${cd>0?`冷却 ${cd} 回合`:!allowed?`等级/条件不足`:!affordable?'资源不足':`威力 ${Math.round(abilityPower(key,meta))}`}</div></div>`;if(!disabled)row.addEventListener('click',()=>selectAbility(meta.名字));panel.appendChild(row);}if(!shown)panel.innerHTML='<div class="ability-row"><div><div class="ability-name">暂无可主动使用的战斗能力</div><div class="ability-desc">已掌握的被动能力和生活技能不会出现在战斗行动列表中。</div></div></div>';}
+function buildGuardPanel(){const panel=q('p-guard');panel.innerHTML='';panel.classList.add('open');const targets=aliveParty().filter(k=>k!==G.curKey);for(const key of targets){const a=getActor(key),row=document.createElement('div');row.className='guard-row';row.innerHTML=`<div><div class="guard-name">${esc(a.name)}</div><div class="guard-sub">Lv.${a.level} · ${esc(a.race)} · ${esc(a.profession)}</div></div><div class="ability-cost">生命 ${a.hp.cur}/${a.hp.max}</div>`;row.addEventListener('click',()=>{clearPanels();clearButtons();G.phase='acting';doGuard(G.curKey,key);});panel.appendChild(row);}if(!targets.length)panel.innerHTML='<div class="guard-row"><div class="guard-name">没有其他可护卫的队友</div></div>';}
+function buildItemPanel(){const panel=q('p-item');panel.innerHTML='';panel.classList.add('open');const actor=getActor(G.curKey);const items=actor?.playerItemsRef||actor?.items||{};const consumables=items.其他类||{};const used=Object.values(G.itemsUsed).reduce((s,v)=>s+v,0);const limit=G.itemUsageLimit||999;if(used>=limit)panel.insertAdjacentHTML('beforeend',`<div class="item-row"><span>本场道具使用次数已达上限（${used}/${limit}）</span></div>`);let count=0;for(const [name,item] of Object.entries(consumables)){if((Number(item.数量)||0)<=0||!['生命恢复','魔力恢复','体力恢复','护盾恢复','状态恢复','回血','回内','回状态'].includes(item.类型))continue;count++;const row=document.createElement('div');row.className='item-row'+(used>=limit?' disabled':'');row.innerHTML=`<div><div class="item-name">${esc(name)}</div><div class="item-desc">${esc(item.描述||item.类型||'消耗品')} · ${esc(item.类型||'其他')}</div></div><div class="item-count">×${Number(item.数量)||0}　${Number(item.回复数值)||0}</div>`;if(used<limit)row.addEventListener('click',()=>{G.pending={type:'item',name,item:clone(item)};clearPanels();enterSelect('ally');});panel.appendChild(row);}if(!count)panel.innerHTML='<div class="item-row"><span>没有可在战斗中使用的消耗品。</span></div>';}
+
+async function normalAttack(atkKey,tgtKey){const atk=getActor(atkKey),tgt=getActor(tgtKey);if(!atk||!tgt?.alive){endTurn(atkKey);return;}const ranged=/弓|弩|弩炮|投射器|魔导器|法典/.test(atk.weaponName||'');const statKey=ranged?'速度':'力量';const trainKey=ranged?'远程技艺':'近战技艺';const power=18+getAttr(atkKey,statKey)*1.25+getTraining(atkKey,trainKey)*.75;await resolveImpact(atkKey,tgtKey,{名字:ranged?'远程攻击':'普通攻击',类别:ranged?'战技':'战技',效果类型:'伤害',作用范围:'敌方单体',基础效果值:power,属性附加影响:statKey,训练要求:trainKey,命中率:.92,伤害浮动:[.9,1.1],影响状态:null});endTurn(atkKey);}
+async function executeAbility(atkKey,name,targetKeys){const atk=getActor(atkKey);if(!atk?.alive){endTurn(atkKey);return;}const meta=abilityMeta(name,atk);if(!abilityAllowed(atkKey,meta)){log(`${atk.name} 尚不满足「${name}」的使用条件。`,'l-miss');endTurn(atkKey);return;}if(atk.mp.cur<meta.魔力消耗||atk.stamina.cur<meta.体力消耗){log(`${atk.name} 的魔力或体力不足，无法使用「${name}」。`,'l-miss');endTurn(atkKey);return;}atk.mp.cur=Math.max(0,atk.mp.cur-meta.魔力消耗);atk.stamina.cur=Math.max(0,atk.stamina.cur-meta.体力消耗);updateCard(atkKey);const targets=(targetKeys||[]).filter(k=>getActor(k)?.alive);for(const target of targets){await resolveImpact(atkKey,target,meta);}if(meta.冷却回合>0){G.cooldowns[atkKey]=G.cooldowns[atkKey]||{};G.cooldowns[atkKey][name]=meta.冷却回合+1;}G.battleLog.push({t:'ABILITY',a:atk.name,ability:name,targets:targets.map(k=>getActor(k)?.name)});endTurn(atkKey);}
+async function resolveImpact(atkKey,tgtKey,meta){const atk=getActor(atkKey),tgt=getActor(tgtKey);if(!atk||!tgt?.alive)return;const effect=meta.效果类型||'伤害';const isFriendly=G.pKeys.includes(atkKey)===G.pKeys.includes(tgtKey);const attackLike=effect==='伤害';if(attackLike&&atkKey!==tgtKey){const evasion=getAttr(tgtKey,'速度')*.25+getAttr(tgtKey,'身法')*.3;const accuracy=clamp(meta.命中率+(getAttr(atkKey,'速度')-evasion)/250,.45,.98);if(Math.random()>accuracy){log(`${atk.name} 使用「${meta.名字}」，但 ${tgt.name} 避开了效果。`,'l-miss');floatText(tgtKey,'闪避','var(--parchment2)','13px');return;}}
+  let amount=abilityPower(atkKey,meta);if(effect==='伤害'){const variance=meta.伤害浮动||[.9,1.1];amount=amount*rand(variance[0],variance[1]);    const magical=meta.类别==='法术';const defence=magical?(getAttr(tgtKey,'意志')*.55+getAttr(tgtKey,'魔法亲和')*.35+getAttr(tgtKey,'防御力')*.1):getAttr(tgtKey,'防御力');const guardMultiplier=G.defending.has(tgtKey)?2:1;amount*=100/(100+defence*guardMultiplier*.75);const luck=clamp(.04+getAttr(atkKey,'幸运')*.001,0,.22);const critical=Math.random()<luck;if(critical)amount*=1.5;amount=Math.max(1,Math.floor(amount));const shieldAbsorb=Math.min(tgt.shield.cur,amount);if(shieldAbsorb>0){tgt.shield.cur-=shieldAbsorb;amount-=shieldAbsorb;floatText(tgtKey,`护盾 -${shieldAbsorb}`,'#9eb9f4','13px');}if(amount>0){tgt.hp.cur=Math.max(0,tgt.hp.cur-amount);floatText(tgtKey,critical?`暴击 -${amount}`:`-${amount}`,critical?'var(--gold-bright)':'var(--crimson)',critical?'20px':'16px');}updateCard(tgtKey);visualPulse(tgtKey,critical?'var(--gold-bright)':'var(--crimson)');sound(meta.类别==='法术'?'magic':'hit');log(`${atk.name} 使用「${meta.名字}」影响 ${tgt.name}，造成 ${amount+shieldAbsorb} 点伤害${critical?'（强效）':''}。`,critical?'l-crit':'l-dmg');if(tgt.hp.cur<=0){tgt.alive=false;log(`${tgt.name} 失去战斗能力。`,'l-sys');G.battleLog.push({t:'KO',name:tgt.name,side:tgt.type});if(tgt.type==='enemy')grantEnemyReward(tgtKey);} }
+  else if(effect==='治疗'){const heal=Math.max(1,Math.floor(meta.治疗量??amount));tgt.hp.cur=Math.min(tgt.hp.max,tgt.hp.cur+heal);updateCard(tgtKey);floatText(tgtKey,`+${heal}`,'var(--jade)','17px');visualPulse(tgtKey,'var(--jade)');sound('heal');log(`${atk.name} 使用「${meta.名字}」，为 ${tgt.name} 恢复 ${heal} 点生命。`,'l-heal');G.battleLog.push({t:'HEAL',a:atk.name,ability:meta.名字,target:tgt.name,value:heal});}
+  else if(effect==='魔力恢复'||effect==='恢复魔力'){const val=Math.max(1,Math.floor(meta.恢复量??amount));tgt.mp.cur=Math.min(tgt.mp.max,tgt.mp.cur+val);updateCard(tgtKey);floatText(tgtKey,`魔力 +${val}`,'var(--azure)','13px');log(`${tgt.name} 恢复 ${val} 点魔力。`,'l-heal');}
+  else if(effect==='体力恢复'||effect==='恢复体力'){const val=Math.max(1,Math.floor(meta.恢复量??amount));tgt.stamina.cur=Math.min(tgt.stamina.max,tgt.stamina.cur+val);updateCard(tgtKey);floatText(tgtKey,`体力 +${val}`,'var(--gold-bright)','13px');log(`${tgt.name} 恢复 ${val} 点体力。`,'l-heal');}
+  else if(effect==='护盾'||effect==='护盾恢复'){const val=Math.max(1,Math.floor(meta.护盾值??amount));tgt.shield.cur+=val;tgt.shield.max=Math.max(tgt.shield.max,tgt.shield.cur);updateCard(tgtKey);floatText(tgtKey,`护盾 +${val}`,'#9eb9f4','14px');visualPulse(tgtKey,'#9eb9f4');sound('shield');log(`${atk.name} 为 ${tgt.name} 构筑了 ${val} 点临时护盾。`,'l-buff');}
+  else if(effect==='净化'){const before=(G.statuses[tgtKey]||[]).length;G.statuses[tgtKey]=(G.statuses[tgtKey]||[]).filter(s=>!DEBUFF_STATUS.includes(s.名称));const removed=before-G.statuses[tgtKey].length;log(`${tgt.name} 的负面状态减少 ${removed} 项。`,'l-buff');floatText(tgtKey,'净化','var(--jade)','14px');updateCard(tgtKey);}
+  else if(effect==='增益'||effect==='控制'){log(`${atk.name} 对 ${tgt.name} 使用「${meta.名字}」。`,'l-buff');}
+  applyAbilityStatus(atkKey,tgtKey,meta);
+}
+function applyAbilityStatus(atkKey,tgtKey,meta){const s=meta.影响状态;if(!s?.名称)return;const rate=clamp(Number(s.成功率??s.触发率??1),0,1);if(Math.random()>rate)return;const name=s.名称;let target=tgtKey;if(BUFF_STATUS.includes(name)||name==='护盾强化'||name==='迅捷'||name==='专注')target=meta.作用范围==='敌方单体'||meta.作用范围==='敌方群体'?atkKey:tgtKey;applyStatus(target,{名称:name,数值:Number(s.数值)||0,剩余回合:Number(s.影响回合??s.持续回合??2),来源:meta.名字});}
+function applyStatus(key,status){if(!status?.名称)return;G.statuses[key]=G.statuses[key]||[];const old=G.statuses[key].find(s=>s.名称===status.名称);if(old){old.剩余回合=Math.max(old.剩余回合??0,status.剩余回合??2);old.数值=status.数值??old.数值;}else G.statuses[key].push({...status});updateCard(key);log(`${getActor(key)?.name||key} 获得状态「${status.名称}」。`,'l-buff');}
+function doDefend(){const key=G.curKey,a=getActor(key);if(!a){endTurn(key);return;}G.defending.add(key);applyStatus(key,{名称:'防御强化',数值:.3,剩余回合:1,来源:'防御姿态'});log(`${a.name} 采取防御姿态，暂时提高防护能力。`,'l-buff');endTurn(key);}
+function doGuard(guardKey,targetKey){const guard=getActor(guardKey),target=getActor(targetKey);if(!guard||!target){endTurn(guardKey);return;}G.guardMap[targetKey]=guardKey;G.defending.add(guardKey);updateCard(guardKey);log(`${guard.name} 将注意力转向保护 ${target.name}。`,'l-buff');floatText(guardKey,'护卫','var(--jade)','13px');endTurn(guardKey);}
+function useItem(userKey,targetKey,name,item){const user=getActor(userKey),target=getActor(targetKey);if(!user||!target){endTurn(userKey);return;}const totalUsed=Object.values(G.itemsUsed).reduce((s,v)=>s+v,0);if(totalUsed>=(G.itemUsageLimit||999)){toast('本场道具使用次数已达上限');endTurn(userKey);return;}if(Math.random()*100>(Number(item.成功概率??100))){log(`${user.name} 使用「${name}」未能生效。`,'l-miss');}else{const value=Math.max(0,Number(item.回复数值)||0);const type=item.类型||'其他';const map={生命恢复:'hp',回血:'hp',魔力恢复:'mp',回内:'mp',体力恢复:'stamina',护盾恢复:'shield'};const resourceKey=map[type];if(resourceKey){const r=target[resourceKey];const before=r.cur;if(resourceKey==='shield'){r.cur+=value;r.max=Math.max(r.max,r.cur);}else r.cur=Math.min(r.max,r.cur+value);const gained=r.cur-before;updateCard(targetKey);floatText(targetKey,`+${gained}`,resourceKey==='hp'?'var(--jade)':resourceKey==='mp'?'var(--azure)':resourceKey==='shield'?'#9eb9f4':'var(--gold-bright)','14px');sound(resourceKey==='hp'?'heal':'shield');log(`${user.name} 对 ${target.name} 使用「${name}」，恢复 ${gained} 点${({hp:'生命',mp:'魔力',stamina:'体力',shield:'护盾'})[resourceKey]}。`,'l-heal');}else if(type==='状态恢复'||type==='回状态'){const before=(G.statuses[targetKey]||[]).length;G.statuses[targetKey]=(G.statuses[targetKey]||[]).filter(s=>!DEBUFF_STATUS.includes(s.名称));log(`${name} 清除了 ${target.name} 的 ${before-G.statuses[targetKey].length} 项负面状态。`,'l-buff');updateCard(targetKey);}else{log(`${user.name} 使用了「${name}」，但它没有定义战斗内效果。`,'l-miss');}}
+  G.itemsUsed[name]=(G.itemsUsed[name]||0)+1;const bag=user.playerItemsRef||user.items||{};if(bag.其他类?.[name])bag.其他类[name].数量=Math.max(0,(Number(bag.其他类[name].数量)||1)-1);updateCard(targetKey);endTurn(userKey);}
+function doFlee(){const key=G.curKey,a=getActor(key);if(!a){endTurn(key);return;}const strongest=aliveEnemies().map(k=>getActor(k)).sort((x,y)=>y.level-x.level)[0];if(!strongest){endTurn(key);return;}const gap=strongest.level-a.level;const edge=(getAttr(key,'速度')-getAttr(strongest.key,'速度'))/180;const chance=clamp(.78-gap*.035+edge,.12,.94);if(Math.random()<chance){log(`${a.name} 找到脱离战场的机会，队伍成功撤退。`,'l-flee');endBattle('flee');}else{log(`${a.name} 未能顺利脱离战场。`,'l-miss');endTurn(key);}}
+function endTurn(key){document.querySelectorAll('.char-card').forEach(el=>el.classList.remove('acting-now'));q('action-zone').classList.add('off');exitSelect();clearButtons();clearPanels();tickStatuses(key);for(const name of Object.keys(G.cooldowns[key]||{}))G.cooldowns[key][name]=Math.max(0,G.cooldowns[key][name]-1);G.atbProg[key]=0;if(checkBattleOver())return;resumeAtb();}
+function tickStatuses(key){const actor=getActor(key);if(!actor?.alive)return;const list=G.statuses[key]||[];for(const s of list){if(['中毒','灼烧','流血'].includes(s.名称)){const amount=Math.max(1,Math.floor(s.数值>0&&s.数值<=1?actor.hp.max*s.数值:s.数值||actor.hp.max*.04));actor.hp.cur=Math.max(0,actor.hp.cur-amount);log(`${actor.name} 受到「${s.名称}」影响，生命 -${amount}。`,'l-dmg');if(actor.hp.cur<=0){actor.alive=false;log(`${actor.name} 失去战斗能力。`,'l-sys');}}if(s.名称==='生命恢复'){const v=Math.max(1,Math.floor(s.数值>0&&s.数值<=1?actor.hp.max*s.数值:s.数值));actor.hp.cur=Math.min(actor.hp.max,actor.hp.cur+v);}if(s.名称==='魔力恢复'){const v=Math.max(1,Math.floor(s.数值>0&&s.数值<=1?actor.mp.max*s.数值:s.数值));actor.mp.cur=Math.min(actor.mp.max,actor.mp.cur+v);}if(s.剩余回合!==-1)s.剩余回合--;}G.statuses[key]=list.filter(s=>s.剩余回合===-1||s.剩余回合>0);updateCard(key);}
+
+async function autoPartyAct(key){const a=getActor(key);if(!a?.alive){endTurn(key);return;}const available=getLearnedAbilities(a).filter(meta=>meta.active&&abilityAllowed(key,meta)&&a.mp.cur>=meta.魔力消耗&&a.stamina.cur>=meta.体力消耗&&(G.cooldowns[key]?.[meta.名字]||0)<=0);const hurt=sideKeys(key,true).filter(k=>getActor(k).hp.cur/Math.max(1,getActor(k).hp.max)<.55);const heal=available.find(m=>['治疗','护盾','净化'].includes(m.效果类型));if(hurt.length&&heal){const target=hurt.sort((x,y)=>getActor(x).hp.cur/Math.max(1,getActor(x).hp.max)-getActor(y).hp.cur/Math.max(1,getActor(y).hp.max))[0];await executeAbility(key,heal.名字,[target]);return;}const best=available.filter(m=>m.效果类型==='伤害').sort((x,y)=>abilityPower(key,y)-abilityPower(key,x))[0];if(best){const range=getAbilityTargets(best,key);await executeAbility(key,best.名字,range||[sideKeys(key,false)[0]]);return;}await normalAttack(key,sideKeys(key,false)[0]);}
+async function enemyAct(key){const a=getActor(key);if(!a?.alive){endTurn(key);return;}const opponents=sideKeys(key,false);if(!opponents.length){endTurn(key);return;}let target=opponents.sort((x,y)=>getActor(x).hp.cur/Math.max(1,getActor(x).hp.max)-getActor(y).hp.cur/Math.max(1,getActor(y).hp.max))[0];const protector=G.guardMap[target];if(protector&&getActor(protector)?.alive&&Math.random()<.7){target=protector;log(`${getActor(protector).name} 拦在队友身前。`,'l-buff');}
+  const available=getLearnedAbilities(a).filter(meta=>meta.active&&abilityAllowed(key,meta)&&a.mp.cur>=meta.魔力消耗&&a.stamina.cur>=meta.体力消耗&&(G.cooldowns[key]?.[meta.名字]||0)<=0);
+  const healing=available.find(meta=>['治疗','护盾','净化'].includes(meta.效果类型));let chosen=null;if(a.hp.cur/Math.max(1,a.hp.max)<.35&&healing)chosen=healing;else chosen=available.filter(meta=>meta.效果类型==='伤害').sort((x,y)=>abilityPower(key,y)-abilityPower(key,x))[0];if(chosen){const targets=getAbilityTargets(chosen,key);if(targets)await executeAbility(key,chosen.名字,targets);else await executeAbility(key,chosen.名字,[target]);}else await normalAttack(key,target);}
+function checkBattleOver(){if(!aliveEnemies().length){endBattle('win');return true;}if(!aliveParty().length){endBattle('lose');return true;}return false;}
+
+function expToNext(level){const fn=hostApi('WX_EXP_TO_NEXT');try{if(typeof fn==='function')return fn(level);}catch(_){}const lv=Math.max(1,Math.floor(level));if(lv<=30)return lv*60;if(lv<=50)return lv*90;if(lv<=70)return lv*150;if(lv<=99)return lv*210;if(lv<=120)return lv*450;return lv*600;}
+function grantEnemyReward(enemyKey){const enemy=getActor(enemyKey);if(!enemy)return;const participants=G.pKeys.filter(key=>getActor(key));if(!participants.length)return;const threat=String(enemy.threat||'常规');const multiplier=/首领|领主|灾厄|Boss/i.test(threat)?3:/精英|强敌/.test(threat)?1.6:/稀有/.test(threat)?1.3:1;const total=Math.floor(enemy.level*24*multiplier);const share=Math.max(1,Math.floor(total/participants.length));G.expGained+=share*participants.length;const gold=Math.floor(enemy.level*7*multiplier*rand(.7,1.25));G.goldGained+=gold;log(`战胜 ${enemy.name}：队伍获得经验 ${share}，发现货币 ${gold}。`,'l-sys');for(const key of participants){floatText(key,`经验 +${share}`,'var(--gold)','13px');let exp=(G.charCurExp[key]||0)+share;let level=G.charCurLv[key]||getActor(key).level;let gained=0;while(exp>=expToNext(level)){exp-=expToNext(level);level++;gained++;}G.charCurExp[key]=exp;G.charCurLv[key]=level;if(gained){const actor=getActor(key),oldLevel=actor.level,oldResources={hp:actor.hp.max,mp:actor.mp.max,stamina:actor.stamina.max};const grow=hostApi('WX_LEVEL_ATTR_GROWTH');let delta={};try{if(typeof grow==='function')delta=grow(oldLevel,level)||{};}catch(_){}for(const [stat,value] of Object.entries(delta))actor.attr[stat]=(Number(actor.attr[stat])||0)+(Number(value)||0);actor.level=level;const newHp=Math.max(actor.hp.max,100+(actor.attr.体质||10)*5+(actor.attr.力量||10)*2);const newMp=Math.max(actor.mp.max,60+(actor.attr.智力||10)*4+(actor.attr.魔法亲和||10)*5+(actor.attr.内功修为||10)*2);const newStamina=Math.max(actor.stamina.max,80+(actor.attr.体质||10)*4+(actor.attr.速度||10)*2);actor.hp.max=newHp;actor.mp.max=newMp;actor.stamina.max=newStamina;actor.hp.cur=Math.min(actor.hp.max,actor.hp.cur+(actor.hp.max-oldResources.hp));actor.mp.cur=Math.min(actor.mp.max,actor.mp.cur+(actor.mp.max-oldResources.mp));actor.stamina.cur=Math.min(actor.stamina.max,actor.stamina.cur+(actor.stamina.max-oldResources.stamina));G.trainingPoints[key]=(G.trainingPoints[key]||0)+gained*5;G.levelUps[key]={oldLevel,newLevel:level,delta,points:gained*5};log(`${actor.name} 成长至 Lv.${level}，获得 ${gained*5} 点训练分配点。`,'l-buff');updateCard(key);}}}
+
+function endBattle(result){clearInterval(_atbTimer);G.phase='over';G.result=result;_autoMode=false;q('b-auto').textContent='自动';q('b-auto').classList.remove('active');q('action-zone').classList.add('off');q('turn-banner').textContent='';const title=q('modal-title');title.textContent=({win:'遭遇战胜利',lose:'队伍失去战斗能力',flee:'成功撤退'})[result]||'战斗结束';title.className=result;log(({win:'✦ 敌对单位已被击败 ✦',lose:'队伍已无法继续战斗。',flee:'队伍已脱离当前遭遇。'})[result],'l-sys');q('modal-sum').innerHTML=buildModalSummary(result);q('btn-settle').disabled=false;setTimeout(()=>{q('modal-bg').classList.add('open');sound(result==='win'?'win':result==='lose'?'lose':'shield');},450);}
+function chooseSettlement(button,value){G.settleChoice=value;button.parentElement.querySelectorAll('.settle-choice').forEach(b=>b.classList.remove('selected'));button.classList.add('selected');}
+function buildModalSummary(result){const parts=[`<div style="text-align:center;color:var(--gold);margin-bottom:8px">行动轮次 ${G.roundCount} · ${({win:'胜利',lose:'失利',flee:'撤退'})[result]}</div>`,`<div style="color:var(--gold);font-size:10px;margin-bottom:5px">冒险者队伍</div>`];for(const key of G.pKeys){const a=getActor(key);const info=G.levelUps[key];parts.push(`<div style="border:1px solid var(--border);border-radius:5px;padding:7px;margin-bottom:6px"><b style="color:var(--parchment)">${esc(a.name)}</b> <span style="color:var(--gold)">Lv.${G.charCurLv[key]||a.level}</span><div style="font-size:10px;line-height:1.8;margin-top:3px">生命 ${a.hp.cur}/${a.hp.max} · 魔力 ${a.mp.cur}/${a.mp.max}<br>体力 ${a.stamina.cur}/${a.stamina.max} · 护盾 ${a.shield.cur}<br>经验 ${G.charCurExp[key]||0}/${expToNext(G.charCurLv[key]||a.level)}${info?`<br><span style="color:var(--jade)">升级：Lv.${info.oldLevel} → Lv.${info.newLevel}，训练点 +${info.points}</span>`:''}</div></div>`);}if(result==='win'){parts.push(`<div style="color:var(--gold);font-size:10px;margin:7px 0 4px">战果：经验 ${G.expGained} · 货币 ${G.goldGained}</div><div class="settle-choices"><button class="settle-choice" onclick="chooseSettlement(this,'驱离')">驱离</button><button class="settle-choice" onclick="chooseSettlement(this,'收容')">收容</button><button class="settle-choice" onclick="chooseSettlement(this,'放行')">放行</button></div>`);}if(result==='flee')parts.push('<div style="text-align:center">本次遭遇未取得战果。</div>');return parts.join('');}
+
+function persistActor(target,key){const actor=getActor(key);if(!actor||!target)return;target.核心状态=target.核心状态||{};for(const resource of RESOURCES){const field=resource.key,local=resource.local;target.核心状态[field]=target.核心状态[field]||{};target.核心状态[field].上限=actor[local].max;target.核心状态[field].当前=actor[local].cur;}const initial=G.initialStatusNames[key]||new Set();const activeNames=new Set((G.statuses[key]||[]).map(s=>s.名称));target.核心状态.状态列表=[...initial].filter(name=>activeNames.has(name));target.基础信息=target.基础信息||{};target.基础信息.等级=G.charCurLv[key]||actor.level;target.基础信息.经验值=G.charCurExp[key]??0;target.基础信息.下一级所需经验=expToNext(target.基础信息.等级);target.属性={...(target.属性||{}),...actor.attr};target.基本功加点=target.基本功加点||{点数:0,基本功:{}};target.基本功加点.基本功={...(target.基本功加点.基本功||{}),...actor.training};target.基本功加点.点数=(Number(target.基本功加点.点数)||0)+(G.trainingPoints[key]||0);}
+async function doSettle(){if(G.result==='win'&&!G.settleChoice){toast('请先选择战后处置方式');return;}const button=q('btn-settle');button.disabled=true;button.textContent='正在保存…';try{const Mvu=getMvu();if(!Mvu?.getMvuData||!Mvu?.replaceMvuData)throw new Error('MVU 读写接口不可用。');const messageId=G.aiMsgId??await resolveLatestAssistantId();if(messageId==null)throw new Error('无法定位需要写回的 AI 回复。');const envelope=await getMvuStatEnvelope(messageId);if(!envelope?.stat_data)throw new Error('没有读取到战斗数据。');const stat=envelope.stat_data;if(stat.玩家)persistActor(stat.玩家,'player');for(const [name,target] of Object.entries(stat.我方队友||{}))persistActor(target,name);if(stat.玩家?.物品?.其他类){const liveBag=getActor('player')?.items?.其他类||{};for(const [name,item] of Object.entries(stat.玩家.物品.其他类)){if(liveBag[name]){item.数量=Math.max(0,Number(liveBag[name].数量)||0);if(item.数量<=0)delete stat.玩家.物品.其他类[name];}}}if(stat.敌人)stat.敌人={};if(G.result==='win'&&G.goldGained>0&&stat.玩家)stat.玩家.金钱=(Number(stat.玩家.金钱)||0)+G.goldGained;stat.后台操作记录=stat.后台操作记录||{};stat.后台操作记录[`${messageId}楼操作记录`]=[...(stat.后台操作记录[`${messageId}楼操作记录`]||[]),'完成艾瑟兰遭遇战结算'];await Mvu.replaceMvuData(envelope,{type:'message',message_id:messageId});sendBattleRecord();toast('战斗结果已写入 MVU');button.textContent='保存完成';}catch(error){console.error('[艾瑟兰战斗] 结算失败：',error);toast(`保存失败：${error.message||error}`);button.disabled=false;button.textContent='保存战斗结果';}}
+function sendBattleRecord(){const label={win:'胜利',lose:'失利',flee:'撤退'}[G.result]||G.result;const party=G.pKeys.map(k=>{const a=getActor(k);return `${a.name}(Lv${G.charCurLv[k]||a.level},生命${a.hp.cur}/${a.hp.max},魔力${a.mp.cur}/${a.mp.max})`;}).join('、');const enemies=G.eKeys.map(k=>getActor(k)?.name).filter(Boolean).join('、');const record=`AETHERLAND_BATTLE:结果=${label}|轮次=${G.roundCount}|队伍=[${party}]|敌对单位=[${enemies}]|经验=${G.expGained}|货币=${G.goldGained}|处置=${G.settleChoice||'无'}`;try{const doc=host.document||window.parent.document;const area=doc.getElementById('send_textarea');if(area){const view=area.ownerDocument?.defaultView||host;const setter=Object.getOwnPropertyDescriptor(view.HTMLTextAreaElement?.prototype||host.HTMLTextAreaElement?.prototype||HTMLTextAreaElement.prototype,'value')?.set;if(setter)setter.call(area,record);else area.value=record;const EventCtor=view.Event||Event;area.dispatchEvent(new EventCtor('input',{bubbles:true}));}}catch(error){console.warn('[艾瑟兰战斗] 战报写入输入框失败：',error);}}
+async function doRetry(){q('modal-bg').classList.remove('open');q('log-zone').innerHTML='';q('turn-banner').textContent='';G.phase='boot';await init();}
+
+function renderAll(){const enemyBox=q('enemy-cards'),allyBox=q('ally-cards');enemyBox.innerHTML='';allyBox.innerHTML='';for(const key of G.eKeys)enemyBox.appendChild(makeCard(key));for(const key of G.pKeys)allyBox.appendChild(makeCard(key));renderAtb();}
+function makeCard(key){const a=getActor(key);const enemy=a.type==='enemy';const el=document.createElement('div');el.id=`card-${key}`;el.className=`char-card ${enemy?'c-enemy':a.type==='player'?'c-player':'c-ally'}${a.alive?'':' dead'}${Object.values(G.guardMap).includes(key)?' guarding':''}`;el.innerHTML=`<div class="tgt-arr">▼</div><div class="guard-tag">护卫中</div><div class="c-header"><span class="c-lv">Lv.${a.level}</span><span class="c-name">${esc(a.name)}</span></div>${a.title?`<div class="c-title">${esc(a.title)}</div>`:''}<div class="c-meta">${esc(a.race)}${a.subrace?` · ${esc(a.subrace)}`:''}${a.rank?` · ${esc(a.rank)}`:''}</div><div class="c-meta">${esc(a.profession)}${a.secondaryProfession?` / ${esc(a.secondaryProfession)}`:''}${a.specializations.length?` · ${esc(a.specializations.join('、'))}`:''}</div>${resourceBar(a,'hp','生命','f-hp')}${resourceBar(a,'mp','魔力','f-mp')}${resourceBar(a,'stamina','体力','f-stamina')}${resourceBar(a,'shield','护盾','f-shield')}<div class="st-row">${renderStatus(key)}</div>`;el.addEventListener('click',()=>onCardClick(key));return el;}
+function resourceBar(a,key,label,fillClass){const r=a[key],pct=r.max>0?clamp(r.cur/r.max*100,0,100):0;return `<div class="bar-wrap ${key==='hp'&&pct<25?'hp-low':''}"><div class="bar-meta"><span class="bar-lbl">${label}</span><span class="bar-val" style="color:${key==='hp'?'var(--crimson)':key==='mp'?'var(--azure)':key==='stamina'?'var(--gold-bright)':'#9eb9f4'}">${Math.floor(r.cur)}/${Math.floor(r.max)}</span></div><div class="bar-track"><div class="bar-fill ${fillClass}" style="width:${pct}%"></div></div></div>`;}
+function renderStatus(key){return(G.statuses[key]||[]).map(s=>{const cls=BUFF_STATUS.includes(s.名称)?'s-buff':CONTROL_STATUS.includes(s.名称)?'s-ctrl':DEBUFF_STATUS.includes(s.名称)?'s-debuff':'s-buff';return `<span class="s-bd ${cls}" title="${esc(s.来源||'状态')} ${s.剩余回合===-1?'永久':`${s.剩余回合}回合`}">${esc(s.名称)}${s.剩余回合===-1?'':'('+s.剩余回合+')'}</span>`;}).join('');}
+function renderAtb(){const track=q('atb-track');track.querySelectorAll('.atb-tok').forEach(el=>el.remove());for(const key of allKeys()){const a=getActor(key);if(!a?.alive)continue;const progress=clamp(G.atbProg[key]||0,0,97);const acting=G.curKey===key&&G.phase!=='atb';const token=document.createElement('div');token.className=`atb-tok${acting?' acting':''}`;token.style.left=acting?'97%':`${progress}%`;token.innerHTML=`<div class="atb-dot dot-${a.type}">${esc(a.name.slice(0,1))}</div><div class="atb-lbl">${esc(a.name)}</div>`;track.appendChild(token);}}
+function updateCard(key){const card=q(`card-${key}`),a=getActor(key);if(!card||!a)return;for(const [keyName,fillClass] of [['hp','f-hp'],['mp','f-mp'],['stamina','f-stamina'],['shield','f-shield']]){const fill=card.querySelector(`.${fillClass}`);if(fill)fill.style.width=(a[keyName].max>0?clamp(a[keyName].cur/a[keyName].max*100,0,100):0)+'%';const bars=[...card.querySelectorAll('.bar-val')];const index={hp:0,mp:1,stamina:2,shield:3}[keyName];if(bars[index])bars[index].textContent=`${Math.floor(a[keyName].cur)}/${Math.floor(a[keyName].max)}`;}const level=card.querySelector('.c-lv');if(level)level.textContent=`Lv.${a.level}`;const status=card.querySelector('.st-row');if(status)status.innerHTML=renderStatus(key);card.classList.toggle('dead',!a.alive);card.classList.toggle('guarding',Object.values(G.guardMap).includes(key));}
+
+initParticles();setTimeout(init,450);
+</script>
+</body>
+</html>

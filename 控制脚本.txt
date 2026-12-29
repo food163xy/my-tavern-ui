@@ -1,0 +1,961 @@
+// ═══════════════════════════════════════════════════════════════════════
+// 艾瑟兰异界物语 · MVU 控制脚本
+// 对齐文件：
+//   1. 【TG】艾瑟兰异界物语_MVU更新版.json
+//   2. 日常ui_艾瑟兰对齐版.txt
+//
+// 设计原则：
+//   - 不再包含旧版武侠招式库、门派数据或武侠成长规则。
+//   - 角色、种族、职业、属性、专精、物品和世界数据以 MVU Schema 为准。
+//   - 技能目录由 MVU 的「技能 / 武功」登记表及「技能类 / 武功类」物品动态生成。
+//   - 保留日常 UI 当前调用的 WX_* 接口名作为界面通信协议；这些接口内部
+//     已全部使用艾瑟兰字段和奇幻语义，不代表旧武侠数据仍被保留。
+//   - 代码不请求 CDN、不加载远程脚本；由已有酒馆助手加载器执行本文件。
+// ═══════════════════════════════════════════════════════════════════════
+
+(() => {
+  'use strict';
+
+  const HOST = (() => { try { return window.parent || window; } catch (_) { return window; } })();
+  const LOCAL = window;
+  const API_VERSION = 'aetherland-control-1.0.0';
+  const RESOURCE_KEYS = {
+    health: '血量', mana: '内力', stamina: '体力', shield: '护盾'
+  };
+  const SLOT_MAP = {
+    weapon:     { field: '主武器', category: '主武器类', label: '主手装备', accessoryIndex: null },
+    armor:      { field: '防具',   category: '防具类',   label: '防具',     accessoryIndex: null },
+    offhand:    { field: '副手',   category: '副手类',   label: '副手装备', accessoryIndex: null },
+    accessory0: { field: '饰品',   category: '饰品类',   label: '饰品一',   accessoryIndex: 0 },
+    accessory1: { field: '饰品',   category: '饰品类',   label: '饰品二',   accessoryIndex: 1 },
+  };
+  const STAT_KEYS = [
+    '力量','速度','防御力','内功修为','身法','体质','智力','感知','意志','魅力','幸运','魔法亲和'
+  ];
+  const TRAINING_KEYS = [
+    '近战技艺','远程技艺','防护技艺','奥术学识','神术学识','自然魔法','精神魔法',
+    '召唤学识','炼金术','锻造工艺','潜行','生存','交涉'
+  ];
+  const SKILL_CATEGORIES = [
+    '战技','法术','被动技能','职业能力','种族能力','生活技能',
+    '普通','内功','轻功','绝学'
+  ];
+  const WORLD_TIMES = [
+    '黎明前初','黎明前中','黎明前末','黎明初','黎明中','黎明末',
+    '清晨初','清晨中','清晨末','上午初','上午中','上午末',
+    '正午初','正午中','正午末','午后初','午后中','午后末',
+    '傍晚初','傍晚中','傍晚末','黄昏初','黄昏中','黄昏末',
+    '入夜初','入夜中','入夜末','深夜初','深夜中','深夜末',
+    '午夜初','午夜中','午夜末','凌晨初','凌晨中','凌晨末',
+    '子时初','子时中','子时末','丑时初','丑时中','丑时末',
+    '寅时初','寅时中','寅时末','卯时初','卯时中','卯时末',
+    '辰时初','辰时中','辰时末','巳时初','巳时中','巳时末',
+    '午时初','午时中','午时末','未时初','未时中','未时末',
+    '申时初','申时中','申时末','酉时初','酉时中','酉时末',
+    '戌时初','戌时中','戌时末','亥时初','亥时中','亥时末'
+  ];
+  const WORLD_LOCATIONS = ['城镇内','野外','组织领地内','地下城内','迷宫内','遗迹内','异界区域','城内','城外','势力地盘内'];
+
+  let latestStatData = null;
+  let latestMessageId = null;
+  let skillCatalogCache = Object.create(null);
+
+  // ── 基础工具 ────────────────────────────────────────────────────────
+  function clone(value) {
+    if (value == null) return value;
+    try { return structuredClone(value); }
+    catch (_) { return JSON.parse(JSON.stringify(value)); }
+  }
+  function getPath(obj, path, fallback) {
+    const value = String(path).split('.').reduce((cur, key) => cur == null ? undefined : cur[key], obj);
+    return value === undefined ? fallback : value;
+  }
+  function setPath(obj, path, value) {
+    const parts = String(path).split('.');
+    let cur = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      const key = parts[i];
+      if (!cur[key] || typeof cur[key] !== 'object') cur[key] = {};
+      cur = cur[key];
+    }
+    cur[parts[parts.length - 1]] = value;
+    return value;
+  }
+  function deletePath(obj, path) {
+    const parts = String(path).split('.');
+    let cur = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      cur = cur?.[parts[i]];
+      if (!cur || typeof cur !== 'object') return false;
+    }
+    return delete cur[parts[parts.length - 1]];
+  }
+  function finite(value, fallback = 0) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : fallback;
+  }
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, finite(value, min)));
+  }
+  function notify(type, message, title = '艾瑟兰') {
+    try {
+      const t = HOST.toastr || LOCAL.toastr;
+      if (t && typeof t[type] === 'function') t[type](message, title);
+      else if (type === 'error') console.error(`[${title}] ${message}`);
+      else console.log(`[${title}] ${message}`);
+    } catch (_) {}
+  }
+  function resolveFunction(name) {
+    try {
+      if (typeof HOST[name] === 'function') return HOST[name].bind(HOST);
+      if (typeof LOCAL[name] === 'function') return LOCAL[name].bind(LOCAL);
+      if (typeof globalThis[name] === 'function') return globalThis[name];
+    } catch (_) {}
+    return null;
+  }
+  function getMvu() {
+    try { return HOST.Mvu || LOCAL.Mvu || HOST.parent?.Mvu || null; }
+    catch (_) { return null; }
+  }
+  function isAssistantMessage(message) {
+    if (!message) return false;
+    if (message.role === 'assistant' || message.is_user === false || message.isAssistant === true) return true;
+    return false;
+  }
+
+  async function resolveLatestAssistantId() {
+    const getMessages = resolveFunction('getChatMessages');
+    const getLastId = resolveFunction('getLastMessageId');
+
+    // TavernHelper 常用快捷查询：直接读取最近一条 assistant 消息。
+    if (getMessages) {
+      try {
+        const latest = await getMessages(-1, { role: 'assistant' });
+        if (Array.isArray(latest) && latest.length) {
+          const found = latest.find(isAssistantMessage) || latest[0];
+          if (found && found.message_id != null) return found.message_id;
+        }
+      } catch (_) {}
+    }
+
+    // 兼容旧版 getChatMessages 范围查询接口。
+    if (getMessages && getLastId) {
+      try {
+        const last = await getLastId();
+        if (Number.isFinite(Number(last)) && Number(last) >= 0) {
+          const messages = await getMessages(`0-${last}`);
+          if (Array.isArray(messages)) {
+            for (let i = messages.length - 1; i >= 0; i--) {
+              if (isAssistantMessage(messages[i]) && messages[i].message_id != null) {
+                return messages[i].message_id;
+              }
+            }
+          }
+          return Number(last);
+        }
+      } catch (_) {}
+    }
+
+    // 最后回退到 SillyTavern 当前聊天数组。
+    try {
+      const context = HOST.SillyTavern?.getContext?.() || LOCAL.SillyTavern?.getContext?.();
+      const chat = context?.chat;
+      if (Array.isArray(chat)) {
+        for (let i = chat.length - 1; i >= 0; i--) {
+          if (chat[i] && chat[i].is_user === false) {
+            return chat[i].message_id ?? chat[i].mes_id ?? i;
+          }
+        }
+      }
+    } catch (_) {}
+    throw new Error('找不到当前聊天中的 AI 回复楼层；请先让 AI 生成一条回复。');
+  }
+
+  async function getLatestAiData() {
+    const Mvu = getMvu();
+    if (!Mvu || typeof Mvu.getMvuData !== 'function') throw new Error('MVU 接口未加载，请确认酒馆助手与 MVU Schema 已启用。');
+    const messageId = await resolveLatestAssistantId();
+    const data = await Mvu.getMvuData({ type: 'message', message_id: messageId });
+    if (!data || !data.stat_data) throw new Error('当前 AI 回复楼层没有有效的 MVU stat_data。');
+    latestStatData = data.stat_data;
+    latestMessageId = messageId;
+    rebuildSkillCatalog(latestStatData);
+    return { Mvu, data, messageId, stat: data.stat_data };
+  }
+
+  async function commitMvu(Mvu, envelope, messageId) {
+    if (!Mvu || typeof Mvu.replaceMvuData !== 'function') throw new Error('MVU 写入接口 replaceMvuData 不可用。');
+    await Mvu.replaceMvuData(envelope, { type: 'message', message_id: messageId });
+    latestStatData = envelope.stat_data;
+    latestMessageId = messageId;
+    rebuildSkillCatalog(latestStatData);
+    return true;
+  }
+
+  async function mutateLatest(mutator, operationName = '状态更新') {
+    const { Mvu, data, messageId, stat } = await getLatestAiData();
+    const result = await mutator(stat, data, messageId);
+    if (result === false) return { ok: false, msg: '没有发生任何数据变化。' };
+    await commitMvu(Mvu, data, messageId);
+    return { ok: true, result };
+  }
+
+  function getCharacter(stat, charKey = 'player') {
+    if (charKey === 'player' || charKey === '玩家') return stat?.玩家 || null;
+    return stat?.我方队友?.[charKey] || null;
+  }
+  function getCharacterPath(charKey, suffix = '') {
+    const base = charKey === 'player' || charKey === '玩家'
+      ? '玩家'
+      : `我方队友.${charKey}`;
+    return suffix ? `${base}.${suffix}` : base;
+  }
+  function getCharacterName(stat, charKey = 'player') {
+    const ch = getCharacter(stat, charKey);
+    return ch?.基础信息?.姓名 || (charKey === 'player' ? '冒险者' : charKey);
+  }
+  function ensureObject(parent, key) {
+    if (!parent[key] || typeof parent[key] !== 'object' || Array.isArray(parent[key])) parent[key] = {};
+    return parent[key];
+  }
+  function ensureArray(parent, key) {
+    if (!Array.isArray(parent[key])) parent[key] = [];
+    return parent[key];
+  }
+  function appendOperation(stat, messageId, description) {
+    const records = ensureObject(stat, '后台操作记录');
+    const key = `${messageId}楼操作记录`;
+    if (!Array.isArray(records[key])) records[key] = [];
+    records[key].push(String(description));
+    const entries = Object.keys(records)
+      .map(k => ({ key: k, id: Number.parseInt(k, 10) || 0 }))
+      .sort((a, b) => b.id - a.id);
+    for (const item of entries.slice(5)) delete records[item.key];
+  }
+
+  // ── 技能目录：完全由当前 MVU 内容动态构建，不再内置旧武侠库 ──────────
+  function normalizeSkillMeta(name, raw, fallbackCategory) {
+    const value = raw && typeof raw === 'object' ? raw : {};
+    const category = value.类别 || (typeof raw === 'string' ? raw : '') || fallbackCategory || '战技';
+    return {
+      名字: value.名字 || name,
+      类别: SKILL_CATEGORIES.includes(category) ? category : '战技',
+      等级: Math.max(1, finite(value.等级, 1)),
+      描述: value.描述 || value.说明 || '',
+      魔力消耗: finite(value.魔力消耗 ?? value.消耗魔力 ?? value.消耗内力, 0),
+      体力消耗: finite(value.体力消耗 ?? value.消耗体力, 0),
+      冷却: Array.isArray(value.冷却) ? clone(value.冷却) : [finite(value.冷却回合, 0), 0],
+      等级要求: finite(value.等级要求, 1),
+      职业要求: value.职业要求 || value.职业限制 || [],
+      种族要求: value.种族要求 || value.种族限制 || [],
+      专精要求: value.专精要求 || value.佩戴要求 || value.基本功要求 || {},
+      属性增幅: value.属性增幅 || value.基本功和属性增幅 || {},
+      基本功和属性增幅: value.属性增幅 || value.基本功和属性增幅 || {},
+      影响状态: value.影响状态 || null,
+      作用范围: value.作用范围 || value.目标范围 || '未注明',
+      来源: value.来源 || 'MVU技能登记',
+      ...value,
+      名字: value.名字 || name,
+      类别: SKILL_CATEGORIES.includes(category) ? category : '战技',
+    };
+  }
+
+  function rebuildSkillCatalog(stat) {
+    const catalog = Object.create(null);
+    if (!stat) { skillCatalogCache = catalog; return catalog; }
+    const globalSkills = { ...(stat.武功 || {}), ...(stat.技能 || {}) };
+    for (const [name, category] of Object.entries(globalSkills)) {
+      catalog[name] = normalizeSkillMeta(name, category, '战技');
+    }
+    const playerItems = stat.玩家?.物品 || {};
+    const skillItems = { ...(playerItems.武功类 || {}), ...(playerItems.技能类 || {}) };
+    for (const [name, detail] of Object.entries(skillItems)) {
+      catalog[name] = normalizeSkillMeta(name, detail, catalog[name]?.类别 || '战技');
+      catalog[name].来源 = '技能记录';
+    }
+    const allCharacters = [stat.玩家, ...Object.values(stat.我方队友 || {}), ...Object.values(stat.敌人 || {})];
+    for (const ch of allCharacters) {
+      const learned = Array.isArray(ch?.领悟功法) ? ch.领悟功法 : [];
+      for (const name of learned) {
+        if (!catalog[name]) catalog[name] = normalizeSkillMeta(name, null, '战技');
+      }
+    }
+    skillCatalogCache = catalog;
+    return catalog;
+  }
+
+  function getSkillMeta(name) {
+    if (!Object.keys(skillCatalogCache).length && latestStatData) rebuildSkillCatalog(latestStatData);
+    return skillCatalogCache?.[name] ? clone(skillCatalogCache[name]) : null;
+  }
+
+  // ── 角色成长与要求校验 ───────────────────────────────────────────────
+  function checkRequirements(requirements, character) {
+    const req = requirements || {};
+    const info = character?.基础信息 || {};
+    const attr = character?.属性 || {};
+    const training = character?.基本功加点?.基本功 || {};
+    for (const [key, rawNeed] of Object.entries(req)) {
+      if (rawNeed == null || rawNeed === '' || (typeof rawNeed === 'number' && rawNeed <= 0)) continue;
+      if (key === '种族限制' || key === '种族要求') {
+        const allowed = Array.isArray(rawNeed) ? rawNeed : [rawNeed];
+        if (!allowed.includes(info.种族) && !allowed.includes(info.亚种)) return { pass: false, reason: `种族限制：需要 ${allowed.join(' / ')}` };
+        continue;
+      }
+      if (key === '职业限制' || key === '职业要求') {
+        const allowed = Array.isArray(rawNeed) ? rawNeed : [rawNeed];
+        const jobs = [info.职业, info.副职业].filter(Boolean);
+        if (!allowed.some(v => jobs.includes(v))) return { pass: false, reason: `职业限制：需要 ${allowed.join(' / ')}` };
+        continue;
+      }
+      if (key === '等级' || key === '职业等级' || key === '等级要求') {
+        const have = finite(info.等级, 1);
+        if (have < finite(rawNeed, 0)) return { pass: false, reason: `等级不足：需要 ${rawNeed}，当前 ${have}` };
+        continue;
+      }
+      const have = Object.prototype.hasOwnProperty.call(attr, key) ? finite(attr[key]) : finite(training[key]);
+      if (have < finite(rawNeed, 0)) return { pass: false, reason: `${key}不足：需要 ${rawNeed}，当前 ${have}` };
+    }
+    return { pass: true };
+  }
+
+  function resourceEquipmentBonus(stat, character) {
+    const bag = stat?.玩家?.物品 || {};
+    const equipment = character?.装备 || {};
+    const names = [
+      ['主武器类', equipment.主武器], ['防具类', equipment.防具], ['副手类', equipment.副手],
+      ['饰品类', equipment.饰品?.[0]], ['饰品类', equipment.饰品?.[1]],
+    ];
+    const total = { 血量: 0, 内力: 0, 体力: 0, 护盾: 0 };
+    const map = {
+      血量: ['生命值','血量值'], 内力: ['魔力值','内力值'],
+      体力: ['体力值'], 护盾: ['护盾值','护盾'],
+    };
+    for (const [category, name] of names) {
+      const boosts = name ? bag[category]?.[name]?.增幅效果 || {} : {};
+      for (const [resource, keys] of Object.entries(map)) {
+        for (const key of keys) total[resource] += finite(boosts[key]);
+      }
+    }
+    return total;
+  }
+
+  function applyResourceBonusDiff(character, oldBonus, newBonus) {
+    const core = character?.核心状态;
+    if (!core) return;
+    for (const resource of Object.keys(RESOURCE_KEYS)) {
+      const key = RESOURCE_KEYS[resource];
+      if (!core[key]) continue;
+      const diff = finite(newBonus[key]) - finite(oldBonus[key]);
+      if (!diff) continue;
+      const state = core[key];
+      state.上限 = Math.max(0, finite(state.上限) + diff);
+      state.当前 = clamp(state.当前, 0, state.上限);
+    }
+  }
+
+  function checkItemWornElsewhere(stat, charKey, itemName) {
+    const all = [['player', stat.玩家], ...Object.entries(stat.我方队友 || {})];
+    for (const [key, character] of all) {
+      if (key === charKey) continue;
+      const equip = character?.装备 || {};
+      const worn = [equip.主武器, equip.防具, equip.副手, ...(equip.饰品 || [])].filter(Boolean);
+      if (worn.includes(itemName)) return getCharacterName(stat, key);
+    }
+    return null;
+  }
+
+  // ── 核心接口：状态读取 ───────────────────────────────────────────────
+  HOST.WX_AETHERLAND_VERSION = API_VERSION;
+  HOST.WX_GET_STATE = async () => {
+    try {
+      const { stat, messageId } = await getLatestAiData();
+      return { ok: true, aiMsgId: messageId, stat_data: clone(stat) };
+    } catch (error) {
+      console.error('[艾瑟兰 MVU] 读取状态失败：', error);
+      return { ok: false, msg: error.message || String(error) };
+    }
+  };
+
+  // 技能 API：旧名称是日常 UI 的通信协议别名，不再加载旧武功实体库。
+  HOST.WX_GET_ABILITY = name => getSkillMeta(name);
+  HOST.WX_GET_ALL_ABILITIES = () => clone(skillCatalogCache || {});
+  HOST.WX_GET_KUNGFU = name => getSkillMeta(name);
+  HOST.WX_GET_ALL_KUNGFU = () => clone(skillCatalogCache || {});
+
+  // ── 装备：主手、防具、副手、两个饰品槽统一处理 ─────────────────────
+  HOST.WX_SET_EQUIPMENT = async ({ charKey = 'player', slot, itemName = null } = {}) => {
+    try {
+      const meta = SLOT_MAP[slot];
+      if (!meta) return { ok: false, msg: `未知装备槽：${slot}` };
+      const result = await mutateLatest(stat => {
+        const character = getCharacter(stat, charKey);
+        if (!character) throw new Error(`找不到角色：${charKey}`);
+        character.装备 = character.装备 || { 主武器: null, 防具: null, 副手: null, 饰品: [null, null] };
+        const bag = stat.玩家?.物品 || {};
+        const oldBonus = resourceEquipmentBonus(stat, character);
+        let currentName;
+        if (meta.accessoryIndex == null) currentName = character.装备[meta.field] || null;
+        else currentName = character.装备.饰品?.[meta.accessoryIndex] || null;
+
+        if (itemName) {
+          const item = bag[meta.category]?.[itemName];
+          if (!item) throw new Error(`玩家物品栏中没有「${itemName}」或它不属于${meta.label}类别。`);
+          const wearing = checkItemWornElsewhere(stat, charKey, itemName);
+          if (wearing) throw new Error(`「${itemName}」目前由${wearing}装备，请先卸下。`);
+          if (meta.accessoryIndex != null) {
+            const otherIndex = meta.accessoryIndex === 0 ? 1 : 0;
+            if (character.装备.饰品?.[otherIndex] === itemName) throw new Error('同一件饰品不能同时占用两个饰品槽。');
+          }
+          const check = checkRequirements(item.佩戴要求, character);
+          if (!check.pass) throw new Error(check.reason);
+        }
+
+        if (meta.accessoryIndex == null) character.装备[meta.field] = itemName || null;
+        else {
+          const accessories = Array.isArray(character.装备.饰品) ? [...character.装备.饰品] : [null, null];
+          accessories[meta.accessoryIndex] = itemName || null;
+          character.装备.饰品 = accessories;
+        }
+
+        const newBonus = resourceEquipmentBonus(stat, character);
+        applyResourceBonusDiff(character, oldBonus, newBonus);
+        appendOperation(stat, latestMessageId, itemName
+          ? `${getCharacterName(stat, charKey)}装备了${meta.label}「${itemName}」`
+          : `${getCharacterName(stat, charKey)}卸下了${meta.label}`);
+        return { name: itemName || null, slot };
+      }, '装备变更');
+      if (result.ok) notify('success', itemName ? `已装备「${itemName}」` : '已卸下装备', '装备');
+      return result;
+    } catch (error) {
+      console.error('[艾瑟兰 装备]', error);
+      notify('error', error.message || String(error), '装备失败');
+      return { ok: false, msg: error.message || String(error) };
+    }
+  };
+  HOST.WX_EQUIP = HOST.WX_SET_EQUIPMENT;
+
+  // ── 技能/法术掌握与遗忘 ──────────────────────────────────────────────
+  HOST.WX_LEARN_ABILITY = async ({ abilityName, bookName, charKey = 'player' } = {}) => {
+    const name = abilityName || bookName;
+    try {
+      if (!name) return { ok: false, msg: '缺少能力名称。' };
+      const result = await mutateLatest(stat => {
+        const character = getCharacter(stat, charKey);
+        if (!character) throw new Error(`找不到角色：${charKey}`);
+        const bag = stat.玩家?.物品 || {};
+        const item = bag.技能类?.[name] || bag.武功类?.[name];
+        if (!item) throw new Error(`玩家物品栏中没有「${name}」的技能卷轴或能力记录。`);
+        const meta = normalizeSkillMeta(name, item, stat.技能?.[name] || stat.武功?.[name] || '战技');
+        const level = finite(character.基础信息?.等级, 1);
+        if (level < finite(meta.等级要求, 1)) throw new Error(`等级不足：掌握该能力需要 Lv.${meta.等级要求}，当前 Lv.${level}。`);
+        const requirement = meta.专精要求 || {};
+        const check = checkRequirements(requirement, character);
+        if (!check.pass) throw new Error(check.reason);
+        const learned = ensureArray(character, '领悟功法');
+        if (learned.includes(name)) throw new Error(`「${name}」已经掌握。`);
+        learned.push(name);
+        const category = SKILL_CATEGORIES.includes(meta.类别) ? meta.类别 : '战技';
+        ensureObject(stat, '技能')[name] = category;
+        ensureObject(stat, '武功')[name] = category; // Schema 的新旧登记表合并字段
+        appendOperation(stat, latestMessageId, `${getCharacterName(stat, charKey)}掌握了${category}「${name}」`);
+        return { name, category };
+      }, '掌握能力');
+      if (result.ok) notify('success', `已掌握「${name}」`, '能力');
+      return result;
+    } catch (error) {
+      console.error('[艾瑟兰 掌握能力]', error);
+      notify('error', error.message || String(error), '掌握失败');
+      return { ok: false, msg: error.message || String(error) };
+    }
+  };
+  HOST.WX_LEARN_KUNGFU = params => HOST.WX_LEARN_ABILITY(params);
+
+  HOST.WX_FORGET_ABILITY = async ({ abilityName, kungfuName, charKey = 'player' } = {}) => {
+    const name = abilityName || kungfuName;
+    try {
+      const result = await mutateLatest(stat => {
+        const character = getCharacter(stat, charKey);
+        if (!character) throw new Error(`找不到角色：${charKey}`);
+        const learned = ensureArray(character, '领悟功法');
+        if (!learned.includes(name)) throw new Error(`「${name}」不在已掌握列表中。`);
+        character.领悟功法 = learned.filter(v => v !== name);
+        if (character.主运内功 === name) character.主运内功 = '';
+        appendOperation(stat, latestMessageId, `${getCharacterName(stat, charKey)}不再维持能力「${name}」`);
+        return { name };
+      }, '遗忘能力');
+      return result;
+    } catch (error) {
+      console.error('[艾瑟兰 遗忘能力]', error);
+      return { ok: false, msg: error.message || String(error) };
+    }
+  };
+  HOST.WX_FORGET_KUNGFU = params => HOST.WX_FORGET_ABILITY(params);
+
+  HOST.WX_SET_FOCUS_ABILITY = async ({ charKey = 'player', abilityName, kungfuName } = {}) => {
+    const name = abilityName ?? kungfuName ?? '';
+    try {
+      const result = await mutateLatest(stat => {
+        const character = getCharacter(stat, charKey);
+        if (!character) throw new Error(`找不到角色：${charKey}`);
+        const learned = Array.isArray(character.领悟功法) ? character.领悟功法 : [];
+        if (name && !learned.includes(name)) throw new Error(`尚未掌握「${name}」，不能设为当前专注。`);
+        character.主运内功 = name;
+        appendOperation(stat, latestMessageId, name
+          ? `${getCharacterName(stat, charKey)}将「${name}」设为当前专注能力`
+          : `${getCharacterName(stat, charKey)}结束了当前能力专注`);
+        return { focus: name };
+      }, '能力专注');
+      return result;
+    } catch (error) {
+      return { ok: false, msg: error.message || String(error) };
+    }
+  };
+  HOST.WX_SET_MAIN_KUNGFU = params => HOST.WX_SET_FOCUS_ABILITY(params);
+
+  // ── 日常可用的辅助能力：只处理恢复/净化类效果，不承担战斗回合结算 ──
+  HOST.WX_ACTIVATE_ABILITY = async ({ abilityName, kungfuName, charKey = 'player', targetKey = 'player' } = {}) => {
+    const name = abilityName || kungfuName;
+    try {
+      const result = await mutateLatest(stat => {
+        const source = getCharacter(stat, charKey);
+        const target = getCharacter(stat, targetKey);
+        if (!source) throw new Error(`找不到能力使用者：${charKey}`);
+        if (!target) throw new Error(`找不到目标角色：${targetKey}`);
+        const known = Array.isArray(source.领悟功法) ? source.领悟功法 : [];
+        if (!known.includes(name)) throw new Error(`尚未掌握「${name}」。`);
+        const meta = getSkillMeta(name) || {};
+        const effect = meta.日常效果 || meta.恢复效果 || meta.影响状态 || {};
+        const effectName = String(effect.名称 || effect.类型 || meta.效果类型 || '');
+        const amountRaw = finite(effect.数值 ?? effect.回复数值 ?? meta.恢复数值 ?? meta.基础效果值, 0);
+        const resourceMap = {
+          '生命恢复': '血量', '恢复生命': '血量', '治疗': '血量', '回血': '血量',
+          '魔力恢复': '内力', '恢复魔力': '内力', '回内': '内力',
+          '体力恢复': '体力', '恢复体力': '体力',
+          '护盾恢复': '护盾', '恢复护盾': '护盾',
+        };
+        const manaCost = Math.max(0, finite(meta.魔力消耗 ?? meta.消耗魔力, 0));
+        const staminaCost = Math.max(0, finite(meta.体力消耗 ?? meta.消耗体力, 0));
+        const sourceCore = source.核心状态 || {};
+        if (finite(sourceCore.内力?.当前) < manaCost) throw new Error('魔力不足，无法维持该能力。');
+        if (finite(sourceCore.体力?.当前) < staminaCost) throw new Error('体力不足，无法使用该能力。');
+        sourceCore.内力 && (sourceCore.内力.当前 = Math.max(0, finite(sourceCore.内力.当前) - manaCost));
+        sourceCore.体力 && (sourceCore.体力.当前 = Math.max(0, finite(sourceCore.体力.当前) - staminaCost));
+
+        if (resourceMap[effectName]) {
+          const key = resourceMap[effectName];
+          const resource = target.核心状态?.[key];
+          if (!resource) throw new Error(`目标角色没有可恢复的${key}资源。`);
+          const amount = amountRaw > 0 && amountRaw < 1 ? Math.floor(finite(resource.上限) * amountRaw) : Math.floor(amountRaw);
+          const before = finite(resource.当前);
+          resource.当前 = Math.min(finite(resource.上限), before + Math.max(0, amount));
+        } else if (['状态恢复','净化','解除异常状态','清除状态'].includes(effectName)) {
+          if (target.核心状态) target.核心状态.状态列表 = [];
+        } else {
+          throw new Error('该能力没有定义日常可启用的恢复或净化效果；战斗类效果请由战斗流程结算。');
+        }
+        appendOperation(stat, latestMessageId, `${getCharacterName(stat, charKey)}对${getCharacterName(stat, targetKey)}启用了辅助能力「${name}」`);
+        return { name, targetKey };
+      }, '启用辅助能力');
+      return result.ok ? { ok: true, msg: `已启用「${name}」。` } : result;
+    } catch (error) {
+      console.error('[艾瑟兰 启用能力]', error);
+      return { ok: false, msg: error.message || String(error) };
+    }
+  };
+  HOST.WX_USE_KUNGFU_DAILY = params => HOST.WX_ACTIVATE_ABILITY(params);
+
+  // ── 物品：消耗、丢弃；装备类物品不能在仍被装备时移除 ────────────────
+  function removeInventoryItem(stat, category, itemName, count = 1) {
+    const playerItems = stat.玩家?.物品 || {};
+    const pool = playerItems[category];
+    if (!pool || !Object.prototype.hasOwnProperty.call(pool, itemName)) throw new Error(`物品栏中不存在「${itemName}」。`);
+    const equipped = [
+      ['player', stat.玩家], ...Object.entries(stat.我方队友 || {})
+    ].some(([key, character]) => {
+      const e = character?.装备 || {};
+      return [e.主武器, e.防具, e.副手, ...(e.饰品 || [])].includes(itemName);
+    });
+    if (equipped && ['主武器类','防具类','副手类','饰品类'].includes(category)) throw new Error(`「${itemName}」仍处于装备状态，请先卸下。`);
+    if (category === '其他类') {
+      const item = pool[itemName];
+      const left = finite(item.数量, 0) - count;
+      if (count <= 0 || left < 0) throw new Error(`「${itemName}」数量不足。`);
+      if (left <= 0) delete pool[itemName]; else item.数量 = left;
+    } else {
+      delete pool[itemName];
+    }
+  }
+
+  function useConsumable(stat, itemName, targetKey, count = 1) {
+    const item = stat.玩家?.物品?.其他类?.[itemName];
+    if (!item) throw new Error(`找不到物品「${itemName}」。`);
+    if (count <= 0 || finite(item.数量) < count) throw new Error(`「${itemName}」数量不足。`);
+    const target = getCharacter(stat, targetKey);
+    if (!target) throw new Error(`找不到目标角色：${targetKey}`);
+    const successRate = clamp(item.成功概率 ?? 100, 0, 100);
+    item.数量 = finite(item.数量) - count;
+    if (item.数量 <= 0) delete stat.玩家.物品.其他类[itemName];
+    if (Math.random() * 100 >= successRate) return { success: false, message: `「${itemName}」没有产生预期效果，物品已消耗。` };
+
+    const type = item.类型 || '其他';
+    const amount = Math.max(0, finite(item.回复数值));
+    const resourceMap = {
+      '生命恢复':'血量','回血':'血量',
+      '魔力恢复':'内力','回内':'内力',
+      '体力恢复':'体力',
+      '护盾恢复':'护盾',
+    };
+    if (type === '状态恢复' || type === '回状态') {
+      if (target.核心状态) target.核心状态.状态列表 = [];
+      return { success: true, message: `${getCharacterName(stat, targetKey)}的异常状态已清除。` };
+    }
+    const resourceKey = resourceMap[type];
+    if (!resourceKey) throw new Error(`「${itemName}」不是可直接使用的恢复物品。`);
+    const resource = target.核心状态?.[resourceKey];
+    if (!resource) throw new Error(`目标角色没有${resourceKey}资源。`);
+    let total = 0;
+    for (let i = 0; i < count; i++) {
+      const before = finite(resource.当前);
+      resource.当前 = Math.min(finite(resource.上限), before + amount);
+      total += resource.当前 - before;
+    }
+    const label = { 血量:'生命值', 内力:'魔力值', 体力:'体力值', 护盾:'护盾值' }[resourceKey];
+    return { success: true, message: `${getCharacterName(stat, targetKey)}恢复了 ${total} 点${label}。` };
+  }
+
+  HOST.WX_USE_ITEM = async ({ itemName, targetKey = 'player', count = 1 } = {}) => {
+    try {
+      let message = '';
+      const result = await mutateLatest(stat => {
+        const outcome = useConsumable(stat, itemName, targetKey, Math.max(1, Math.floor(finite(count, 1))));
+        message = outcome.message;
+        appendOperation(stat, latestMessageId, `${getCharacterName(stat, targetKey)}使用「${itemName}」：${message}`);
+        return outcome;
+      }, '使用物品');
+      return result.ok ? { ok: true, msg: message } : result;
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_REMOVE_ITEM = async ({ category = '其他类', itemName, count = 1 } = {}) => {
+    try {
+      const result = await mutateLatest(stat => {
+        removeInventoryItem(stat, category, itemName, Math.max(1, Math.floor(finite(count, 1))));
+        appendOperation(stat, latestMessageId, `从物品栏移除了「${itemName}」`);
+      }, '移除物品');
+      return result;
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_ITEM_OP = async ({ op, itemName, count = 1, targetKey = 'player', category = '其他类' } = {}) => {
+    try {
+      const safeCount = Math.max(1, Math.floor(finite(count, 1)));
+      let message = '';
+      const result = await mutateLatest(stat => {
+        if (op === 'use') {
+          const outcome = useConsumable(stat, itemName, targetKey, safeCount);
+          message = outcome.message;
+          appendOperation(stat, latestMessageId, `${getCharacterName(stat, targetKey)}使用「${itemName}」：${message}`);
+        } else if (op === 'discard' || op === 'remove') {
+          removeInventoryItem(stat, category, itemName, safeCount);
+          message = `已移除「${itemName}」×${safeCount}`;
+          appendOperation(stat, latestMessageId, message);
+        } else {
+          throw new Error(`未知物品操作：${op}`);
+        }
+      }, '物品操作');
+      if (result.ok && message) notify('success', message, '物品');
+      return result.ok ? { ok: true, msg: message } : result;
+    } catch (error) {
+      console.error('[艾瑟兰 物品操作]', error);
+      return { ok: false, msg: error.message || String(error) };
+    }
+  };
+
+  // ── 职业专精点分配 ───────────────────────────────────────────────────
+  HOST.WX_ALLOC_TRAINING = async ({ charKey = 'player', alloc = {} } = {}) => {
+    try {
+      const result = await mutateLatest(stat => {
+        const character = getCharacter(stat, charKey);
+        if (!character) throw new Error(`找不到角色：${charKey}`);
+        const pool = character.基本功加点 || (character.基本功加点 = { 点数: 0, 基本功: {} });
+        const training = pool.基本功 || (pool.基本功 = {});
+        const clean = Object.entries(alloc).filter(([key, value]) => TRAINING_KEYS.includes(key) && finite(value) > 0);
+        if (!clean.length) throw new Error('没有有效的职业专精分配。');
+        const total = clean.reduce((sum, [, value]) => sum + Math.floor(finite(value)), 0);
+        if (total > finite(pool.点数)) throw new Error(`专精点不足：当前 ${finite(pool.点数)}，需要 ${total}。`);
+        for (const [key, value] of clean) training[key] = Math.max(0, finite(training[key])) + Math.floor(finite(value));
+        pool.点数 = Math.max(0, finite(pool.点数) - total);
+        appendOperation(stat, latestMessageId, `${getCharacterName(stat, charKey)}分配职业专精点：${clean.map(([k,v]) => `${k}+${Math.floor(finite(v))}`).join('、')}`);
+        return { remaining: pool.点数, allocated: Object.fromEntries(clean) };
+      }, '职业专精分配');
+      return result.ok ? { ok: true, ...result.result } : result;
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+  HOST.WX_STAT_ALLOC = params => HOST.WX_ALLOC_TRAINING(params);
+
+  // ── 休整：为日常 UI 的恢复面板提供生命/魔力恢复 ──────────────────────
+  HOST.WX_REST = async ({ charKey = 'player', hpDelta = 0, mpDelta = 0, staminaDelta = 0 } = {}) => {
+    try {
+      const result = await mutateLatest(stat => {
+        const character = getCharacter(stat, charKey);
+        if (!character?.核心状态) throw new Error(`找不到角色或核心状态：${charKey}`);
+        const core = character.核心状态;
+        const values = [
+          ['血量', hpDelta], ['内力', mpDelta], ['体力', staminaDelta]
+        ];
+        const report = [];
+        for (const [key, delta] of values) {
+          if (!core[key] || !finite(delta)) continue;
+          const before = finite(core[key].当前);
+          core[key].当前 = clamp(before + finite(delta), 0, finite(core[key].上限));
+          const applied = core[key].当前 - before;
+          if (applied) report.push(`${key}${applied > 0 ? '+' : ''}${applied}`);
+        }
+        appendOperation(stat, latestMessageId, `${getCharacterName(stat, charKey)}进行休整：${report.join('、') || '状态未变化'}`);
+        return { changes: report };
+      }, '休整');
+      return result.ok ? { ok: true, msg: result.result.changes.join('、') || '状态未变化' } : result;
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+  HOST.WX_MEDITATE = params => HOST.WX_REST(params);
+
+  // ── 货币与命运回廊奖励 ───────────────────────────────────────────────
+  HOST.WX_MODIFY_GOLD = async ({ amount = 0 } = {}) => {
+    try {
+      const result = await mutateLatest(stat => {
+        if (!stat.玩家) throw new Error('玩家数据不存在。');
+        const before = Math.max(0, finite(stat.玩家.金钱));
+        const after = before + Math.floor(finite(amount));
+        if (after < 0) throw new Error(`货币不足：当前 ${before}，需要 ${Math.abs(Math.floor(finite(amount)))}。`);
+        stat.玩家.金钱 = after;
+        appendOperation(stat, latestMessageId, `货币变动：${amount >= 0 ? '+' : ''}${Math.floor(finite(amount))}，余额 ${after}`);
+        return { balance: after };
+      }, '货币变动');
+      return result.ok ? { ok: true, balance: result.result.balance } : result;
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_IS_FIRST_DRAW = async () => {
+    try {
+      const { stat } = await getLatestAiData();
+      return { ok: true, isFirst: finite(stat.$抽奖, 0) <= 0 };
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_LOTTERY_DRAW = async ({ won = false, isFirst = false, reward = '', prob = 0, goldOnLose = 300 } = {}) => {
+    try {
+      const result = await mutateLatest(stat => {
+        const alreadyDrawn = finite(stat.$抽奖, 0) > 0;
+        if (isFirst && alreadyDrawn) throw new Error('首次命运馈赠已经领取，不能重复领取。');
+        if (!stat.玩家) throw new Error('玩家数据不存在。');
+        stat.$抽奖 = finite(stat.$抽奖, 0) + 1;
+        if (won) {
+          if (!reward) throw new Error('奖励名称为空，无法登记。');
+          const learned = ensureArray(stat.玩家, '领悟功法');
+          if (!learned.includes(reward)) learned.push(reward);
+          const catalog = rebuildSkillCatalog(stat);
+          const category = catalog[reward]?.类别 || '职业能力';
+          ensureObject(stat, '技能')[reward] = category;
+          ensureObject(stat, '武功')[reward] = category;
+          appendOperation(stat, latestMessageId, `获得命运馈赠：${category}「${reward}」`);
+        } else {
+          const cost = Math.max(0, Math.floor(finite(goldOnLose, 300)));
+          const money = finite(stat.玩家.金钱, 0);
+          if (money < cost) throw new Error(`货币不足，需要 ${cost} 才能继续尝试。`);
+          stat.玩家.金钱 = money - cost;
+          appendOperation(stat, latestMessageId, `命运回廊未能开启，支付了 ${cost} 枚货币。`);
+        }
+        return { won: !!won, reward: won ? reward : '', probability: clamp(prob, 0, 100) };
+      }, '命运回廊结算');
+      return result.ok ? { ok: true, ...result.result } : result;
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  // ── 队伍与人物管理 ───────────────────────────────────────────────────
+  HOST.WX_KICK_ALLY = async ({ charKey } = {}) => {
+    try {
+      const result = await mutateLatest(stat => {
+        if (!charKey || !stat.我方队友?.[charKey]) throw new Error(`队伍中不存在「${charKey}」。`);
+        const name = stat.我方队友[charKey].基础信息?.姓名 || charKey;
+        delete stat.我方队友[charKey];
+        appendOperation(stat, latestMessageId, `${name}离开了同行队伍`);
+        return { name };
+      }, '队伍变更');
+      return result.ok ? { ok: true, name: result.result.name } : result;
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_UPSERT_NPC = async ({ key, npc } = {}) => {
+    try {
+      if (!key || !npc || typeof npc !== 'object') throw new Error('NPC 标识或数据无效。');
+      return await mutateLatest(stat => {
+        ensureObject(stat, '角色')[key] = { ...(stat.角色?.[key] || {}), ...clone(npc), 姓名: npc.姓名 || key };
+        appendOperation(stat, latestMessageId, `更新了人物档案「${key}」`);
+      }, '更新人物档案');
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_REMOVE_NPC = async ({ key } = {}) => {
+    try {
+      return await mutateLatest(stat => {
+        if (!stat.角色?.[key]) throw new Error(`人物档案中不存在「${key}」。`);
+        delete stat.角色[key];
+        appendOperation(stat, latestMessageId, `移除了人物档案「${key}」`);
+      }, '移除人物档案');
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_SET_WORLD = async ({ values = {} } = {}) => {
+    try {
+      return await mutateLatest(stat => {
+        const world = ensureObject(stat, '世界');
+        const allowed = ['日期','时辰','地点类型','区域名称','天气','当前事件'];
+        for (const [key, value] of Object.entries(values)) {
+          if (!allowed.includes(key)) continue;
+          const text = String(value ?? '');
+          if (key === '时辰' && !WORLD_TIMES.includes(text)) throw new Error(`无效的世界时段：${text}`);
+          if (key === '地点类型' && !WORLD_LOCATIONS.includes(text)) throw new Error(`无效的地点类型：${text}`);
+          world[key] = text;
+        }
+        appendOperation(stat, latestMessageId, '更新了世界状态');
+      }, '世界状态更新');
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  // ── 成长计算纯函数 ───────────────────────────────────────────────────
+  HOST.WX_LEVEL_ATTR_GROWTH = (oldLevel, newLevel) => {
+    const floor = Math.floor;
+    const rates = {
+      力量:0.45, 速度:0.35, 防御力:0.35, 内功修为:0.25, 身法:0.25,
+      体质:0.50, 智力:0.35, 感知:0.30, 意志:0.35, 魅力:0.15, 幸运:0.10, 魔法亲和:0.40
+    };
+    const oldLv = Math.max(1, finite(oldLevel, 1));
+    const newLv = Math.max(oldLv, finite(newLevel, oldLv));
+    return Object.fromEntries(Object.entries(rates).map(([key, rate]) => [key, floor(newLv * rate) - floor(oldLv * rate)]));
+  };
+
+  HOST.WX_BSKILL_ATTR_GROWTH = (alloc = {}, oldSkills = {}) => {
+    const floor = Math.floor;
+    const map = {
+      近战技艺:{力量:0.35,速度:0.15}, 远程技艺:{速度:0.35,感知:0.25}, 防护技艺:{防御力:0.35,体质:0.25},
+      奥术学识:{智力:0.35,魔法亲和:0.30}, 神术学识:{意志:0.35,魔法亲和:0.20}, 自然魔法:{感知:0.30,魔法亲和:0.25},
+      精神魔法:{意志:0.35,智力:0.20}, 召唤学识:{意志:0.25,智力:0.25}, 炼金术:{智力:0.35,感知:0.15},
+      锻造工艺:{力量:0.20,体质:0.30}, 潜行:{速度:0.30,感知:0.20}, 生存:{体质:0.20,感知:0.30}, 交涉:{魅力:0.35,意志:0.15},
+    };
+    const delta = Object.fromEntries(STAT_KEYS.map(key => [key, 0]));
+    for (const [trainingKey, addedRaw] of Object.entries(alloc || {})) {
+      const added = Math.max(0, Math.floor(finite(addedRaw)));
+      const rates = map[trainingKey];
+      if (!added || !rates) continue;
+      const oldValue = Math.max(0, finite(oldSkills[trainingKey]));
+      const newValue = oldValue + added;
+      for (const [statKey, rate] of Object.entries(rates)) {
+        delta[statKey] += floor(newValue * rate) - floor(oldValue * rate);
+      }
+    }
+    return delta;
+  };
+
+  HOST.WX_EXP_TO_NEXT = level => {
+    const lv = Math.max(1, Math.floor(finite(level, 1)));
+    if (lv <= 30) return lv * 60;
+    if (lv <= 50) return lv * 90;
+    if (lv <= 70) return lv * 150;
+    if (lv <= 99) return lv * 210;
+    if (lv <= 120) return lv * 450;
+    return lv * 600;
+  };
+
+  // ── 研究记录、后台记录清理 ───────────────────────────────────────────
+  HOST.WX_WUDAO_RECORD = async ({ action, kungfuName, abilityName } = {}) => {
+    const name = abilityName || kungfuName || '未命名能力';
+    const descriptions = {
+      create: `完成了新能力「${name}」的构筑与登记`,
+      delete: `从个人构筑记录中移除了「${name}」`,
+      grow: `进一步完善了能力「${name}」的构筑`,
+    };
+    try {
+      return await mutateLatest(stat => {
+        if (action === 'create') {
+          ensureObject(stat, '技能')[name] = '职业能力';
+          ensureObject(stat, '武功')[name] = '职业能力';
+        } else if (action === 'delete') {
+          const playerLearned = Array.isArray(stat.玩家?.领悟功法) ? stat.玩家.领悟功法 : [];
+          const stored = !!(stat.玩家?.物品?.技能类?.[name] || stat.玩家?.物品?.武功类?.[name]);
+          if (!playerLearned.includes(name) && !stored) {
+            if (stat.技能) delete stat.技能[name];
+            if (stat.武功) delete stat.武功[name];
+          }
+        }
+        appendOperation(stat, latestMessageId, descriptions[action] || `记录了能力研究事项「${name}」`);
+      }, '能力研究记录');
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_CLEAN_RECORDS = async () => {
+    try {
+      const { Mvu, data, stat, messageId } = await getLatestAiData();
+      const records = ensureObject(stat, '后台操作记录');
+      let changed = false;
+      for (const key of Object.keys(records)) {
+        const id = Number.parseInt(key, 10);
+        if (Number.isFinite(id) && messageId - id > 8) { delete records[key]; changed = true; }
+      }
+      if (changed) await commitMvu(Mvu, data, messageId);
+      return { ok: true, changed };
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  // ── 聊天控制：供日常 UI 的战斗界面唤起与重载使用 ──────────────────────
+  HOST.WX_INJECT_ZD = async () => {
+    try {
+      const context = HOST.SillyTavern?.getContext?.() || LOCAL.SillyTavern?.getContext?.();
+      const chat = context?.chat;
+      if (!Array.isArray(chat)) throw new Error('当前聊天数据不可用。');
+      for (let i = chat.length - 1; i >= 0; i--) {
+        if (chat[i] && chat[i].is_user === false) {
+          const current = String(chat[i].mes || '');
+          if (!current.includes('<zd>')) chat[i].mes = `${current}\n<zd>`;
+          if (typeof context.saveChat === 'function') await context.saveChat();
+          return { ok: true };
+        }
+      }
+      throw new Error('没有找到可追加标记的 AI 回复。');
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  HOST.WX_RELOAD_CHAT = async () => {
+    try {
+      const context = HOST.SillyTavern?.getContext?.() || LOCAL.SillyTavern?.getContext?.();
+      if (typeof context?.reloadCurrentChat === 'function') {
+        await context.reloadCurrentChat();
+        return { ok: true };
+      }
+      const reload = resolveFunction('reloadCurrentChat');
+      if (reload) { await reload(); return { ok: true }; }
+      throw new Error('当前 SillyTavern 版本没有提供 reloadCurrentChat 接口。');
+    } catch (error) { return { ok: false, msg: error.message || String(error) }; }
+  };
+
+  // ── 额外的现代命名别名，便于后续逐步让 UI 摆脱旧 API 命名 ──────────
+  HOST.AETHERLAND = {
+    version: API_VERSION,
+    getState: HOST.WX_GET_STATE,
+    getAbility: HOST.WX_GET_ABILITY,
+    getAllAbilities: HOST.WX_GET_ALL_ABILITIES,
+    setEquipment: HOST.WX_SET_EQUIPMENT,
+    learnAbility: HOST.WX_LEARN_ABILITY,
+    forgetAbility: HOST.WX_FORGET_ABILITY,
+    setFocusAbility: HOST.WX_SET_FOCUS_ABILITY,
+    activateAbility: HOST.WX_ACTIVATE_ABILITY,
+    useItem: HOST.WX_USE_ITEM,
+    removeItem: HOST.WX_REMOVE_ITEM,
+    allocateTraining: HOST.WX_ALLOC_TRAINING,
+    rest: HOST.WX_REST,
+    modifyCurrency: HOST.WX_MODIFY_GOLD,
+    setWorld: HOST.WX_SET_WORLD,
+  };
+
+  console.info(`[艾瑟兰控制脚本] ${API_VERSION} 已加载；MVU 奇幻字段适配接口已注册。`);
+})();

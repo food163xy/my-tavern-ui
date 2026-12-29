@@ -110,6 +110,8 @@ html,body{width:100%;min-height:100%;overflow:hidden;background:var(--void);colo
 'use strict';
 
 // 艾瑟兰战斗 UI：直接读取最新版 MVU 的玩家、队友、敌人、技能和资源字段。
+const AETHERLAND_BATTLE_BUILD='2026.12.29-r2';
+document.documentElement.dataset.aetherlandBattleBuild=AETHERLAND_BATTLE_BUILD;
 // 战斗在界面内暂存，点击结算后一次性写回当前 AI 回复楼层。
 
 const RESOURCES = [
@@ -181,9 +183,10 @@ function readAbilityLibrary(stat){
   ABILITY_LIB=Object.create(null);
   const api=hostApi('WX_GET_ALL_ABILITIES');
   try{const result=typeof api==='function'?api():null;if(result&&typeof result==='object')ABILITY_LIB={...result};}catch(error){console.warn('[艾瑟兰战斗] 读取能力目录失败：',error);}
-  for(const [name,raw] of Object.entries(stat?.技能||{}))if(!ABILITY_LIB[name])ABILITY_LIB[name]=raw;
+  // MVU 登记表常只存类别字符串；角色技能物品栏的完整对象优先补足详细元数据。
+  for(const [name,raw] of Object.entries(stat?.技能||{})){if(!ABILITY_LIB[name])ABILITY_LIB[name]=raw;else if(typeof raw==='object'&&raw){ABILITY_LIB[name]={...raw,...ABILITY_LIB[name]};}}
   const bag=stat?.玩家?.物品||{};
-  for(const [name,raw] of Object.entries(bag.技能类||{}))if(!ABILITY_LIB[name])ABILITY_LIB[name]=raw;
+  for(const [name,raw] of Object.entries(bag.技能类||{})){if(!ABILITY_LIB[name])ABILITY_LIB[name]=raw;else if(typeof raw==='object'&&raw){ABILITY_LIB[name]={...raw,...ABILITY_LIB[name]};}}
 }
 function normalizeCategory(raw){const cat=typeof raw==='string'?raw:(raw?.类别||'战技');return CATEGORY_LABEL[cat]?cat:'战技';}
 function abilityMeta(name,actor){
@@ -205,23 +208,24 @@ function abilityMeta(name,actor){
     else if(cat==='被动技能'||cat==='生活技能')effect='被动';
     else effect='伤害';
   }
-  const rawRange=raw.作用范围||raw.目标范围||raw.目标||'';
+  const rawRange=raw.作用范围||raw.目标范围||raw.目标类型||raw.目标||'';
   let range=rawRange;
-  if(!range||range==='未注明'){range=['治疗','护盾','净化','增益','魔力恢复','体力恢复'].includes(effect)?'我方单体':'敌方单体';}
+  if(!range||range==='未注明'){range=effect==='被动'?'仅我':(['治疗','护盾','净化','增益','魔力恢复','体力恢复'].includes(effect)?'我方单体':(effect==='控制'?'敌方单体':'敌方单体'));}
   if(/自身|仅我|自己/.test(range))range='仅我';
   else if(/我方.*(群体|全体|全员)|友方.*(群体|全体|全员)|盟友.*(群体|全体|全员)/.test(range))range='我方群体';
   else if(/我方|友方|盟友/.test(range))range='我方单体';
   else if(/敌方.*(群体|全体|全员)|群体|全体|范围/.test(range))range='敌方群体';
   else range='敌方单体';
   const levelReq=Number(raw.等级要求??raw.等级??1)||1;
-  const manaRaw=raw.魔力消耗??raw.消耗魔力;
+  const manaRaw=raw.魔力消耗??raw.消耗魔力??raw.内力消耗??raw.消耗内力;
   const staminaRaw=raw.体力消耗??raw.消耗体力;
   const manaValue=Number(manaRaw);
   const staminaValue=Number(staminaRaw);
-  const manaDefault=cat==='法术'?8:(isMagic&&cat!=='被动技能'&&cat!=='生活技能'?5:0);
-  const staminaDefault=cat==='战技'?7:(cat==='职业能力'&&!isMagic?5:0);
-  const manaCost=manaRaw==null||(!Number.isNaN(manaValue)&&manaValue===0&&manaDefault>0&&raw.免费施法!==true)?manaDefault:Math.max(0,manaValue||0);
-  const staminaCost=staminaRaw==null||(!Number.isNaN(staminaValue)&&staminaValue===0&&staminaDefault>0&&raw.无需体力消耗!==true)?staminaDefault:Math.max(0,staminaValue||0);
+  const manaDefault=cat==='法术'?8:0;
+  const staminaDefault=cat==='战技'?7:0;
+  // 仅在资料未填写消耗时采用类别默认值；明确写 0 即代表无消耗。
+  const manaCost=manaRaw==null?manaDefault:Math.max(0,Number.isFinite(manaValue)?manaValue:manaDefault);
+  const staminaCost=staminaRaw==null?staminaDefault:Math.max(0,Number.isFinite(staminaValue)?staminaValue:staminaDefault);
   const cdRaw=raw.冷却回合 ?? ((Array.isArray(raw.冷却)?raw.冷却[0]:raw.冷却) || 0);
   const cooldown=Math.max(0,Number(cdRaw)||0);
   const explicitPower=raw.基础效果值??raw.基础威力??raw.威力??raw.效果值;
@@ -229,9 +233,9 @@ function abilityMeta(name,actor){
   const trainingKey=raw.训练要求||raw.专精|| (cat==='战技'?'近战技艺':cat==='法术'?( /神术|圣/.test(text)?'神术学识':/自然|德鲁伊/.test(text)?'自然魔法':'奥术学识'):'');
   const status=raw.影响状态&&raw.影响状态.名称!=='无'?clone(raw.影响状态):null;
   if(status){const chance=Number(status.成功率??status.触发率??1);status.成功率=chance>1?clamp(chance/100,0,1):clamp(chance,0,1);}
-  const rawHit=Number(raw.命中率??.94);
+  const rawHit=Number(raw.命中率??raw.命中概率??.94);
   const hitRate=rawHit>1?clamp(rawHit/100,.2,1):clamp(rawHit,.2,1);
-  const varianceRaw=Array.isArray(raw.伤害浮动)?raw.伤害浮动:[.9,1.1];
+  const varianceRaw=Array.isArray(raw.伤害浮动)?raw.伤害浮动:(Array.isArray(raw.伤害倍率)?raw.伤害倍率:[.9,1.1]);
   const variance=varianceRaw.map(v=>Number(v)>1?Number(v)/100:Number(v));
   const toList=value=>Array.isArray(value)?value:(value? [String(value)] : []);
   const professionReq=toList(raw.职业要求||raw.职业限制);
@@ -249,7 +253,7 @@ function buildActor(key,type,data,stat){
   const mpFallback=60+(Number(attr.智力)||10)*4+(Number(attr.魔法亲和)||10)*5+(Number(attr.内功修为)||10)*2;
   const staminaFallback=80+(Number(attr.体质)||10)*4+(Number(attr.速度)||10)*2;
   const hp=resource(core.血量?.当前,core.血量?.上限,hpFallback);
-  const mp=resource(core.内力?.当前,core.内力?.上限,mpFallback);
+  const mp=resource(core.魔力?.当前??core.内力?.当前,core.魔力?.上限??core.内力?.上限,mpFallback);
   const stamina=resource(core.体力?.当前,core.体力?.上限,staminaFallback);
   const shield=resource(core.护盾?.当前,Math.max(Number(core.护盾?.上限)||0,Number(core.护盾?.当前)||0),0);
   const learned=Array.isArray(data?.领悟功法)?[...data.领悟功法]:[];

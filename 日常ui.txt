@@ -204,8 +204,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .wx-tab:hover{color:var(--text-soft);background:var(--glass)}
 .wx-tab.active{color:var(--gold);border-bottom-color:var(--gold);margin-bottom:-1px;
   text-shadow:0 0 12px hsla(42,68%,52%,0.3)}
-.wx-tab.hint-kf{animation:tab-kf-breathe 2s ease-in-out infinite;border-radius:4px}
-@keyframes tab-kf-breathe{0%,100%{box-shadow:0 0 0 0 hsla(42,68%,52%,0)}50%{box-shadow:0 0 8px 2px hsla(42,68%,52%,0.5)}}
+.wx-tab.hint-ability{animation:tab-ability-breathe 2s ease-in-out infinite;border-radius:4px}
+@keyframes tab-ability-breathe{0%,100%{box-shadow:0 0 0 0 hsla(42,68%,52%,0)}50%{box-shadow:0 0 8px 2px hsla(42,68%,52%,0.5)}}
 
 .wx-tab-panel{display:none;padding:14px 16px}
 .wx-tab-panel.active{display:block;animation:panel-fade 0.3s var(--ease-silk)}
@@ -339,14 +339,14 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .wx-book-btn{font-size:10px;padding:4px 12px;border:1px solid hsla(42,68%,52%,0.35);background:transparent;
   color:var(--gold);cursor:pointer;border-radius:var(--radius);font-family:'Noto Serif SC',serif;transition:all .2s}
 .wx-book-btn:hover{background:var(--gold-glow);box-shadow:0 0 10px hsla(42,68%,52%,0.12)}
-.book-绝学{border-color:hsla(42,68%,52%,0.40);background:hsla(42,68%,52%,0.05)}
-.book-绝学 .wx-book-name{color:var(--gold)}
+.book-职业能力{border-color:hsla(42,68%,52%,0.40);background:hsla(42,68%,52%,0.05)}
+.book-职业能力 .wx-book-name{color:var(--gold)}
 .book-普通{border-color:hsla(200,40%,55%,0.30);background:hsla(200,40%,55%,0.04)}
 .book-普通 .wx-book-name{color:hsl(200,45%,65%)}
-.book-轻功{border-color:hsla(152,42%,45%,0.30);background:hsla(152,42%,45%,0.04)}
-.book-轻功 .wx-book-name{color:hsl(152,45%,58%)}
-.book-内功{border-color:hsla(270,45%,55%,0.30);background:hsla(270,45%,55%,0.04)}
-.book-内功 .wx-book-name{color:hsl(270,45%,68%)}
+.book-战技{border-color:hsla(152,42%,45%,0.30);background:hsla(152,42%,45%,0.04)}
+.book-战技 .wx-book-name{color:hsl(152,45%,58%)}
+.book-法术{border-color:hsla(270,45%,55%,0.30);background:hsla(270,45%,55%,0.04)}
+.book-法术 .wx-book-name{color:hsl(270,45%,68%)}
 .wx-equip-item-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--glass-border);
   border-radius:var(--radius);background:var(--glass);transition:all .2s;backdrop-filter:blur(4px)}
 .wx-equip-item-row:hover{border-color:var(--gold-dim);background:var(--glass-m)}
@@ -356,39 +356,39 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .wx-equip-item-sub{font-size:10px;color:var(--text-dim);margin-top:3px;line-height:1.5}
 
 /* ── 能力面板 ── */
-.wx-kungfu-list{display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:hsla(42,68%,52%,0.25) transparent}
-.wx-kungfu-list::-webkit-scrollbar{width:5px}
-.wx-kungfu-list::-webkit-scrollbar-track{background:transparent}
-.wx-kungfu-list::-webkit-scrollbar-thumb{background:hsla(42,68%,52%,0.25);border-radius:3px}
-.wx-kungfu-list::-webkit-scrollbar-thumb:hover{background:hsla(42,68%,52%,0.4)}
-.wx-kungfu-list.need-main{animation:kungfu-breathe 2.5s ease-in-out infinite;border-radius:var(--radius)}
-@keyframes kungfu-breathe{0%,100%{box-shadow:0 0 0 0 hsla(42,68%,52%,0)}50%{box-shadow:0 0 12px 3px hsla(42,68%,52%,0.35)}}
-.wx-kungfu-hint{text-align:center;font-size:12px;color:var(--gold);padding:8px 0;letter-spacing:1px;animation:kungfu-breathe 2.5s ease-in-out infinite}
-.wx-kungfu-item{padding:10px 12px;border:1px solid var(--glass-border);border-radius:var(--radius);
+.wx-ability-list{display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:hsla(42,68%,52%,0.25) transparent}
+.wx-ability-list::-webkit-scrollbar{width:5px}
+.wx-ability-list::-webkit-scrollbar-track{background:transparent}
+.wx-ability-list::-webkit-scrollbar-thumb{background:hsla(42,68%,52%,0.25);border-radius:3px}
+.wx-ability-list::-webkit-scrollbar-thumb:hover{background:hsla(42,68%,52%,0.4)}
+.wx-ability-list.need-main{animation:ability-breathe 2.5s ease-in-out infinite;border-radius:var(--radius)}
+@keyframes ability-breathe{0%,100%{box-shadow:0 0 0 0 hsla(42,68%,52%,0)}50%{box-shadow:0 0 12px 3px hsla(42,68%,52%,0.35)}}
+.wx-ability-hint{text-align:center;font-size:12px;color:var(--gold);padding:8px 0;letter-spacing:1px;animation:ability-breathe 2.5s ease-in-out infinite}
+.wx-ability-item{padding:10px 12px;border:1px solid var(--glass-border);border-radius:var(--radius);
   background:var(--glass);cursor:pointer;transition:all .25s var(--ease-silk);backdrop-filter:blur(4px)}
-.wx-kungfu-item:hover{border-color:var(--gold-dim);background:var(--glass-m);transform:translateX(2px)}
-.wx-kungfu-item-head{display:flex;align-items:center;gap:10px}
-.wx-kungfu-item-name{flex:1;font-size:13px;letter-spacing:0.5px}
-.wx-kungfu-item-name.nc-普通{color:hsl(200,45%,65%)}
-.wx-kungfu-item-name.nc-内功{color:hsl(270,45%,68%)}
-.wx-kungfu-item-name.nc-轻功{color:hsl(152,45%,58%)}
-.wx-kungfu-item-name.nc-绝学{color:var(--gold)}
-.wx-kungfu-cat{font-size:9px;padding:2px 8px;border-radius:4px;border:1px solid;flex-shrink:0;letter-spacing:1px;
+.wx-ability-item:hover{border-color:var(--gold-dim);background:var(--glass-m);transform:translateX(2px)}
+.wx-ability-item-head{display:flex;align-items:center;gap:10px}
+.wx-ability-item-name{flex:1;font-size:13px;letter-spacing:0.5px}
+.wx-ability-item-name.nc-战技{color:hsl(200,45%,65%)}
+.wx-ability-item-name.nc-法术{color:hsl(270,45%,68%)}
+.wx-ability-item-name.nc-种族能力{color:hsl(152,45%,58%)}
+.wx-ability-item-name.nc-职业能力{color:var(--gold)}
+.wx-ability-cat{font-size:9px;padding:2px 8px;border-radius:4px;border:1px solid;flex-shrink:0;letter-spacing:1px;
   backdrop-filter:blur(4px)}
-.cat-普通{border-color:hsla(200,40%,55%,0.35);color:hsl(200,45%,65%);background:hsla(200,40%,55%,0.06)}
-.cat-绝学{border-color:hsla(42,68%,52%,0.40);color:var(--gold);background:hsla(42,68%,52%,0.06);
+.cat-战技{border-color:hsla(200,40%,55%,0.35);color:hsl(200,45%,65%);background:hsla(200,40%,55%,0.06)}
+.cat-职业能力{border-color:hsla(42,68%,52%,0.40);color:var(--gold);background:hsla(42,68%,52%,0.06);
   box-shadow:0 0 8px hsla(42,68%,52%,0.08)}
-.cat-轻功{border-color:hsla(152,42%,45%,0.40);color:hsl(152,45%,58%);background:hsla(152,42%,45%,0.06)}
-.cat-内功{border-color:hsla(270,45%,55%,0.40);color:hsl(270,45%,68%);background:hsla(270,45%,55%,0.06)}
-.cat-自创{border-color:hsla(185,50%,50%,0.40);color:hsl(185,55%,65%);background:hsla(185,50%,50%,0.06)}
-.wx-kungfu-item-name.nc-自创{color:hsl(185,55%,65%)}
-.wx-kungfu-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid hsla(42,68%,52%,0.08)}
-.wx-kungfu-detail.open{display:block;animation:panel-fade 0.3s var(--ease-silk)}
-.wx-kungfu-desc{font-size:11px;color:var(--text-dim);line-height:1.8;margin-bottom:10px}
-.wx-kungfu-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
-.wx-kungfu-stat{font-size:11px;display:flex;gap:6px}
-.wx-kungfu-stat-k{color:var(--text-dim)}
-.wx-kungfu-stat-v{color:var(--text-soft)}
+.cat-种族能力{border-color:hsla(152,42%,45%,0.40);color:hsl(152,45%,58%);background:hsla(152,42%,45%,0.06)}
+.cat-法术{border-color:hsla(270,45%,55%,0.40);color:hsl(270,45%,68%);background:hsla(270,45%,55%,0.06)}
+.cat-职业能力{border-color:hsla(185,50%,50%,0.40);color:hsl(185,55%,65%);background:hsla(185,50%,50%,0.06)}
+.wx-ability-item-name.nc-自创{color:hsl(185,55%,65%)}
+.wx-ability-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid hsla(42,68%,52%,0.08)}
+.wx-ability-detail.open{display:block;animation:panel-fade 0.3s var(--ease-silk)}
+.wx-ability-desc{font-size:11px;color:var(--text-dim);line-height:1.8;margin-bottom:10px}
+.wx-ability-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.wx-ability-stat{font-size:11px;display:flex;gap:6px}
+.wx-ability-stat-k{color:var(--text-dim)}
+.wx-ability-stat-v{color:var(--text-soft)}
 
 /* ── Toast ── */
 #wx-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(14px);
@@ -474,16 +474,9 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .wx-npc-detail-key{color:var(--text-dim);font-size:10px;letter-spacing:2px;margin-bottom:3px}
 .wx-npc-detail-val{color:var(--text);font-size:13px}
 /* ── 能力标签 ── */
-.wx-kf-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-.wx-kf-tag{font-size:11px;padding:3px 8px;border-radius:4px;letter-spacing:0.5px;font-family:'Noto Serif SC',serif;
+.wx-ability-meta-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.wx-ability-meta-tag{font-size:11px;padding:3px 8px;border-radius:4px;letter-spacing:0.5px;font-family:'Noto Serif SC',serif;
   border:1px solid;white-space:nowrap}
-.wx-kf-tag.t-普通{color:hsl(210,60%,70%);border-color:hsla(210,60%,60%,0.35);background:hsla(210,60%,50%,0.08)}
-.wx-kf-tag.t-内功{color:hsl(280,55%,72%);border-color:hsla(280,55%,60%,0.35);background:hsla(280,55%,50%,0.08)}
-.wx-kf-tag.t-轻功{color:hsl(152,50%,60%);border-color:hsla(152,50%,50%,0.35);background:hsla(152,50%,45%,0.08)}
-.wx-kf-tag.t-绝学{color:var(--gold-l);border-color:hsla(42,68%,52%,0.50);
-  background:linear-gradient(135deg,hsla(42,68%,52%,0.12),hsla(30,60%,40%,0.08));
-  text-shadow:0 0 8px hsla(42,68%,52%,0.4);font-weight:600;
-  box-shadow:0 0 10px hsla(42,68%,52%,0.10),inset 0 1px 0 hsla(42,78%,68%,0.15)}
 /* ── 星界机缘面板 ── */
 .wx-daily-overlay{position:fixed;inset:0;background:hsla(0,0%,0%,0.45);z-index:199;display:none;backdrop-filter:blur(4px)}
 .wx-daily-overlay.show{display:block}
@@ -694,23 +687,23 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .wx-compare-cand.selected{border-color:var(--gold);background:hsla(42,68%,52%,0.08)}
 .wx-compare-cand-sub{font-size:10px;color:var(--text-dim);margin-top:2px}
 
-/* ── 武功上限提示 ── */
-.wx-kungfu-limit{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:8px 10px;
+/* ── 能力数量提示 ── */
+.wx-ability-limit{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:8px 10px;
   background:hsla(42,68%,52%,0.03);border:1px solid var(--glass-border);border-radius:var(--radius)}
-.wx-kungfu-limit-item{font-size:10px;color:var(--text-dim);padding:2px 8px;border-radius:4px;
+.wx-ability-limit-item{font-size:10px;color:var(--text-dim);padding:2px 8px;border-radius:4px;
   border:1px solid var(--glass-border);letter-spacing:0.5px}
-.wx-kungfu-limit-item.full{border-color:hsla(0,60%,45%,0.30);color:hsl(0,55%,65%);background:hsla(0,60%,40%,0.06)}
+.wx-ability-limit-item.full{border-color:hsla(0,60%,45%,0.30);color:hsl(0,55%,65%);background:hsla(0,60%,40%,0.06)}
 
-/* ── 武功操作按钮 ── */
-.wx-kungfu-actions{display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--glass-border)}
-.wx-kungfu-act-btn{font-size:10px;padding:4px 12px;border:1px solid var(--glass-border);background:transparent;
+/* ── 能力操作按钮 ── */
+.wx-ability-actions{display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--glass-border)}
+.wx-ability-act-btn{font-size:10px;padding:4px 12px;border:1px solid var(--glass-border);background:transparent;
   color:var(--text-dim);cursor:pointer;border-radius:var(--radius);font-family:'Noto Serif SC',serif;
   transition:all .2s var(--ease-silk)}
-.wx-kungfu-act-btn:hover{border-color:var(--gold-dim);color:var(--gold-l);background:var(--gold-glow)}
-.wx-kungfu-act-btn.use{border-color:hsla(152,42%,40%,0.30);color:hsl(152,45%,58%)}
-.wx-kungfu-act-btn.use:hover{background:hsla(152,42%,38%,0.08);border-color:hsla(152,42%,40%,0.5)}
-.wx-kungfu-act-btn.forget{border-color:hsla(0,60%,45%,0.25);color:hsl(0,55%,65%)}
-.wx-kungfu-act-btn.forget:hover{background:hsla(0,60%,40%,0.06);border-color:hsla(0,60%,45%,0.4)}
+.wx-ability-act-btn:hover{border-color:var(--gold-dim);color:var(--gold-l);background:var(--gold-glow)}
+.wx-ability-act-btn.use{border-color:hsla(152,42%,40%,0.30);color:hsl(152,45%,58%)}
+.wx-ability-act-btn.use:hover{background:hsla(152,42%,38%,0.08);border-color:hsla(152,42%,40%,0.5)}
+.wx-ability-act-btn.forget{border-color:hsla(0,60%,45%,0.25);color:hsl(0,55%,65%)}
+.wx-ability-act-btn.forget:hover{background:hsla(0,60%,40%,0.06);border-color:hsla(0,60%,45%,0.4)}
 
 /* ── 弹窗 ── */
 .wx-modal{position:fixed;inset:0;background:hsla(0,0%,0%,0.65);z-index:600;display:none;align-items:flex-end;justify-content:center;
@@ -723,11 +716,11 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .wx-modal-title{font-family:'Ma Shan Zheng',cursive;font-size:18px;color:var(--gold);margin-bottom:12px;letter-spacing:4px;
   text-shadow:0 0 12px hsla(42,68%,52%,0.2)}
 .wx-modal-text{font-size:13px;color:var(--text-soft);line-height:1.8;margin-bottom:18px}
-.wx-kf-group{padding:6px 0}
-.wx-kf-group+.wx-kf-group{border-top:1px solid hsla(42,68%,52%,0.1);margin-top:2px}
-.wx-kf-group-title{font-size:11px;color:var(--gold-dim);margin-bottom:4px;letter-spacing:1px}
-.wx-kf-row{font-size:12.5px;color:var(--text-soft);line-height:1.9}
-.wx-kf-label{color:var(--text-dim)}
+.wx-ability-meta-group{padding:6px 0}
+.wx-ability-meta-group+.wx-ability-meta-group{border-top:1px solid hsla(42,68%,52%,0.1);margin-top:2px}
+.wx-ability-meta-group-title{font-size:11px;color:var(--gold-dim);margin-bottom:4px;letter-spacing:1px}
+.wx-ability-meta-row{font-size:12.5px;color:var(--text-soft);line-height:1.9}
+.wx-ability-meta-label{color:var(--text-dim)}
 .wx-modal-actions{display:flex;gap:10px}
 .wx-modal-btn{flex:1;padding:11px;border:1px solid var(--glass-border);background:transparent;color:var(--text-dim);
   cursor:pointer;border-radius:var(--radius);font-family:'Noto Serif SC',serif;font-size:13px;
@@ -764,77 +757,77 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
 /* ══════════════════════════════════════════════════════
    营地休整弹窗
    ══════════════════════════════════════════════════════ */
-.dz-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:400;
+.rest-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:400;
   display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s var(--ease-silk)}
-.dz-overlay.open{display:flex;opacity:1}
-.dz-modal{position:relative;width:380px;max-height:90vh;border-radius:18px;
+.rest-overlay.open{display:flex;opacity:1}
+.rest-modal{position:relative;width:380px;max-height:90vh;border-radius:18px;
   background:linear-gradient(165deg,rgba(15,12,20,.97),rgba(8,6,14,.98));
   border:1px solid var(--gold-dim);box-shadow:0 0 60px rgba(180,150,80,.12),inset 0 1px 0 rgba(255,215,0,.08);
   overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:0 0 18px}
 /* 顶部装饰线 */
-.dz-modal::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+.rest-modal::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
   background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 /* 状态文字 */
-.dz-status{width:100%;text-align:center;padding:16px 20px 4px;font-size:13px;letter-spacing:3px;
+.rest-status{width:100%;text-align:center;padding:16px 20px 4px;font-size:13px;letter-spacing:3px;
   color:var(--gold);min-height:38px;transition:all .3s}
-.dz-status.dying{color:#ff4444;text-shadow:0 0 8px rgba(255,0,0,.4)}
+.rest-status.dying{color:#ff4444;text-shadow:0 0 8px rgba(255,0,0,.4)}
 /* 角色选择器 */
-.dz-char-sel{display:flex;gap:6px;padding:4px 16px 10px;flex-wrap:wrap;justify-content:center}
-.dz-char-btn{padding:4px 14px;border-radius:20px;border:1px solid var(--glass-border);
+.rest-char-sel{display:flex;gap:6px;padding:4px 16px 10px;flex-wrap:wrap;justify-content:center}
+.rest-char-btn{padding:4px 14px;border-radius:20px;border:1px solid var(--glass-border);
   background:var(--glass);color:var(--text-dim);font-size:11px;letter-spacing:1.5px;
   cursor:pointer;transition:all .3s var(--ease-silk);white-space:nowrap}
-.dz-char-btn:hover{border-color:var(--gold-dim);color:var(--gold)}
-.dz-char-btn.active{border-color:var(--gold);color:var(--gold);background:var(--gold-glow);
+.rest-char-btn:hover{border-color:var(--gold-dim);color:var(--gold)}
+.rest-char-btn.active{border-color:var(--gold);color:var(--gold);background:var(--gold-glow);
   box-shadow:0 0 12px rgba(180,150,80,.15)}
 /* SVG 容器 */
-.dz-figure-wrap{position:relative;width:280px;height:320px;margin:0 auto}
-.dz-figure-svg{width:100%;height:100%}
+.rest-figure-wrap{position:relative;width:280px;height:320px;margin:0 auto}
+.rest-figure-svg{width:100%;height:100%}
 /* 虚线分割 */
-.dz-divider{stroke:var(--gold-dim);stroke-width:1;stroke-dasharray:6 4;opacity:.5}
+.rest-divider{stroke:var(--gold-dim);stroke-width:1;stroke-dasharray:6 4;opacity:.5}
 /* 波浪动画 - 水平滚动产生真实流动 */
-@keyframes dzWaveScroll{from{transform:translateX(0)}to{transform:translateX(-288px)}}
-@keyframes dzWaveScrollR{from{transform:translateX(-288px)}to{transform:translateX(0)}}
-.dz-wave-a{animation:dzWaveScroll 6s linear infinite}
-.dz-wave-b{animation:dzWaveScrollR 8s linear infinite}
-.dz-wave-c{animation:dzWaveScroll 10s linear infinite;opacity:.7}
+@keyframes restWaveScroll{from{transform:translateX(0)}to{transform:translateX(-288px)}}
+@keyframes restWaveScrollR{from{transform:translateX(-288px)}to{transform:translateX(0)}}
+.rest-wave-a{animation:restWaveScroll 6s linear infinite}
+.rest-wave-b{animation:restWaveScrollR 8s linear infinite}
+.rest-wave-c{animation:restWaveScroll 10s linear infinite;opacity:.7}
 /* 光晕粒子 */
-@keyframes dzGlow{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.6;transform:translateY(-12px)}}
-.dz-glow-particle{fill:var(--gold);opacity:.2;animation:dzGlow 3s ease-in-out infinite}
-.dz-glow-particle:nth-child(2){animation-delay:-.8s}
-.dz-glow-particle:nth-child(3){animation-delay:-1.6s}
+@keyframes restGlow{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:.6;transform:translateY(-12px)}}
+.rest-glow-particle{fill:var(--gold);opacity:.2;animation:restGlow 3s ease-in-out infinite}
+.rest-glow-particle:nth-child(2){animation-delay:-.8s}
+.rest-glow-particle:nth-child(3){animation-delay:-1.6s}
 /* 气泡上浮动画 */
-@keyframes dzBubble1{0%{transform:translateY(0);opacity:.35}60%{opacity:.25}100%{transform:translateY(-80px);opacity:0}}
-@keyframes dzBubble2{0%{transform:translateY(0);opacity:.3}60%{opacity:.2}100%{transform:translateY(-60px);opacity:0}}
-@keyframes dzBubble3{0%{transform:translateY(0);opacity:.25}60%{opacity:.15}100%{transform:translateY(-70px);opacity:0}}
-.dz-bub1{animation:dzBubble1 3.5s ease-in infinite}
-.dz-bub2{animation:dzBubble2 4.2s ease-in infinite;animation-delay:-1.5s}
-.dz-bub3{animation:dzBubble3 3.8s ease-in infinite;animation-delay:-2.8s}
+@keyframes restBubble1{0%{transform:translateY(0);opacity:.35}60%{opacity:.25}100%{transform:translateY(-80px);opacity:0}}
+@keyframes restBubble2{0%{transform:translateY(0);opacity:.3}60%{opacity:.2}100%{transform:translateY(-60px);opacity:0}}
+@keyframes restBubble3{0%{transform:translateY(0);opacity:.25}60%{opacity:.15}100%{transform:translateY(-70px);opacity:0}}
+.rest-bub1{animation:restBubble1 3.5s ease-in infinite}
+.rest-bub2{animation:restBubble2 4.2s ease-in infinite;animation-delay:-1.5s}
+.rest-bub3{animation:restBubble3 3.8s ease-in infinite;animation-delay:-2.8s}
 /* 按钮区 */
-.dz-btn-row{display:flex;gap:24px;margin-top:18px;padding:0 20px;width:100%;justify-content:center}
-.dz-btn{position:relative;padding:8px 28px;border-radius:24px;font-size:13px;letter-spacing:2px;
+.rest-btn-row{display:flex;gap:24px;margin-top:18px;padding:0 20px;width:100%;justify-content:center}
+.rest-btn{position:relative;padding:8px 28px;border-radius:24px;font-size:13px;letter-spacing:2px;
   cursor:pointer;transition:all .3s var(--ease-silk);border:1px solid;min-width:100px;text-align:center}
-.dz-btn-hp{border-color:rgba(200,60,60,.5);color:#e06060;background:rgba(200,60,60,.08)}
-.dz-btn-hp:hover:not(:disabled){border-color:#e06060;background:rgba(200,60,60,.18);
+.rest-btn-hp{border-color:rgba(200,60,60,.5);color:#e06060;background:rgba(200,60,60,.08)}
+.rest-btn-hp:hover:not(:disabled){border-color:#e06060;background:rgba(200,60,60,.18);
   box-shadow:0 0 16px rgba(200,60,60,.2)}
-.dz-btn-hp.running{border-color:#e06060;background:rgba(200,60,60,.22);color:#ff8080;
+.rest-btn-hp.running{border-color:#e06060;background:rgba(200,60,60,.22);color:#ff8080;
   box-shadow:0 0 20px rgba(200,60,60,.25)}
-.dz-btn-mp{border-color:rgba(60,120,220,.5);color:#60a0e0;background:rgba(60,120,220,.08)}
-.dz-btn-mp:hover:not(:disabled){border-color:#6090e0;background:rgba(60,120,220,.18);
+.rest-btn-mp{border-color:rgba(60,120,220,.5);color:#60a0e0;background:rgba(60,120,220,.08)}
+.rest-btn-mp:hover:not(:disabled){border-color:#6090e0;background:rgba(60,120,220,.18);
   box-shadow:0 0 16px rgba(60,120,220,.2)}
-.dz-btn-mp.running{border-color:#6090e0;background:rgba(60,120,220,.22);color:#80c0ff;
+.rest-btn-mp.running{border-color:#6090e0;background:rgba(60,120,220,.22);color:#80c0ff;
   box-shadow:0 0 20px rgba(60,120,220,.25)}
-.dz-btn:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.8)}
+.rest-btn:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.8)}
 /* 关闭按钮 */
-.dz-close{position:absolute;top:10px;right:14px;width:28px;height:28px;border-radius:50%;
+.rest-close{position:absolute;top:10px;right:14px;width:28px;height:28px;border-radius:50%;
   border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);
   font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
   transition:all .3s;line-height:1;z-index:2}
-.dz-close:hover{border-color:var(--gold);color:var(--gold)}
+.rest-close:hover{border-color:var(--gold);color:var(--gold)}
 /* 数值标签 */
-.dz-val-row{display:flex;justify-content:space-between;width:100%;padding:8px 36px 0;box-sizing:border-box}
-.dz-val-label{font-size:11px;letter-spacing:1px;text-align:center;opacity:.85;text-shadow:0 1px 4px rgba(0,0,0,.8)}
-.dz-val-hp{color:#e08080}
-.dz-val-mp{color:#80b0e0}
+.rest-val-row{display:flex;justify-content:space-between;width:100%;padding:8px 36px 0;box-sizing:border-box}
+.rest-val-label{font-size:11px;letter-spacing:1px;text-align:center;opacity:.85;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.rest-val-hp{color:#e08080}
+.rest-val-mp{color:#80b0e0}
 
 /* ── 战斗检测按钮（发光脉冲） ── */
 @keyframes wxBattlePulse{0%,100%{box-shadow:0 0 8px rgba(255,60,60,.4),0 0 20px rgba(255,60,60,.2)}50%{box-shadow:0 0 16px rgba(255,60,60,.7),0 0 40px rgba(255,60,60,.35),0 0 60px rgba(255,40,40,.15)}}
@@ -892,75 +885,75 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .wx-jh-panel{width:calc(100vw - 40px);max-width:300px}
   .wx-jh-edit-box{width:calc(100vw - 40px);max-width:280px}
   /* 休整弹窗 */
-  .dz-modal{width:calc(100vw - 20px);max-width:380px}
+  .rest-modal{width:calc(100vw - 20px);max-width:380px}
   /* 琅琊弹窗 */
   .ly-box{max-width:95vw}
   /* 分隔线 */
   .wx-divider{padding:0 10px}
-  /* 悟道弹窗 */
-  .wd-modal{width:calc(100vw - 12px);border-radius:14px}
-  .wd-header{padding:12px 14px 10px}
-  .wd-title{font-size:18px;letter-spacing:2px}
-  .wd-body{padding:12px 14px}
-  .wd-btn-row{padding:10px 14px;gap:6px}
-  .wd-btn{padding:8px 4px;font-size:11px;letter-spacing:1px;min-width:0;flex:1 1 calc(50% - 6px)}
-  .wd-slot-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .wd-grow-grid{grid-template-columns:auto 50px 24px 1fr!important;gap:4px 6px!important;font-size:11px!important}
+  /* 能力构筑弹窗 */
+  .ab-modal{width:calc(100vw - 12px);border-radius:14px}
+  .ab-header{padding:12px 14px 10px}
+  .ab-title{font-size:18px;letter-spacing:2px}
+  .ab-body{padding:12px 14px}
+  .ab-btn-row{padding:10px 14px;gap:6px}
+  .ab-btn{padding:8px 4px;font-size:11px;letter-spacing:1px;min-width:0;flex:1 1 calc(50% - 6px)}
+  .ab-slot-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .ab-grow-grid{grid-template-columns:auto 50px 24px 1fr!important;gap:4px 6px!important;font-size:11px!important}
 }
 /* ── 能力构筑弹窗 ── */
-.wd-overlay{position:absolute;left:0;right:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);z-index:500;
+.ab-overlay{position:absolute;left:0;right:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);z-index:500;
   display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .35s ease}
-.wd-overlay.open{display:flex;opacity:1}
-.wd-modal{position:relative;width:440px;max-width:calc(100vw - 16px);max-height:calc(100% - 16px);border-radius:20px;
+.ab-overlay.open{display:flex;opacity:1}
+.ab-modal{position:relative;width:440px;max-width:calc(100vw - 16px);max-height:calc(100% - 16px);border-radius:20px;
   background:linear-gradient(165deg,var(--ink-base),var(--ink-deep));
   border:1px solid var(--gold-dim);box-shadow:0 0 60px rgba(180,150,80,.1),inset 0 1px 0 rgba(255,215,0,.08);
   overflow:hidden;display:flex;flex-direction:column}
-.wd-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;
+.ab-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;
   border-bottom:1px solid var(--gold-line)}
-.wd-title{font-family:'Ma Shan Zheng',serif;font-size:22px;color:var(--gold-l);
+.ab-title{font-family:'Ma Shan Zheng',serif;font-size:22px;color:var(--gold-l);
   text-shadow:0 0 12px var(--gold-glow);letter-spacing:3px}
-.wd-points{font-size:13px;color:var(--text-dim);letter-spacing:1px}
-.wd-points b{color:var(--gold-l);font-size:16px;margin:0 2px}
-.wd-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--glass-border);
+.ab-points{font-size:13px;color:var(--text-dim);letter-spacing:1px}
+.ab-points b{color:var(--gold-l);font-size:16px;margin:0 2px}
+.ab-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--glass-border);
   background:var(--glass);color:var(--text-dim);font-size:18px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;transition:all .2s}
-.wd-close:hover{background:var(--gold-glow);color:var(--gold-l)}
-.wd-body{flex:1;overflow-y:auto;padding:16px 20px;scrollbar-width:thin;
+.ab-close:hover{background:var(--gold-glow);color:var(--gold-l)}
+.ab-body{flex:1;overflow-y:auto;padding:16px 20px;scrollbar-width:thin;
   scrollbar-color:var(--gold-dim) transparent}
-.wd-slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
-.wd-slot{position:relative;border-radius:14px;padding:20px 12px;text-align:center;cursor:pointer;
+.ab-slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.ab-slot{position:relative;border-radius:14px;padding:20px 12px;text-align:center;cursor:pointer;
   border:1px solid var(--gold-line);background:var(--glass);
   transition:all .3s ease;overflow:hidden}
-.wd-slot:hover:not(.locked){border-color:var(--gold-dim);background:var(--gold-glow);
+.ab-slot:hover:not(.locked){border-color:var(--gold-dim);background:var(--gold-glow);
   box-shadow:0 0 20px var(--gold-glow);transform:translateY(-2px)}
-.wd-slot.locked{opacity:.5;cursor:not-allowed}
-.wd-slot.locked::after{content:attr(data-lock-text);position:absolute;bottom:8px;left:0;right:0;
+.ab-slot.locked{opacity:.5;cursor:not-allowed}
+.ab-slot.locked::after{content:attr(data-lock-text);position:absolute;bottom:8px;left:0;right:0;
   font-size:10px;color:var(--text-dim);letter-spacing:1px}
-.wd-slot.active{border-color:var(--gold);background:var(--gold-glow);
+.ab-slot.active{border-color:var(--gold);background:var(--gold-glow);
   box-shadow:0 0 30px rgba(180,150,80,.12)}
-.wd-slot-icon{font-size:20px;margin-bottom:8px;color:var(--gold-l)}
-.wd-slot-name{font-size:13px;color:var(--text-main);letter-spacing:1.5px;margin-bottom:4px}
-.wd-slot-sub{font-size:10px;color:var(--text-dim)}
-.wd-btn-row{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-top:1px solid var(--gold-line)}
-.wd-toast{padding:6px 20px;text-align:center;font-size:11px;color:var(--vermilion-l);opacity:0;transition:opacity .3s;min-height:20px}
-.wd-toast.show{opacity:1}
-.wd-btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--glass-border);
+.ab-slot-icon{font-size:20px;margin-bottom:8px;color:var(--gold-l)}
+.ab-slot-name{font-size:13px;color:var(--text-main);letter-spacing:1.5px;margin-bottom:4px}
+.ab-slot-sub{font-size:10px;color:var(--text-dim)}
+.ab-btn-row{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;border-top:1px solid var(--gold-line)}
+.ab-toast{padding:6px 20px;text-align:center;font-size:11px;color:var(--vermilion-l);opacity:0;transition:opacity .3s;min-height:20px}
+.ab-toast.show{opacity:1}
+.ab-btn{flex:1;padding:10px;border-radius:10px;border:1px solid var(--glass-border);
   background:var(--glass);color:var(--text-main);font-size:13px;cursor:pointer;
   letter-spacing:1.5px;transition:all .25s;text-align:center}
-.wd-btn:hover{background:var(--gold-glow);border-color:var(--gold-dim)}
-.wd-btn.primary{border-color:var(--gold-dim);background:var(--gold-glow);color:var(--gold-l)}
-.wd-btn.primary:hover{box-shadow:0 0 16px var(--gold-glow)}
-.wd-btn.danger{border-color:var(--vermilion-glow);color:var(--vermilion-l)}
-.wd-btn.danger:hover{background:var(--vermilion-glow)}
-.wd-btn:disabled{opacity:.4;cursor:not-allowed}
-#wd-name::placeholder,#wd-desc::placeholder{color:var(--text-dim);opacity:.6}
-.wd-cat-btn{padding:4px 10px;border-radius:6px;border:1px solid var(--glass-border);
+.ab-btn:hover{background:var(--gold-glow);border-color:var(--gold-dim)}
+.ab-btn.primary{border-color:var(--gold-dim);background:var(--gold-glow);color:var(--gold-l)}
+.ab-btn.primary:hover{box-shadow:0 0 16px var(--gold-glow)}
+.ab-btn.danger{border-color:var(--vermilion-glow);color:var(--vermilion-l)}
+.ab-btn.danger:hover{background:var(--vermilion-glow)}
+.ab-btn:disabled{opacity:.4;cursor:not-allowed}
+#ab-name::placeholder,#ab-desc::placeholder{color:var(--text-dim);opacity:.6}
+.ab-cat-btn{padding:4px 10px;border-radius:6px;border:1px solid var(--glass-border);
   background:var(--glass);color:var(--text-dim);font-size:11px;cursor:pointer;transition:all .2s}
-.wd-cat-btn:hover{border-color:var(--gold-dim);color:var(--gold-l)}
-.wd-cat-btn.active{border-color:var(--gold);color:var(--gold-l);background:var(--gold-glow)}
-.wd-lock-tag{font-size:10px;cursor:pointer;border:none;background:none;color:var(--text-dim);transition:color .2s}
-.wd-lock-tag:hover{color:var(--gold-l)}
-.wd-lock-tag.locked{color:var(--gold);cursor:default}
+.ab-cat-btn:hover{border-color:var(--gold-dim);color:var(--gold-l)}
+.ab-cat-btn.active{border-color:var(--gold);color:var(--gold-l);background:var(--gold-glow)}
+.ab-lock-tag{font-size:10px;cursor:pointer;border:none;background:none;color:var(--text-dim);transition:color .2s}
+.ab-lock-tag:hover{color:var(--gold-l)}
+.ab-lock-tag.locked{color:var(--gold);cursor:default}
 
 /* ── 艾瑟兰奇幻主题覆盖：保留原正文、选项与队伍的同屏布局 ── */
 :root{
@@ -1158,9 +1151,9 @@ function openNpcPanel() {
 function showNpcDetail(key) {
   const n=_state?.角色?.[key];if(!n)return;
   const el=document.getElementById('wx-npc-detail');
-  const skillList=n.领悟功法||[];
-  const skillMap=_state?.技能||_state?.武功||{};
-  const skillHtml=skillList.length?`<div class="wx-kf-tags">${skillList.map(name=>`<span class="wx-kf-tag">${name}<small style="opacity:.65;margin-left:4px">${skillMap[name]||'能力'}</small></span>`).join('')}</div>`:'<span style="color:var(--text-dim);font-size:12px">暂无记录</span>';
+  const skillList=getKnownAbilities(n);
+  const skillMap=_state?.技能||{};
+  const skillHtml=skillList.length?`<div class="wx-ability-meta-tags">${skillList.map(name=>`<span class="wx-ability-meta-tag">${name}<small style="opacity:.65;margin-left:4px">${_abilityMeta(name).类别||skillMap[name]||'能力'}</small></span>`).join('')}</div>`:'<span style="color:var(--text-dim);font-size:12px">暂无记录</span>';
   const affinity=Number(n.好感度)||0;
   const relation=n.关系|| (affinity>60?'关系亲近':affinity>20?'友善':affinity>=-20?'普通交往':affinity>=-60?'关系疏离':'敌对');
   const affinityColor=affinity>40?'var(--jade-l)':affinity<-30?'hsl(0,55%,65%)':'var(--text-soft)';
@@ -1466,157 +1459,157 @@ function openJhEdit(ctx){
 // ══════════════════════════════════════════════════════
 //  营地休整弹窗
 // ══════════════════════════════════════════════════════
-let _dzOverlay=null, _dzState={charKey:'player',timer:null,mode:null,hpDelta:0,mpDelta:0,
+let _restOverlay=null, _restState={charKey:'player',timer:null,mode:null,hpDelta:0,mpDelta:0,
   localHp:0,localMp:0,hpMax:0,mpMax:0,_gender:'男'};
-const _DZ_TICK=100, _DZ_PCT_PER_TICK=2;
+const _REST_TICK=100, _REST_PCT_PER_TICK=2;
 
 /* ── 休整人物路径（从参考图file.svg提取+缩放, viewBox 288x318） ── */
-const _DZ_FIGURE_PATH = `M270.7,239.1C271.5,241.2,272.5,243.1,273.0,245.1C273.6,247.1,273.9,249.3,274.4,251.7C275.3,251.0,276.1,250.2,277.1,249.8C278.3,249.2,279.7,248.6,281.0,248.6C283.0,248.6,283.9,250.5,282.9,252.2C280.2,256.8,277.4,261.3,272.6,264.0C271.8,264.4,271.0,264.7,270.1,264.9C267.0,265.4,263.9,265.7,260.3,266.2C265.4,271.2,267.5,276.9,266.8,283.4C265.8,292.8,260.4,298.9,251.9,302.4C245.2,305.2,238.1,306.5,231.0,307.4C209.3,310.1,187.6,309.7,165.9,308.7C150.6,308.0,135.3,308.3,119.9,309.2C113.8,309.5,107.7,309.5,101.6,309.5C95.3,309.4,89.3,310.0,83.5,312.6C81.6,313.5,79.3,313.8,77.1,313.9C74.8,314.0,72.9,312.6,72.2,310.3C71.8,308.8,71.0,308.7,69.7,308.6C60.0,308.0,50.3,307.1,40.9,304.3C35.5,302.7,30.5,300.5,26.4,296.4C19.6,289.5,17.8,275.5,25.8,267.6C26.1,267.3,26.4,266.9,27.0,266.2C23.4,265.8,20.2,265.3,16.9,264.8C16.5,264.8,16.0,264.7,15.7,264.5C12.8,262.3,9.4,260.7,7.6,257.2C6.9,255.7,5.7,254.4,4.9,252.9C4.5,252.0,4.1,250.4,4.5,249.9C5.2,249.1,6.8,248.4,7.8,248.7C9.3,249.1,10.7,250.3,12.1,251.2C12.4,251.4,12.7,251.7,13.4,252.3C13.4,251.2,13.2,250.4,13.4,249.7C13.9,247.6,14.5,245.4,15.2,243.3C15.5,242.2,16.0,241.2,16.3,240.1C16.8,237.9,18.6,236.9,20.7,237.6C20.7,237.6,20.8,237.6,20.8,237.6C25.7,241.1,31.6,241.8,37.1,243.8C39.1,244.5,40.6,244.3,41.8,242.6C45.5,237.4,49.3,232.3,53.0,227.1C57.0,221.9,60.6,216.4,65.0,211.5C68.6,207.4,70.4,203.0,70.9,197.6C71.7,187.8,72.9,178.1,73.8,168.3C74.2,164.4,74.0,160.5,74.0,156.5C73.9,147.2,74.7,138.1,78.1,129.4C81.2,121.6,86.8,116.7,94.9,114.8C103.3,112.8,111.4,109.8,118.9,105.5C126.2,101.3,127.9,94.5,126.1,87.1C126.0,86.6,125.8,86.2,125.4,85.4C125.1,86.4,125.0,86.9,124.9,87.4C124.1,90.4,122.4,91.8,120.1,91.4C117.9,91.1,116.9,89.5,117.3,86.3C118.0,80.5,117.3,74.9,115.0,69.5C114.2,67.7,113.6,65.9,113.0,64.1C112.6,62.9,112.3,61.7,112.1,60.5C111.4,56.8,112.7,54.9,116.0,54.0C115.8,50.3,115.2,46.6,115.4,42.9C115.8,33.9,119.3,26.7,127.4,22.2C128.4,21.6,128.9,20.9,128.9,19.6C128.5,11.7,135.1,4.4,143.5,4.3C151.8,4.2,158.6,11.0,158.6,19.5C158.6,21.0,159.1,21.7,160.4,22.4C167.5,26.4,171.0,32.8,171.8,40.6C172.2,45.0,171.7,49.4,171.6,53.9C175.3,55.5,176.3,57.5,175.1,62.0C174.2,65.2,173.0,68.4,171.7,71.5C169.8,76.3,169.6,81.2,170.2,86.3C170.2,86.9,170.2,87.5,170.2,88.0C170.1,89.7,169.3,90.9,167.5,91.4C165.7,91.8,164.3,91.2,163.4,89.6C162.8,88.3,162.5,86.9,162.0,85.5C159.0,90.2,160.4,99.3,165.3,103.0C168.6,105.5,172.4,107.6,176.3,109.2C181.1,111.3,186.1,113.1,191.2,114.3C201.0,116.6,207.0,122.5,210.2,131.9C212.7,139.6,213.6,147.6,213.3,155.7C212.9,165.9,214.4,175.9,215.5,186.0C216.0,191.2,216.5,196.4,217.1,201.6C217.4,204.7,218.8,207.3,220.9,209.6C228.0,217.3,233.5,226.0,239.5,234.6C241.5,237.5,243.8,240.2,246.0,243.0C247.1,244.5,248.4,244.6,250.2,243.9C252.4,243.0,254.9,242.7,257.2,241.9C259.0,241.3,260.8,240.6,262.5,239.8C263.7,239.2,264.8,238.4,266.1,237.8C268.1,236.9,269.1,237.2,270.7,239.1M144.8,306.2C155.9,306.5,167.0,306.9,178.1,307.2C197.5,307.7,217.0,307.9,236.3,304.6C242.7,303.6,249.0,302.1,254.8,298.8C262.7,294.3,266.8,284.5,264.2,275.9C263.2,272.2,261.0,269.4,258.1,267.0C257.6,266.5,257.4,265.7,257.1,265.1C257.7,264.9,258.3,264.6,259.0,264.5C260.8,264.1,262.5,263.9,264.3,263.6C265.3,263.5,266.3,262.9,267.3,263.0C269.7,263.4,271.4,262.2,273.4,261.0C277.4,258.6,278.9,254.5,281.3,251.0C281.3,250.9,281.2,250.8,281.0,250.3C280.2,250.5,279.2,250.6,278.4,251.1C277.3,251.8,276.4,252.8,275.3,253.6C274.5,254.1,273.6,254.3,272.8,254.7C272.5,253.9,272.1,253.1,272.1,252.3C272.1,249.7,272.2,247.1,270.8,244.8C270.2,243.6,269.7,242.3,269.4,241.0C269.0,239.4,268.2,239.0,266.7,239.6C265.9,240.0,265.1,240.4,264.3,240.9C261.6,242.7,258.7,243.8,255.4,244.2C254.2,244.4,252.9,244.8,251.8,245.3C248.1,246.9,246.4,246.6,243.8,243.5C241.9,241.1,239.9,238.7,238.2,236.1C232.1,227.3,226.3,218.3,219.1,210.4C216.4,207.5,215.2,203.9,214.8,200.1C214.2,193.9,213.6,187.7,213.0,181.6C212.0,173.0,211.0,164.4,211.3,155.7C211.6,148.5,210.9,141.4,209.0,134.4C206.2,124.3,200.0,118.0,189.5,115.9C181.0,114.2,173.1,110.8,165.8,105.9C156.7,99.8,157.3,88.6,161.9,80.5C162.1,80.2,162.7,79.9,163.1,79.9C163.3,79.9,163.7,80.6,163.8,80.9C163.9,81.4,163.8,81.8,163.8,82.3C164.1,84.1,164.1,86.1,164.7,87.8C164.9,88.6,166.2,89.0,167.0,89.6C167.4,88.9,168.0,88.1,168.2,87.3C168.4,86.7,168.1,85.9,168.1,85.2C168.2,82.5,167.7,79.7,168.3,77.1C169.4,72.7,171.1,68.6,172.4,64.3C173.0,62.2,173.3,60.0,173.3,57.9C173.4,56.5,172.3,55.7,170.8,56.1C168.7,56.6,168.5,56.4,169.0,54.3C170.0,49.7,170.6,45.1,169.9,40.5C168.8,33.0,165.5,27.0,158.6,23.6C157.1,22.8,156.6,21.9,156.7,20.2C156.9,11.1,148.9,4.5,140.5,6.7C134.5,8.3,130.7,13.5,130.7,20.1C130.7,21.4,130.6,22.6,129.3,23.2C120.2,27.9,117.1,35.8,117.3,45.5C117.4,48.3,118.0,51.2,118.5,54.1C118.8,56.2,118.7,56.4,116.6,56.0C115.1,55.7,114.3,56.5,114.0,57.7C113.8,58.6,113.8,59.7,114.0,60.6C114.7,62.9,115.3,65.3,116.2,67.5C118.7,73.2,120.0,79.0,119.3,85.2C119.2,86.1,119.1,87.1,119.3,87.9C119.4,88.5,119.9,89.4,120.3,89.5C120.9,89.6,121.8,89.2,122.2,88.8C122.7,88.2,123.0,87.4,123.1,86.6C123.3,85.1,123.3,83.4,123.6,81.9C123.7,81.2,124.1,80.6,124.4,79.9C124.9,80.4,125.6,80.8,126.0,81.4C126.6,82.7,127.2,84.1,127.7,85.5C130.7,94.6,127.6,102.8,119.2,107.5C112.0,111.6,104.3,114.6,96.3,116.4C87.8,118.3,82.2,123.4,79.3,131.7C77.2,137.9,76.3,144.3,76.1,150.8C75.8,157.1,76.1,163.5,75.6,169.8C74.9,179.2,73.7,188.5,72.8,197.9C72.3,203.0,70.9,207.5,67.5,211.6C62.2,217.9,57.6,224.6,52.7,231.2C49.4,235.6,46.1,240.1,42.7,244.4C41.1,246.4,39.1,246.7,36.8,245.8C34.9,245.0,33.0,244.6,31.1,244.0C29.2,243.4,27.3,242.9,25.4,242.1C23.8,241.5,22.4,240.5,20.8,239.7C19.1,238.8,18.3,239.3,17.9,241.3C17.8,241.9,17.9,242.6,17.5,243.1C15.4,246.0,15.1,249.2,15.3,252.7C15.4,253.3,15.1,254.3,14.7,254.4C14.1,254.6,13.2,254.4,12.6,254.1C11.3,253.2,10.2,252.0,8.9,251.1C8.1,250.6,7.1,250.6,6.2,250.4C6.1,250.6,6.0,250.7,5.9,250.9C6.9,252.5,8.2,253.9,8.9,255.5C10.4,259.1,13.8,260.5,16.5,262.7C17.0,263.1,17.8,263.0,18.5,263.1C20.2,263.3,21.9,263.5,23.6,263.7C25.1,263.9,26.7,264.1,28.2,264.4C28.9,264.6,29.6,264.9,30.3,265.2C30.0,265.8,29.7,266.6,29.2,267.0C26.7,269.3,24.4,271.7,23.4,275.1C20.8,283.0,23.2,294.5,34.4,299.7C42.5,303.5,51.2,304.9,59.9,305.8C64.5,306.3,69.0,306.7,73.5,307.1C74.2,311.6,76.1,312.8,80.5,311.6C81.3,311.4,82.2,311.1,83.0,310.7C88.5,308.4,94.1,307.3,100.1,307.5C105.6,307.6,111.2,307.5,116.7,307.3C125.4,307.1,134.1,306.6,143.1,306.2C143.6,306.2,144.0,306.2,144.8,306.2z`;
+const _REST_FIGURE_PATH = `M270.7,239.1C271.5,241.2,272.5,243.1,273.0,245.1C273.6,247.1,273.9,249.3,274.4,251.7C275.3,251.0,276.1,250.2,277.1,249.8C278.3,249.2,279.7,248.6,281.0,248.6C283.0,248.6,283.9,250.5,282.9,252.2C280.2,256.8,277.4,261.3,272.6,264.0C271.8,264.4,271.0,264.7,270.1,264.9C267.0,265.4,263.9,265.7,260.3,266.2C265.4,271.2,267.5,276.9,266.8,283.4C265.8,292.8,260.4,298.9,251.9,302.4C245.2,305.2,238.1,306.5,231.0,307.4C209.3,310.1,187.6,309.7,165.9,308.7C150.6,308.0,135.3,308.3,119.9,309.2C113.8,309.5,107.7,309.5,101.6,309.5C95.3,309.4,89.3,310.0,83.5,312.6C81.6,313.5,79.3,313.8,77.1,313.9C74.8,314.0,72.9,312.6,72.2,310.3C71.8,308.8,71.0,308.7,69.7,308.6C60.0,308.0,50.3,307.1,40.9,304.3C35.5,302.7,30.5,300.5,26.4,296.4C19.6,289.5,17.8,275.5,25.8,267.6C26.1,267.3,26.4,266.9,27.0,266.2C23.4,265.8,20.2,265.3,16.9,264.8C16.5,264.8,16.0,264.7,15.7,264.5C12.8,262.3,9.4,260.7,7.6,257.2C6.9,255.7,5.7,254.4,4.9,252.9C4.5,252.0,4.1,250.4,4.5,249.9C5.2,249.1,6.8,248.4,7.8,248.7C9.3,249.1,10.7,250.3,12.1,251.2C12.4,251.4,12.7,251.7,13.4,252.3C13.4,251.2,13.2,250.4,13.4,249.7C13.9,247.6,14.5,245.4,15.2,243.3C15.5,242.2,16.0,241.2,16.3,240.1C16.8,237.9,18.6,236.9,20.7,237.6C20.7,237.6,20.8,237.6,20.8,237.6C25.7,241.1,31.6,241.8,37.1,243.8C39.1,244.5,40.6,244.3,41.8,242.6C45.5,237.4,49.3,232.3,53.0,227.1C57.0,221.9,60.6,216.4,65.0,211.5C68.6,207.4,70.4,203.0,70.9,197.6C71.7,187.8,72.9,178.1,73.8,168.3C74.2,164.4,74.0,160.5,74.0,156.5C73.9,147.2,74.7,138.1,78.1,129.4C81.2,121.6,86.8,116.7,94.9,114.8C103.3,112.8,111.4,109.8,118.9,105.5C126.2,101.3,127.9,94.5,126.1,87.1C126.0,86.6,125.8,86.2,125.4,85.4C125.1,86.4,125.0,86.9,124.9,87.4C124.1,90.4,122.4,91.8,120.1,91.4C117.9,91.1,116.9,89.5,117.3,86.3C118.0,80.5,117.3,74.9,115.0,69.5C114.2,67.7,113.6,65.9,113.0,64.1C112.6,62.9,112.3,61.7,112.1,60.5C111.4,56.8,112.7,54.9,116.0,54.0C115.8,50.3,115.2,46.6,115.4,42.9C115.8,33.9,119.3,26.7,127.4,22.2C128.4,21.6,128.9,20.9,128.9,19.6C128.5,11.7,135.1,4.4,143.5,4.3C151.8,4.2,158.6,11.0,158.6,19.5C158.6,21.0,159.1,21.7,160.4,22.4C167.5,26.4,171.0,32.8,171.8,40.6C172.2,45.0,171.7,49.4,171.6,53.9C175.3,55.5,176.3,57.5,175.1,62.0C174.2,65.2,173.0,68.4,171.7,71.5C169.8,76.3,169.6,81.2,170.2,86.3C170.2,86.9,170.2,87.5,170.2,88.0C170.1,89.7,169.3,90.9,167.5,91.4C165.7,91.8,164.3,91.2,163.4,89.6C162.8,88.3,162.5,86.9,162.0,85.5C159.0,90.2,160.4,99.3,165.3,103.0C168.6,105.5,172.4,107.6,176.3,109.2C181.1,111.3,186.1,113.1,191.2,114.3C201.0,116.6,207.0,122.5,210.2,131.9C212.7,139.6,213.6,147.6,213.3,155.7C212.9,165.9,214.4,175.9,215.5,186.0C216.0,191.2,216.5,196.4,217.1,201.6C217.4,204.7,218.8,207.3,220.9,209.6C228.0,217.3,233.5,226.0,239.5,234.6C241.5,237.5,243.8,240.2,246.0,243.0C247.1,244.5,248.4,244.6,250.2,243.9C252.4,243.0,254.9,242.7,257.2,241.9C259.0,241.3,260.8,240.6,262.5,239.8C263.7,239.2,264.8,238.4,266.1,237.8C268.1,236.9,269.1,237.2,270.7,239.1M144.8,306.2C155.9,306.5,167.0,306.9,178.1,307.2C197.5,307.7,217.0,307.9,236.3,304.6C242.7,303.6,249.0,302.1,254.8,298.8C262.7,294.3,266.8,284.5,264.2,275.9C263.2,272.2,261.0,269.4,258.1,267.0C257.6,266.5,257.4,265.7,257.1,265.1C257.7,264.9,258.3,264.6,259.0,264.5C260.8,264.1,262.5,263.9,264.3,263.6C265.3,263.5,266.3,262.9,267.3,263.0C269.7,263.4,271.4,262.2,273.4,261.0C277.4,258.6,278.9,254.5,281.3,251.0C281.3,250.9,281.2,250.8,281.0,250.3C280.2,250.5,279.2,250.6,278.4,251.1C277.3,251.8,276.4,252.8,275.3,253.6C274.5,254.1,273.6,254.3,272.8,254.7C272.5,253.9,272.1,253.1,272.1,252.3C272.1,249.7,272.2,247.1,270.8,244.8C270.2,243.6,269.7,242.3,269.4,241.0C269.0,239.4,268.2,239.0,266.7,239.6C265.9,240.0,265.1,240.4,264.3,240.9C261.6,242.7,258.7,243.8,255.4,244.2C254.2,244.4,252.9,244.8,251.8,245.3C248.1,246.9,246.4,246.6,243.8,243.5C241.9,241.1,239.9,238.7,238.2,236.1C232.1,227.3,226.3,218.3,219.1,210.4C216.4,207.5,215.2,203.9,214.8,200.1C214.2,193.9,213.6,187.7,213.0,181.6C212.0,173.0,211.0,164.4,211.3,155.7C211.6,148.5,210.9,141.4,209.0,134.4C206.2,124.3,200.0,118.0,189.5,115.9C181.0,114.2,173.1,110.8,165.8,105.9C156.7,99.8,157.3,88.6,161.9,80.5C162.1,80.2,162.7,79.9,163.1,79.9C163.3,79.9,163.7,80.6,163.8,80.9C163.9,81.4,163.8,81.8,163.8,82.3C164.1,84.1,164.1,86.1,164.7,87.8C164.9,88.6,166.2,89.0,167.0,89.6C167.4,88.9,168.0,88.1,168.2,87.3C168.4,86.7,168.1,85.9,168.1,85.2C168.2,82.5,167.7,79.7,168.3,77.1C169.4,72.7,171.1,68.6,172.4,64.3C173.0,62.2,173.3,60.0,173.3,57.9C173.4,56.5,172.3,55.7,170.8,56.1C168.7,56.6,168.5,56.4,169.0,54.3C170.0,49.7,170.6,45.1,169.9,40.5C168.8,33.0,165.5,27.0,158.6,23.6C157.1,22.8,156.6,21.9,156.7,20.2C156.9,11.1,148.9,4.5,140.5,6.7C134.5,8.3,130.7,13.5,130.7,20.1C130.7,21.4,130.6,22.6,129.3,23.2C120.2,27.9,117.1,35.8,117.3,45.5C117.4,48.3,118.0,51.2,118.5,54.1C118.8,56.2,118.7,56.4,116.6,56.0C115.1,55.7,114.3,56.5,114.0,57.7C113.8,58.6,113.8,59.7,114.0,60.6C114.7,62.9,115.3,65.3,116.2,67.5C118.7,73.2,120.0,79.0,119.3,85.2C119.2,86.1,119.1,87.1,119.3,87.9C119.4,88.5,119.9,89.4,120.3,89.5C120.9,89.6,121.8,89.2,122.2,88.8C122.7,88.2,123.0,87.4,123.1,86.6C123.3,85.1,123.3,83.4,123.6,81.9C123.7,81.2,124.1,80.6,124.4,79.9C124.9,80.4,125.6,80.8,126.0,81.4C126.6,82.7,127.2,84.1,127.7,85.5C130.7,94.6,127.6,102.8,119.2,107.5C112.0,111.6,104.3,114.6,96.3,116.4C87.8,118.3,82.2,123.4,79.3,131.7C77.2,137.9,76.3,144.3,76.1,150.8C75.8,157.1,76.1,163.5,75.6,169.8C74.9,179.2,73.7,188.5,72.8,197.9C72.3,203.0,70.9,207.5,67.5,211.6C62.2,217.9,57.6,224.6,52.7,231.2C49.4,235.6,46.1,240.1,42.7,244.4C41.1,246.4,39.1,246.7,36.8,245.8C34.9,245.0,33.0,244.6,31.1,244.0C29.2,243.4,27.3,242.9,25.4,242.1C23.8,241.5,22.4,240.5,20.8,239.7C19.1,238.8,18.3,239.3,17.9,241.3C17.8,241.9,17.9,242.6,17.5,243.1C15.4,246.0,15.1,249.2,15.3,252.7C15.4,253.3,15.1,254.3,14.7,254.4C14.1,254.6,13.2,254.4,12.6,254.1C11.3,253.2,10.2,252.0,8.9,251.1C8.1,250.6,7.1,250.6,6.2,250.4C6.1,250.6,6.0,250.7,5.9,250.9C6.9,252.5,8.2,253.9,8.9,255.5C10.4,259.1,13.8,260.5,16.5,262.7C17.0,263.1,17.8,263.0,18.5,263.1C20.2,263.3,21.9,263.5,23.6,263.7C25.1,263.9,26.7,264.1,28.2,264.4C28.9,264.6,29.6,264.9,30.3,265.2C30.0,265.8,29.7,266.6,29.2,267.0C26.7,269.3,24.4,271.7,23.4,275.1C20.8,283.0,23.2,294.5,34.4,299.7C42.5,303.5,51.2,304.9,59.9,305.8C64.5,306.3,69.0,306.7,73.5,307.1C74.2,311.6,76.1,312.8,80.5,311.6C81.3,311.4,82.2,311.1,83.0,310.7C88.5,308.4,94.1,307.3,100.1,307.5C105.6,307.6,111.2,307.5,116.7,307.3C125.4,307.1,134.1,306.6,143.1,306.2C143.6,306.2,144.0,306.2,144.8,306.2z`;
 
-const _DZ_FIGURE_PATH_F = `M142.1,308.2C142.3,308.1,142.5,308.1,142.9,308.1C143.2,308.1,143.5,308.1,144.1,308.1C144.4,308.1,144.7,308.1,145.3,308.1C151.8,308.3,158.2,308.5,164.7,308.7C186.9,309.6,209.2,310.2,231.4,307.4C239.8,306.4,248.0,304.9,255.7,301.0C263.9,296.8,268.6,287.9,267.5,278.7C266.9,273.9,264.8,269.8,260.8,266.3C264.5,265.8,267.9,265.4,271.2,264.9C271.6,264.8,272.1,264.8,272.5,264.5C275.3,262.5,278.4,260.9,280.3,257.7C281.2,256.1,282.4,254.7,283.2,253.0C283.7,252.1,284.1,250.4,283.6,249.9C282.9,249.1,281.4,248.8,280.3,248.7C279.5,248.7,278.6,249.4,277.9,249.8C276.8,250.5,275.9,251.2,275.2,251.7C274.6,249.3,274.1,246.8,273.4,244.3C273.0,242.9,272.3,241.7,271.9,240.3C271.3,238.1,269.4,236.9,267.3,237.8C266.1,238.3,265.0,239.1,263.7,239.6C261.3,240.5,258.8,241.4,256.4,242.3C254.5,242.9,252.5,243.2,250.7,244.1C248.8,245.1,247.4,244.8,246.1,243.3C243.5,240.3,240.7,237.4,238.4,234.2C231.7,224.7,225.9,214.7,217.9,206.1C216.8,204.9,216.2,203.1,215.9,201.4C214.9,195.1,214.0,188.7,213.3,182.3C212.5,174.1,211.7,165.9,211.2,157.7C210.7,148.6,209.9,139.7,206.7,131.1C203.3,122.3,197.0,117.2,187.8,115.4C179.9,113.9,172.5,111.3,165.7,107.0C163.2,105.3,161.1,103.2,160.6,100.2C160.1,97.1,160.2,94.0,160.1,90.8C160.1,90.4,160.4,90.0,160.7,89.6C163.4,86.3,165.4,82.7,166.5,78.4C166.6,77.9,167.3,77.3,167.8,77.2C169.5,76.7,170.7,75.6,171.1,74.0C172.2,70.5,173.2,67.0,173.9,63.4C174.3,61.1,173.8,58.8,171.7,57.3C174.5,50.2,174.6,43.2,172.1,36.3C169.9,30.2,166.0,25.6,159.9,23.2C164.4,15.4,159.8,9.4,154.5,7.1C147.7,4.2,140.6,4.1,133.7,7.2C129.1,9.2,126.4,13.4,126.8,17.8C127.0,19.5,127.7,21.1,128.1,22.9C122.1,26.1,117.8,31.0,115.8,37.8C113.8,44.4,114.1,51.0,116.8,57.4C114.5,58.8,114.1,60.9,114.5,63.0C115.2,66.8,116.2,70.5,117.4,74.2C117.8,75.4,119.4,76.1,120.5,77.1C121.0,77.6,121.9,78.0,122.0,78.6C123.1,82.7,125.1,86.2,127.7,89.5C127.9,89.8,128.2,90.2,128.3,90.6C130.2,97.4,127.3,104.3,121.3,107.9C114.8,111.7,107.8,114.0,100.5,115.4C92.2,117.1,86.0,121.3,82.6,129.3C80.1,135.0,78.5,140.9,78.0,147.0C77.5,153.0,77.6,159.0,77.0,164.9C75.9,176.0,74.4,186.9,73.1,197.9C72.7,201.1,72.3,204.4,70.0,206.9C63.6,213.7,58.7,221.5,53.4,229.2C50.1,234.1,46.1,238.7,42.4,243.3C41.2,244.8,39.7,245.0,37.9,244.1C36.1,243.1,34.0,242.8,32.0,242.2C29.9,241.5,27.7,240.8,25.5,240.0C24.4,239.5,23.3,238.7,22.1,238.2C19.1,236.6,17.6,237.5,16.6,240.7C15.4,244.3,13.1,247.6,13.9,252.0C11.9,250.8,10.3,249.7,8.7,248.9C7.3,248.1,5.9,248.5,4.9,249.7C3.8,251.0,4.6,252.1,5.4,253.2C6.4,254.6,7.5,256.0,8.3,257.6C10.0,261.0,13.4,262.5,16.3,264.6C16.7,264.9,17.4,264.9,17.9,264.9C21.0,265.4,24.2,265.8,27.3,266.3C27.3,266.5,27.3,266.7,27.4,266.8C26.7,267.4,26.0,268.0,25.4,268.6C17.7,277.3,20.3,293.1,30.4,299.5C34.7,302.2,39.4,303.9,44.3,305.2C52.8,307.3,61.4,308.1,70.1,308.6C71.4,308.7,72.3,308.7,72.8,310.4C73.4,312.8,75.5,314.0,77.9,313.8C79.9,313.7,81.9,313.3,83.8,312.7C86.4,312.0,88.9,310.5,91.6,310.2C96.2,309.6,100.9,309.7,105.5,309.5C117.6,309.0,129.7,308.6,142.1,308.2`;
+const _REST_FIGURE_PATH_F = `M142.1,308.2C142.3,308.1,142.5,308.1,142.9,308.1C143.2,308.1,143.5,308.1,144.1,308.1C144.4,308.1,144.7,308.1,145.3,308.1C151.8,308.3,158.2,308.5,164.7,308.7C186.9,309.6,209.2,310.2,231.4,307.4C239.8,306.4,248.0,304.9,255.7,301.0C263.9,296.8,268.6,287.9,267.5,278.7C266.9,273.9,264.8,269.8,260.8,266.3C264.5,265.8,267.9,265.4,271.2,264.9C271.6,264.8,272.1,264.8,272.5,264.5C275.3,262.5,278.4,260.9,280.3,257.7C281.2,256.1,282.4,254.7,283.2,253.0C283.7,252.1,284.1,250.4,283.6,249.9C282.9,249.1,281.4,248.8,280.3,248.7C279.5,248.7,278.6,249.4,277.9,249.8C276.8,250.5,275.9,251.2,275.2,251.7C274.6,249.3,274.1,246.8,273.4,244.3C273.0,242.9,272.3,241.7,271.9,240.3C271.3,238.1,269.4,236.9,267.3,237.8C266.1,238.3,265.0,239.1,263.7,239.6C261.3,240.5,258.8,241.4,256.4,242.3C254.5,242.9,252.5,243.2,250.7,244.1C248.8,245.1,247.4,244.8,246.1,243.3C243.5,240.3,240.7,237.4,238.4,234.2C231.7,224.7,225.9,214.7,217.9,206.1C216.8,204.9,216.2,203.1,215.9,201.4C214.9,195.1,214.0,188.7,213.3,182.3C212.5,174.1,211.7,165.9,211.2,157.7C210.7,148.6,209.9,139.7,206.7,131.1C203.3,122.3,197.0,117.2,187.8,115.4C179.9,113.9,172.5,111.3,165.7,107.0C163.2,105.3,161.1,103.2,160.6,100.2C160.1,97.1,160.2,94.0,160.1,90.8C160.1,90.4,160.4,90.0,160.7,89.6C163.4,86.3,165.4,82.7,166.5,78.4C166.6,77.9,167.3,77.3,167.8,77.2C169.5,76.7,170.7,75.6,171.1,74.0C172.2,70.5,173.2,67.0,173.9,63.4C174.3,61.1,173.8,58.8,171.7,57.3C174.5,50.2,174.6,43.2,172.1,36.3C169.9,30.2,166.0,25.6,159.9,23.2C164.4,15.4,159.8,9.4,154.5,7.1C147.7,4.2,140.6,4.1,133.7,7.2C129.1,9.2,126.4,13.4,126.8,17.8C127.0,19.5,127.7,21.1,128.1,22.9C122.1,26.1,117.8,31.0,115.8,37.8C113.8,44.4,114.1,51.0,116.8,57.4C114.5,58.8,114.1,60.9,114.5,63.0C115.2,66.8,116.2,70.5,117.4,74.2C117.8,75.4,119.4,76.1,120.5,77.1C121.0,77.6,121.9,78.0,122.0,78.6C123.1,82.7,125.1,86.2,127.7,89.5C127.9,89.8,128.2,90.2,128.3,90.6C130.2,97.4,127.3,104.3,121.3,107.9C114.8,111.7,107.8,114.0,100.5,115.4C92.2,117.1,86.0,121.3,82.6,129.3C80.1,135.0,78.5,140.9,78.0,147.0C77.5,153.0,77.6,159.0,77.0,164.9C75.9,176.0,74.4,186.9,73.1,197.9C72.7,201.1,72.3,204.4,70.0,206.9C63.6,213.7,58.7,221.5,53.4,229.2C50.1,234.1,46.1,238.7,42.4,243.3C41.2,244.8,39.7,245.0,37.9,244.1C36.1,243.1,34.0,242.8,32.0,242.2C29.9,241.5,27.7,240.8,25.5,240.0C24.4,239.5,23.3,238.7,22.1,238.2C19.1,236.6,17.6,237.5,16.6,240.7C15.4,244.3,13.1,247.6,13.9,252.0C11.9,250.8,10.3,249.7,8.7,248.9C7.3,248.1,5.9,248.5,4.9,249.7C3.8,251.0,4.6,252.1,5.4,253.2C6.4,254.6,7.5,256.0,8.3,257.6C10.0,261.0,13.4,262.5,16.3,264.6C16.7,264.9,17.4,264.9,17.9,264.9C21.0,265.4,24.2,265.8,27.3,266.3C27.3,266.5,27.3,266.7,27.4,266.8C26.7,267.4,26.0,268.0,25.4,268.6C17.7,277.3,20.3,293.1,30.4,299.5C34.7,302.2,39.4,303.9,44.3,305.2C52.8,307.3,61.4,308.1,70.1,308.6C71.4,308.7,72.3,308.7,72.8,310.4C73.4,312.8,75.5,314.0,77.9,313.8C79.9,313.7,81.9,313.3,83.8,312.7C86.4,312.0,88.9,310.5,91.6,310.2C96.2,309.6,100.9,309.7,105.5,309.5C117.6,309.0,129.7,308.6,142.1,308.2`;
 
-const _DZ_WAVE = `M0,0C8,-18,24,18,40,0C56,-18,72,18,88,0C104,-18,120,18,136,0C152,-18,168,18,184,0C200,-18,216,18,232,0C248,-18,264,18,280,0C296,-18,312,18,328,0C344,-18,360,18,376,0C392,-18,408,18,424,0C440,-18,456,18,472,0C488,-18,504,18,520,0C536,-18,552,18,568,0C584,-18,600,18,616,0V400H0Z`;
-const _DZ_WAVE2 = `M0,0C10,-14,30,14,50,0C70,-14,90,14,110,0C130,-14,150,14,170,0C190,-14,210,14,230,0C250,-14,270,14,290,0C310,-14,330,14,350,0C370,-14,390,14,410,0C430,-14,450,14,470,0C490,-14,510,14,530,0C550,-14,570,14,590,0C610,-14,630,14,650,0V400H0Z`;
-const _DZ_WAVE3 = `M0,0C14,-10,28,10,46,0C64,-10,78,10,96,0C114,-10,128,10,146,0C164,-10,178,10,196,0C214,-10,228,10,246,0C264,-10,278,10,296,0C314,-10,328,10,346,0C364,-10,378,10,396,0C414,-10,428,10,446,0C464,-10,478,10,496,0C514,-10,528,10,546,0C564,-10,578,10,596,0V400H0Z`;
+const _REST_WAVE = `M0,0C8,-18,24,18,40,0C56,-18,72,18,88,0C104,-18,120,18,136,0C152,-18,168,18,184,0C200,-18,216,18,232,0C248,-18,264,18,280,0C296,-18,312,18,328,0C344,-18,360,18,376,0C392,-18,408,18,424,0C440,-18,456,18,472,0C488,-18,504,18,520,0C536,-18,552,18,568,0C584,-18,600,18,616,0V400H0Z`;
+const _REST_WAVE2 = `M0,0C10,-14,30,14,50,0C70,-14,90,14,110,0C130,-14,150,14,170,0C190,-14,210,14,230,0C250,-14,270,14,290,0C310,-14,330,14,350,0C370,-14,390,14,410,0C430,-14,450,14,470,0C490,-14,510,14,530,0C550,-14,570,14,590,0C610,-14,630,14,650,0V400H0Z`;
+const _REST_WAVE3 = `M0,0C14,-10,28,10,46,0C64,-10,78,10,96,0C114,-10,128,10,146,0C164,-10,178,10,196,0C214,-10,228,10,246,0C264,-10,278,10,296,0C314,-10,328,10,346,0C364,-10,378,10,396,0C414,-10,428,10,446,0C464,-10,478,10,496,0C514,-10,528,10,546,0C564,-10,578,10,596,0V400H0Z`;
 
-function _dzBuildSvg(gender){
-  const p = gender==='女' ? _DZ_FIGURE_PATH_F : _DZ_FIGURE_PATH;
+function _restBuildSvg(gender){
+  const p = gender==='女' ? _REST_FIGURE_PATH_F : _REST_FIGURE_PATH;
   // clipPath用最大的子路径（人物轮廓，已确保CW方向）
   const parts = p.split(/(?=M)/);
   let clipP = parts[0];
   for(let i=1;i<parts.length;i++) if(parts[i].length>clipP.length) clipP=parts[i];
-  return `<svg class="dz-figure-svg" viewBox="0 0 288 318" preserveAspectRatio="xMidYMid meet">
+  return `<svg class="rest-figure-svg" viewBox="0 0 288 318" preserveAspectRatio="xMidYMid meet">
   <defs>
-    <clipPath id="dz-clip-body"><path d="${clipP}"/></clipPath>
-    <clipPath id="dz-clip-left"><rect x="0" y="0" width="144" height="318"/></clipPath>
-    <clipPath id="dz-clip-right"><rect x="144" y="0" width="144" height="318"/></clipPath>
-    <linearGradient id="dz-grad-hp" gradientUnits="userSpaceOnUse" x1="72" y1="318" x2="72" y2="0">
+    <clipPath id="rest-clip-body"><path d="${clipP}"/></clipPath>
+    <clipPath id="rest-clip-left"><rect x="0" y="0" width="144" height="318"/></clipPath>
+    <clipPath id="rest-clip-right"><rect x="144" y="0" width="144" height="318"/></clipPath>
+    <linearGradient id="rest-grad-hp" gradientUnits="userSpaceOnUse" x1="72" y1="318" x2="72" y2="0">
       <stop offset="0%" stop-color="#5a0a0a"/><stop offset="30%" stop-color="#a02828"/>
       <stop offset="60%" stop-color="#d04848"/><stop offset="85%" stop-color="#e86868"/>
       <stop offset="100%" stop-color="#ff8888"/></linearGradient>
-    <linearGradient id="dz-grad-mp" gradientUnits="userSpaceOnUse" x1="216" y1="318" x2="216" y2="0">
+    <linearGradient id="rest-grad-mp" gradientUnits="userSpaceOnUse" x1="216" y1="318" x2="216" y2="0">
       <stop offset="0%" stop-color="#061440"/><stop offset="30%" stop-color="#1848a0"/>
       <stop offset="60%" stop-color="#3878d8"/><stop offset="85%" stop-color="#58a8f0"/>
       <stop offset="100%" stop-color="#80c8ff"/></linearGradient>
-    <radialGradient id="dz-inner-hp" gradientUnits="userSpaceOnUse" cx="50" cy="120" r="180">
+    <radialGradient id="rest-inner-hp" gradientUnits="userSpaceOnUse" cx="50" cy="120" r="180">
       <stop offset="0%" stop-color="rgba(255,160,120,.45)"/><stop offset="100%" stop-color="rgba(120,20,20,0)"/></radialGradient>
-    <radialGradient id="dz-inner-mp" gradientUnits="userSpaceOnUse" cx="230" cy="120" r="180">
+    <radialGradient id="rest-inner-mp" gradientUnits="userSpaceOnUse" cx="230" cy="120" r="180">
       <stop offset="0%" stop-color="rgba(140,210,255,.45)"/><stop offset="100%" stop-color="rgba(20,40,120,0)"/></radialGradient>
-    <filter id="dz-blur-sm"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <filter id="rest-blur-sm"><feGaussianBlur stdDeviation="1.5"/></filter>
   </defs>
-  <g clip-path="url(#dz-clip-body)">
-    <g clip-path="url(#dz-clip-left)">
-      <rect id="dz-hp-fill" x="0" y="0" width="288" height="318" fill="url(#dz-grad-hp)" opacity=".88"/>
-      <rect id="dz-hp-glow" x="0" y="0" width="288" height="318" fill="url(#dz-inner-hp)"/>
-      <g id="dz-hp-waves">
-        <g class="dz-wave-a"><path d="${_DZ_WAVE}" fill="rgba(255,120,90,.4)"/></g>
-        <g class="dz-wave-b"><path d="${_DZ_WAVE2}" fill="rgba(220,50,30,.3)"/></g>
-        <g class="dz-wave-c"><path d="${_DZ_WAVE3}" fill="rgba(255,80,60,.2)"/></g>
+  <g clip-path="url(#rest-clip-body)">
+    <g clip-path="url(#rest-clip-left)">
+      <rect id="rest-hp-fill" x="0" y="0" width="288" height="318" fill="url(#rest-grad-hp)" opacity=".88"/>
+      <rect id="rest-hp-glow" x="0" y="0" width="288" height="318" fill="url(#rest-inner-hp)"/>
+      <g id="rest-hp-waves">
+        <g class="rest-wave-a"><path d="${_REST_WAVE}" fill="rgba(255,120,90,.4)"/></g>
+        <g class="rest-wave-b"><path d="${_REST_WAVE2}" fill="rgba(220,50,30,.3)"/></g>
+        <g class="rest-wave-c"><path d="${_REST_WAVE3}" fill="rgba(255,80,60,.2)"/></g>
       </g>
-      <circle class="dz-bubble dz-bub1" cx="40" cy="180" r="3" fill="rgba(255,200,180,.4)" filter="url(#dz-blur-sm)"/>
-      <circle class="dz-bubble dz-bub2" cx="95" cy="240" r="2.2" fill="rgba(255,180,160,.35)" filter="url(#dz-blur-sm)"/>
-      <circle class="dz-bubble dz-bub3" cx="60" cy="280" r="2.8" fill="rgba(255,160,140,.3)" filter="url(#dz-blur-sm)"/>
+      <circle class="rest-bubble rest-bub1" cx="40" cy="180" r="3" fill="rgba(255,200,180,.4)" filter="url(#rest-blur-sm)"/>
+      <circle class="rest-bubble rest-bub2" cx="95" cy="240" r="2.2" fill="rgba(255,180,160,.35)" filter="url(#rest-blur-sm)"/>
+      <circle class="rest-bubble rest-bub3" cx="60" cy="280" r="2.8" fill="rgba(255,160,140,.3)" filter="url(#rest-blur-sm)"/>
     </g>
-    <g clip-path="url(#dz-clip-right)">
-      <rect id="dz-mp-fill" x="0" y="0" width="288" height="318" fill="url(#dz-grad-mp)" opacity=".88"/>
-      <rect id="dz-mp-glow" x="0" y="0" width="288" height="318" fill="url(#dz-inner-mp)"/>
-      <g id="dz-mp-waves">
-        <g class="dz-wave-a"><path d="${_DZ_WAVE}" fill="rgba(80,170,255,.4)"/></g>
-        <g class="dz-wave-b"><path d="${_DZ_WAVE2}" fill="rgba(30,90,220,.3)"/></g>
-        <g class="dz-wave-c"><path d="${_DZ_WAVE3}" fill="rgba(60,140,255,.2)"/></g>
+    <g clip-path="url(#rest-clip-right)">
+      <rect id="rest-mp-fill" x="0" y="0" width="288" height="318" fill="url(#rest-grad-mp)" opacity=".88"/>
+      <rect id="rest-mp-glow" x="0" y="0" width="288" height="318" fill="url(#rest-inner-mp)"/>
+      <g id="rest-mp-waves">
+        <g class="rest-wave-a"><path d="${_REST_WAVE}" fill="rgba(80,170,255,.4)"/></g>
+        <g class="rest-wave-b"><path d="${_REST_WAVE2}" fill="rgba(30,90,220,.3)"/></g>
+        <g class="rest-wave-c"><path d="${_REST_WAVE3}" fill="rgba(60,140,255,.2)"/></g>
       </g>
-      <circle class="dz-bubble dz-bub1" cx="200" cy="200" r="2.8" fill="rgba(180,220,255,.4)" filter="url(#dz-blur-sm)"/>
-      <circle class="dz-bubble dz-bub2" cx="245" cy="260" r="2" fill="rgba(160,210,255,.35)" filter="url(#dz-blur-sm)"/>
-      <circle class="dz-bubble dz-bub3" cx="180" cy="290" r="3.2" fill="rgba(140,200,255,.3)" filter="url(#dz-blur-sm)"/>
+      <circle class="rest-bubble rest-bub1" cx="200" cy="200" r="2.8" fill="rgba(180,220,255,.4)" filter="url(#rest-blur-sm)"/>
+      <circle class="rest-bubble rest-bub2" cx="245" cy="260" r="2" fill="rgba(160,210,255,.35)" filter="url(#rest-blur-sm)"/>
+      <circle class="rest-bubble rest-bub3" cx="180" cy="290" r="3.2" fill="rgba(140,200,255,.3)" filter="url(#rest-blur-sm)"/>
     </g>
   </g>
   <path d="${p}" fill="none" stroke="var(--gold)" stroke-width="1.5" opacity=".7"/>
-  <line class="dz-divider" x1="144" y1="0" x2="144" y2="318"/>
-  <circle class="dz-glow-particle" cx="70" cy="200" r="2.5"/>
-  <circle class="dz-glow-particle" cx="220" cy="180" r="2"/>
-  <circle class="dz-glow-particle" cx="144" cy="50" r="2"/>
+  <line class="rest-divider" x1="144" y1="0" x2="144" y2="318"/>
+  <circle class="rest-glow-particle" cx="70" cy="200" r="2.5"/>
+  <circle class="rest-glow-particle" cx="220" cy="180" r="2"/>
+  <circle class="rest-glow-particle" cx="144" cy="50" r="2"/>
 </svg>`;
 }
-function _dzEnsureDom(){
-  if(_dzOverlay) return;
-  _dzOverlay=document.createElement('div');
-  _dzOverlay.className='dz-overlay';
-  _dzOverlay.innerHTML=`<div class="dz-modal">
-    <button class="dz-close" id="dz-close">&times;</button>
-    <div class="dz-status" id="dz-status">&#12288;</div>
-    <div class="dz-char-sel" id="dz-char-sel"></div>
-    <div class="dz-figure-wrap" id="dz-figure-wrap"></div>
-    <div class="dz-val-row"><span class="dz-val-label dz-val-hp" id="dz-val-hp"></span><span class="dz-val-label dz-val-mp" id="dz-val-mp"></span></div>
-    <div class="dz-btn-row">
-      <button class="dz-btn dz-btn-hp" id="dz-btn-hp">恢复生命</button>
-      <button class="dz-btn dz-btn-mp" id="dz-btn-mp">恢复魔力</button>
+function _restEnsureDom(){
+  if(_restOverlay) return;
+  _restOverlay=document.createElement('div');
+  _restOverlay.className='rest-overlay';
+  _restOverlay.innerHTML=`<div class="rest-modal">
+    <button class="rest-close" id="rest-close">&times;</button>
+    <div class="rest-status" id="rest-status">&#12288;</div>
+    <div class="rest-char-sel" id="rest-char-sel"></div>
+    <div class="rest-figure-wrap" id="rest-figure-wrap"></div>
+    <div class="rest-val-row"><span class="rest-val-label rest-val-hp" id="rest-val-hp"></span><span class="rest-val-label rest-val-mp" id="rest-val-mp"></span></div>
+    <div class="rest-btn-row">
+      <button class="rest-btn rest-btn-hp" id="rest-btn-hp">恢复生命</button>
+      <button class="rest-btn rest-btn-mp" id="rest-btn-mp">恢复魔力</button>
     </div>
   </div>`;
-  document.body.appendChild(_dzOverlay);
-  _dzOverlay.querySelector('#dz-close').addEventListener('click', closeDzPanel);
-  _dzOverlay.addEventListener('click', e=>{ if(e.target===_dzOverlay) closeDzPanel() });
-  _dzOverlay.querySelector('#dz-btn-hp').addEventListener('click', ()=>_dzToggle('hp'));
-  _dzOverlay.querySelector('#dz-btn-mp').addEventListener('click', ()=>_dzToggle('mp'));
+  document.body.appendChild(_restOverlay);
+  _restOverlay.querySelector('#rest-close').addEventListener('click', closeRestPanel);
+  _restOverlay.addEventListener('click', e=>{ if(e.target===_restOverlay) closeRestPanel() });
+  _restOverlay.querySelector('#rest-btn-hp').addEventListener('click', ()=>_restToggle('hp'));
+  _restOverlay.querySelector('#rest-btn-mp').addEventListener('click', ()=>_restToggle('mp'));
 }
 
-function _dzGetCharData(charKey){
+function _restGetCharData(charKey){
   if(!_state) return null;
   if(charKey==='player') return _state.玩家;
   return _state.我方队友?.[charKey] || null;
 }
 
-function _dzRefreshFigure(){
-  const ch=_dzGetCharData(_dzState.charKey);
+function _restRefreshFigure(){
+  const ch=_restGetCharData(_restState.charKey);
   const gender=ch?.基础信息?.性别||'男';
-  document.getElementById('dz-figure-wrap').innerHTML=_dzBuildSvg(gender);
-  _dzSyncLiquid();
+  document.getElementById('rest-figure-wrap').innerHTML=_restBuildSvg(gender);
+  _restSyncLiquid();
 }
-function _dzSyncLiquid(){
-  const hpPct=_dzState.hpMax>0?_dzState.localHp/_dzState.hpMax:0;
-  const mpPct=_dzState.mpMax>0?_dzState.localMp/_dzState.mpMax:0;
+function _restSyncLiquid(){
+  const hpPct=_restState.hpMax>0?_restState.localHp/_restState.hpMax:0;
+  const mpPct=_restState.mpMax>0?_restState.localMp/_restState.mpMax:0;
   const VH=318;
   // 用rect的y和height控制液面：y=顶部空白，height=液体高度
   const hpH=Math.round(VH*hpPct), hpY=VH-hpH;
   const mpH=Math.round(VH*mpPct), mpY=VH-mpH;
   // 填充rect
-  const hpFill=document.getElementById('dz-hp-fill');
-  const mpFill=document.getElementById('dz-mp-fill');
-  const hpGlow=document.getElementById('dz-hp-glow');
-  const mpGlow=document.getElementById('dz-mp-glow');
+  const hpFill=document.getElementById('rest-hp-fill');
+  const mpFill=document.getElementById('rest-mp-fill');
+  const hpGlow=document.getElementById('rest-hp-glow');
+  const mpGlow=document.getElementById('rest-mp-glow');
   if(hpFill){hpFill.setAttribute('y',hpY);hpFill.setAttribute('height',hpH)}
   if(mpFill){mpFill.setAttribute('y',mpY);mpFill.setAttribute('height',mpH)}
   if(hpGlow){hpGlow.setAttribute('y',hpY);hpGlow.setAttribute('height',hpH)}
   if(mpGlow){mpGlow.setAttribute('y',mpY);mpGlow.setAttribute('height',mpH)}
   // 波浪组定位到液面顶部
-  const hpWaves=document.getElementById('dz-hp-waves');
-  const mpWaves=document.getElementById('dz-mp-waves');
+  const hpWaves=document.getElementById('rest-hp-waves');
+  const mpWaves=document.getElementById('rest-mp-waves');
   if(hpWaves) hpWaves.setAttribute('transform',`translate(0,${hpY})`);
   if(mpWaves) mpWaves.setAttribute('transform',`translate(0,${mpY})`);
-  document.getElementById('dz-val-hp').textContent=`${_dzState.localHp}/${_dzState.hpMax}`;
-  document.getElementById('dz-val-mp').textContent=`${_dzState.localMp}/${_dzState.mpMax}`;
+  document.getElementById('rest-val-hp').textContent=`${_restState.localHp}/${_restState.hpMax}`;
+  document.getElementById('rest-val-mp').textContent=`${_restState.localMp}/${_restState.mpMax}`;
 }
 
-function _dzUpdateBtns(){
-  const btnHp=document.getElementById('dz-btn-hp');
-  const btnMp=document.getElementById('dz-btn-mp');
-  const status=document.getElementById('dz-status');
-  const isDying=_dzState.localHp<=1;
+function _restUpdateBtns(){
+  const btnHp=document.getElementById('rest-btn-hp');
+  const btnMp=document.getElementById('rest-btn-mp');
+  const status=document.getElementById('rest-status');
+  const isDying=_restState.localHp<=1;
   if(isDying){
     btnHp.disabled=true; btnMp.disabled=true;
-    status.textContent='当前状态无法休整'; status.className='dz-status dying';
+    status.textContent='当前状态无法休整'; status.className='rest-status dying';
     btnHp.textContent='恢复生命'; btnMp.textContent='恢复魔力';
     btnHp.classList.remove('running'); btnMp.classList.remove('running');
     return;
   }
   status.classList.remove('dying');
-  const noMp=_dzState.localMp<=0;
-  const hpFull=_dzState.localHp>=_dzState.hpMax;
-  const mpFull=_dzState.localMp>=_dzState.mpMax;
-  if(_dzState.mode==='hp'){
+  const noMp=_restState.localMp<=0;
+  const hpFull=_restState.localHp>=_restState.hpMax;
+  const mpFull=_restState.localMp>=_restState.mpMax;
+  if(_restState.mode==='hp'){
     btnHp.textContent='停止'; btnHp.classList.add('running'); btnHp.disabled=false;
     btnMp.disabled=true; btnMp.textContent='恢复魔力'; btnMp.classList.remove('running');
     status.textContent='正在施放治疗法术恢复生命...';
-  } else if(_dzState.mode==='mp'){
+  } else if(_restState.mode==='mp'){
     btnMp.textContent='停止'; btnMp.classList.add('running'); btnMp.disabled=false;
     btnHp.disabled=true; btnHp.textContent='恢复生命'; btnHp.classList.remove('running');
     status.textContent='正在调息恢复魔力...';
@@ -1627,71 +1620,71 @@ function _dzUpdateBtns(){
     status.textContent='\u3000';
   }
 }
-function _dzTick(){
-  if(_dzState.mode==='hp'){
-    const amt=Math.max(1,Math.floor(_dzState.hpMax*_DZ_PCT_PER_TICK/100));
-    const realAmt=Math.min(amt, _dzState.hpMax-_dzState.localHp, _dzState.localMp);
-    if(realAmt<=0){_dzStop();return}
-    _dzState.localHp+=realAmt; _dzState.localMp-=realAmt;
-    _dzState.hpDelta+=realAmt; _dzState.mpDelta-=realAmt;
-    if(_dzState.localMp<=0||_dzState.localHp>=_dzState.hpMax) _dzStop();
-  } else if(_dzState.mode==='mp'){
-    const amt=Math.max(1,Math.floor(_dzState.mpMax*_DZ_PCT_PER_TICK/100));
-    const realAmt=Math.min(amt, _dzState.mpMax-_dzState.localMp);
-    if(realAmt<=0){_dzStop();return}
-    _dzState.localMp+=realAmt; _dzState.mpDelta+=realAmt;
-    if(_dzState.localMp>=_dzState.mpMax) _dzStop();
+function _restTick(){
+  if(_restState.mode==='hp'){
+    const amt=Math.max(1,Math.floor(_restState.hpMax*_REST_PCT_PER_TICK/100));
+    const realAmt=Math.min(amt, _restState.hpMax-_restState.localHp, _restState.localMp);
+    if(realAmt<=0){_restStop();return}
+    _restState.localHp+=realAmt; _restState.localMp-=realAmt;
+    _restState.hpDelta+=realAmt; _restState.mpDelta-=realAmt;
+    if(_restState.localMp<=0||_restState.localHp>=_restState.hpMax) _restStop();
+  } else if(_restState.mode==='mp'){
+    const amt=Math.max(1,Math.floor(_restState.mpMax*_REST_PCT_PER_TICK/100));
+    const realAmt=Math.min(amt, _restState.mpMax-_restState.localMp);
+    if(realAmt<=0){_restStop();return}
+    _restState.localMp+=realAmt; _restState.mpDelta+=realAmt;
+    if(_restState.localMp>=_restState.mpMax) _restStop();
   }
-  _dzSyncLiquid(); _dzUpdateBtns();
+  _restSyncLiquid(); _restUpdateBtns();
 }
 
-function _dzToggle(mode){
-  if(_dzState.mode===mode){_dzStop();return}
-  if(_dzState.mode) _dzStop();
-  _dzState.mode=mode;
-  _dzState.timer=setInterval(_dzTick, _DZ_TICK);
-  _dzUpdateBtns();
+function _restToggle(mode){
+  if(_restState.mode===mode){_restStop();return}
+  if(_restState.mode) _restStop();
+  _restState.mode=mode;
+  _restState.timer=setInterval(_restTick, _REST_TICK);
+  _restUpdateBtns();
 }
 
-function _dzStop(){
-  if(_dzState.timer){clearInterval(_dzState.timer);_dzState.timer=null}
-  _dzState.mode=null;
-  _dzUpdateBtns();
+function _restStop(){
+  if(_restState.timer){clearInterval(_restState.timer);_restState.timer=null}
+  _restState.mode=null;
+  _restUpdateBtns();
 }
 
-function _dzSelectChar(charKey){
-  if(_dzState.mode) _dzStop();
-  _dzFlush().then(()=>{
-    _dzState.charKey=charKey;
-    _dzState.hpDelta=0; _dzState.mpDelta=0;
-    const ch=_dzGetCharData(charKey);
+function _restSelectChar(charKey){
+  if(_restState.mode) _restStop();
+  _restFlush().then(()=>{
+    _restState.charKey=charKey;
+    _restState.hpDelta=0; _restState.mpDelta=0;
+    const ch=_restGetCharData(charKey);
     if(!ch) return;
     const hp=ch.核心状态?.血量||{当前:0,上限:0};
-    const mp=ch.核心状态?.内力||{当前:0,上限:0};
-    _dzState.localHp=hp.当前; _dzState.hpMax=hp.上限;
-    _dzState.localMp=mp.当前; _dzState.mpMax=mp.上限;
-    _dzRefreshFigure(); _dzUpdateBtns();
-    document.querySelectorAll('.dz-char-btn').forEach(b=>{
+    const mp=ch.核心状态?.[ABILITY_SCHEMA_FIELDS.mana]||{当前:0,上限:0};
+    _restState.localHp=hp.当前; _restState.hpMax=hp.上限;
+    _restState.localMp=mp.当前; _restState.mpMax=mp.上限;
+    _restRefreshFigure(); _restUpdateBtns();
+    document.querySelectorAll('.rest-char-btn').forEach(b=>{
       b.classList.toggle('active',b.dataset.key===charKey);
     });
   });
 }
 
-async function _dzFlush(){
-  if(_dzState.hpDelta===0&&_dzState.mpDelta===0) return;
-  const hpD=_dzState.hpDelta, mpD=_dzState.mpDelta;
-  _dzState.hpDelta=0; _dzState.mpDelta=0;
+async function _restFlush(){
+  if(_restState.hpDelta===0&&_restState.mpDelta===0) return;
+  const hpD=_restState.hpDelta, mpD=_restState.mpDelta;
+  _restState.hpDelta=0; _restState.mpDelta=0;
   try{
-    await window.parent.WX_MEDITATE({charKey:_dzState.charKey,hpDelta:hpD,mpDelta:mpD});
-  }catch(e){console.error('[打坐flush]',e)}
+    await callParent('WX_REST',{charKey:_restState.charKey,hpDelta:hpD,mpDelta:mpD});
+  }catch(e){console.error('[营地休整]',e)}
 }
-async function openDzPanel(){
-  _dzEnsureDom();
+async function openRestPanel(){
+  _restEnsureDom();
   // 每次打开都刷新状态
   try{ await loadState() }catch(e){}
-  _dzState.hpDelta=0; _dzState.mpDelta=0; _dzState.mode=null;
+  _restState.hpDelta=0; _restState.mpDelta=0; _restState.mode=null;
   // 构建角色选择
-  const sel=document.getElementById('dz-char-sel');
+  const sel=document.getElementById('rest-char-sel');
   sel.innerHTML='';
   const chars=[];
   if(_state?.玩家) chars.push({key:'player',name:_state.玩家.基础信息?.姓名||'玩家'});
@@ -1700,81 +1693,81 @@ async function openDzPanel(){
   });
   chars.forEach(c=>{
     const b=document.createElement('button');
-    b.className='dz-char-btn'+(c.key===_dzState.charKey?' active':'');
+    b.className='rest-char-btn'+(c.key===_restState.charKey?' active':'');
     b.textContent=c.name; b.dataset.key=c.key;
-    b.addEventListener('click',()=>_dzSelectChar(c.key));
+    b.addEventListener('click',()=>_restSelectChar(c.key));
     sel.appendChild(b);
   });
   // 初始化当前角色数据
-  if(!_dzGetCharData(_dzState.charKey)&&chars.length) _dzState.charKey=chars[0].key;
-  const ch=_dzGetCharData(_dzState.charKey);
+  if(!_restGetCharData(_restState.charKey)&&chars.length) _restState.charKey=chars[0].key;
+  const ch=_restGetCharData(_restState.charKey);
   if(ch){
     const hp=ch.核心状态?.血量||{当前:0,上限:0};
-    const mp=ch.核心状态?.内力||{当前:0,上限:0};
-    _dzState.localHp=hp.当前; _dzState.hpMax=hp.上限;
-    _dzState.localMp=mp.当前; _dzState.mpMax=mp.上限;
+    const mp=ch.核心状态?.[ABILITY_SCHEMA_FIELDS.mana]||{当前:0,上限:0};
+    _restState.localHp=hp.当前; _restState.hpMax=hp.上限;
+    _restState.localMp=mp.当前; _restState.mpMax=mp.上限;
   }
-  _dzRefreshFigure(); _dzUpdateBtns();
-  _dzOverlay.classList.add('open');
-  document.querySelectorAll('.dz-char-btn').forEach(b=>{
-    b.classList.toggle('active',b.dataset.key===_dzState.charKey);
+  _restRefreshFigure(); _restUpdateBtns();
+  _restOverlay.classList.add('open');
+  document.querySelectorAll('.rest-char-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.key===_restState.charKey);
   });
 }
 
-async function closeDzPanel(){
-  if(_dzState.mode) _dzStop();
-  await _dzFlush();
-  _dzOverlay?.classList.remove('open');
+async function closeRestPanel(){
+  if(_restState.mode) _restStop();
+  await _restFlush();
+  _restOverlay?.classList.remove('open');
   // 刷新主界面状态
   try{ await loadState(); renderParty() }catch(e){}
 }
 
 // ── 能力构筑系统 ──
-const WD_TIERS = [
+const ABILITY_BUILDER_TIERS = [
   {lv:10, baseOff:150, baseOn:100, cd:1, mpRange:[200,400]},
   {lv:30, baseOff:300, baseOn:230, cd:2, mpRange:[400,600]},
   {lv:50, baseOff:410, baseOn:280, cd:3, mpRange:[500,800]}
 ];
-const WD_ATTRS = ['无','魔法亲和','智力','感知','意志','力量','速度','防御力','体质','幸运'];
-const WD_CATS = ['近战技艺','远程技艺','防护技艺','奥术学识','神术学识','自然魔法','精神魔法','召唤学识'];
-const WD_STATUSES = ['点穴','眩晕','封穴','中毒','流血'];
-const WD_STATUS_CFG = {
-  '点穴':{turns:1,maxTurns:3,prob:0.1,maxProb:0.4,probStep:0.02,turnCost:5,val:0,valGrow:false,valStep:0},
+const ABILITY_BUILDER_ATTRS = ['无','魔法亲和','智力','感知','意志','力量','速度','防御力','体质','幸运'];
+const ABILITY_BUILDER_CATS = ['近战技艺','远程技艺','防护技艺','奥术学识','神术学识','自然魔法','精神魔法','召唤学识'];
+const ABILITY_BUILDER_STATUSES = ['眩晕','沉默','束缚','中毒','流血'];
+const ABILITY_BUILDER_STATUS_CFG = {
+  '沉默':{turns:1,maxTurns:3,prob:0.1,maxProb:0.4,probStep:0.02,turnCost:5,val:0,valGrow:false,valStep:0},
   '眩晕':{turns:1,maxTurns:3,prob:0.1,maxProb:0.4,probStep:0.02,turnCost:5,val:0,valGrow:false,valStep:0},
-  '封穴':{turns:2,maxTurns:5,prob:0.1,maxProb:0.44,probStep:0.02,turnCost:2,val:0,valGrow:false,valStep:0},
+  '束缚':{turns:2,maxTurns:5,prob:0.1,maxProb:0.44,probStep:0.02,turnCost:2,val:0,valGrow:false,valStep:0},
   '中毒':{turns:0,maxTurns:0,prob:0.1,maxProb:0.45,probStep:0.05,turnCost:0,val:[0.01,0.1],maxVal:0.26,valGrow:true,valStep:0.01},
   '流血':{turns:0,maxTurns:0,prob:0.1,maxProb:0.45,probStep:0.05,turnCost:0,val:[0.01,0.1],maxVal:0.26,valGrow:true,valStep:0.01}
 };
-function _wdHash(str){
+function _abHash(str){
   let h=5381;
   for(let i=0;i<str.length;i++) h=((h<<5)+h+str.charCodeAt(i))>>>0;
   return h.toString(36);
 }
-function _wdSave(data){
-  data.kfObjs=_wdBuildAllKfObjs(data);
+function _abSave(data){
+  data.abilityObjects=_abBuildAllAbilityObjects(data);
   const chatId=_getChatId();
   const json=JSON.stringify(data);
-  const hash=_wdHash(json+'wx_wd_salt_2024');
-  const payload=btoa(unescape(encodeURIComponent(JSON.stringify({d:json,h:hash,v:1}))));
-  localStorage.setItem('wx_'+chatId+'_wudao',payload);
+  const hash=_abHash(json+'aetherland_ability_builder_v1');
+  const payload=btoa(unescape(encodeURIComponent(JSON.stringify({d:json,h:hash,v:2}))));
+  localStorage.setItem('wx_'+chatId+'_ability_builder',payload);
 }
-function _wdBuildAllKfObjs(data){
+function _abBuildAllAbilityObjects(data){
   var objs=[];
   for(var i=0;i<3;i++){
     var slot=data.slots[i];
-    if(!slot||slot==='绝学位'||!slot.confirmed){objs.push(null);continue;}
-    objs.push(_wdBuildKfObj(slot,i));
+    if(!slot||slot==='稀有能力位'||!slot.confirmed){objs.push(null);continue;}
+    objs.push(_abBuildAbilityObject(slot,i));
   }
   return objs;
 }
-function _wdBuildKfObj(slot,tierIdx){
-  var tier=WD_TIERS[tierIdx];
-  var stCfg=slot.status?WD_STATUS_CFG[slot.status.n]:null;
+function _abBuildAbilityObject(slot,tierIdx){
+  var tier=ABILITY_BUILDER_TIERS[tierIdx];
+  var stCfg=slot.status?ABILITY_BUILDER_STATUS_CFG[slot.status.n]:null;
   var hitFinal=Math.min(0.98,slot.hit+(slot.upgrades.hit*0.1));
   var req={};req[slot.category]=1;
   var obj={};
   obj['名字']=slot.name||'自创能力';
-  obj['类别']='战技';
+  obj['类别']='职业能力';
   obj['来源']='自创能力';
   obj['描述']=slot.desc||'';
   obj['基础效果值']=slot.base;
@@ -1786,7 +1779,6 @@ function _wdBuildKfObj(slot,tierIdx){
   obj['等级要求']=tier.lv;
   obj['作用范围']=slot.range||'敌方单体';
   obj['专精要求']=req;
-  obj['基本功要求']=req; // 兼容旧控制脚本
   obj['基本功和属性增幅']={};
   obj['影响状态']=null;
   if(slot.statusOn&&slot.status&&stCfg){
@@ -1806,43 +1798,44 @@ function _wdBuildKfObj(slot,tierIdx){
   }
   return obj;
 }
-function _wdLoad(){
-  const chatId=_getChatId();
-  const raw=localStorage.getItem('wx_'+chatId+'_wudao');
+function _abLoad(){
+  const key='wx_'+_getChatId()+'_ability_builder';
+  const raw=localStorage.getItem(key);
   if(!raw) return {ok:true,data:null};
   try{
     const decoded=JSON.parse(decodeURIComponent(escape(atob(raw))));
     if(!decoded.d||!decoded.h) return {ok:false,corrupt:true};
-    const check=_wdHash(decoded.d+'wx_wd_salt_2024');
+    const check=_abHash(decoded.d+'aetherland_ability_builder_v1');
     if(check!==decoded.h) return {ok:false,corrupt:true};
-    return {ok:true,data:JSON.parse(decoded.d)};
+    const data=JSON.parse(decoded.d);
+    return {ok:true,data};
   }catch(e){return {ok:false,corrupt:true};}
 }
-function _wdDefault(){ return {spent:0, slots:[null,null,null]}; }
-function _wdGetData(){
-  const r=_wdLoad();
-  if(r.ok) return {data:r.data||_wdDefault(),corrupt:false};
-  return {data:_wdDefault(),corrupt:true};
+function _abDefault(){ return {spent:0, slots:[null,null,null]}; }
+function _abGetData(){
+  const r=_abLoad();
+  if(r.ok) return {data:r.data||_abDefault(),corrupt:false};
+  return {data:_abDefault(),corrupt:true};
 }
-function _wdGetPoints(){
+function _abGetPoints(){
   const lv=_state&&_state.玩家&&_state.玩家.基础信息?_state.玩家.基础信息.等级||1:1;
-  const d=_wdGetData().data;
+  const d=_abGetData().data;
   return Math.max(0, lv - d.spent);
 }
-function _wdSpend(dd,n){
+function _abSpend(dd,n){
   dd.spent+=n;
-  _wdSave(dd);
+  _abSave(dd);
 }
-function _wdExtraJxSlots(){
+function _abExtraAbilitySlots(){
   try{
-    const d=_wdGetData().data;
+    const d=_abGetData().data;
     let extra=0;
-    for(let i=1;i<3;i++){ if(d.slots[i]==='绝学位') extra++; }
+    for(let i=1;i<3;i++){ if(d.slots[i]==='稀有能力位') extra++; }
     return extra;
   }catch(e){return 0;}
 }
-let _wdOverlay=null;
-function _wdPosOverlay(){
+let _abOverlay=null;
+function _abPosOverlay(){
   var f=window.frameElement;
   var top=0,h=window.innerHeight;
   if(f){
@@ -1852,116 +1845,116 @@ function _wdPosOverlay(){
     var visBottom=Math.min(f.clientHeight,pvh-rect.top);
     h=Math.max(300,visBottom-top);
   }
-  _wdOverlay.style.top=top+'px';
-  _wdOverlay.style.height=h+'px';
+  _abOverlay.style.top=top+'px';
+  _abOverlay.style.height=h+'px';
 }
-function openWdPanel(){
+function openAbilityBuilderPanel(){
   const lv=_state&&_state.玩家&&_state.玩家.基础信息?_state.玩家.基础信息.等级||1:1;
   if(lv<10){showToast('达到10级后解锁能力构筑');return;}
-  if(!_wdOverlay){
-    _wdOverlay=document.createElement('div');
-    _wdOverlay.className='wd-overlay';
-    _wdOverlay.innerHTML='<div class="wd-modal"><div class="wd-header"><div><div class="wd-title">能力构筑</div><div class="wd-points">构筑点：<b id="wd-pts">0</b></div></div><button class="wd-close">&times;</button></div><div class="wd-body" id="wd-body"></div><div class="wd-toast" id="wd-toast"></div><div class="wd-btn-row" id="wd-btns"></div></div>';
-    document.body.appendChild(_wdOverlay);
-    _wdOverlay.querySelector('.wd-close').addEventListener('click',closeWdPanel);
-    _wdOverlay.addEventListener('click',function(e){if(e.target===_wdOverlay)closeWdPanel();});
+  if(!_abOverlay){
+    _abOverlay=document.createElement('div');
+    _abOverlay.className='ab-overlay';
+    _abOverlay.innerHTML='<div class="ab-modal"><div class="ab-header"><div><div class="ab-title">能力构筑</div><div class="ab-points">构筑点：<b id="ab-pts">0</b></div></div><button class="ab-close">&times;</button></div><div class="ab-body" id="ab-body"></div><div class="ab-toast" id="ab-toast"></div><div class="ab-btn-row" id="ab-btns"></div></div>';
+    document.body.appendChild(_abOverlay);
+    _abOverlay.querySelector('.ab-close').addEventListener('click',closeAbilityBuilderPanel);
+    _abOverlay.addEventListener('click',function(e){if(e.target===_abOverlay)closeAbilityBuilderPanel();});
     if(window.parent&&window.parent!==window){
-      window.parent.addEventListener('scroll',function(){if(_wdOverlay.classList.contains('open'))_wdPosOverlay();},{passive:true});
-      window.parent.addEventListener('resize',function(){if(_wdOverlay.classList.contains('open'))_wdPosOverlay();},{passive:true});
+      window.parent.addEventListener('scroll',function(){if(_abOverlay.classList.contains('open'))_abPosOverlay();},{passive:true});
+      window.parent.addEventListener('resize',function(){if(_abOverlay.classList.contains('open'))_abPosOverlay();},{passive:true});
     }
   }
-  _wdPosOverlay();
-  _wdOverlay.classList.add('open');
-  _wdRenderMain();
+  _abPosOverlay();
+  _abOverlay.classList.add('open');
+  _abRenderMain();
 }
-function closeWdPanel(){if(_wdOverlay)_wdOverlay.classList.remove('open');}
-var _wdToastTimer=null;
-function _wdMsg(msg,dur){
+function closeAbilityBuilderPanel(){if(_abOverlay)_abOverlay.classList.remove('open');}
+var _abToastTimer=null;
+function _abMsg(msg,dur){
   dur=dur||2400;
-  var el=document.getElementById('wd-toast');
+  var el=document.getElementById('ab-toast');
   if(!el)return;
   el.textContent=msg;el.classList.add('show');
-  clearTimeout(_wdToastTimer);
-  _wdToastTimer=setTimeout(function(){el.classList.remove('show');},dur);
+  clearTimeout(_abToastTimer);
+  _abToastTimer=setTimeout(function(){el.classList.remove('show');},dur);
 }
-function _wdRenderMain(){
-  var pts=_wdGetPoints();
+function _abRenderMain(){
+  var pts=_abGetPoints();
   var lv=_state&&_state.玩家&&_state.玩家.基础信息?_state.玩家.基础信息.等级||1:1;
-  document.getElementById('wd-pts').textContent=pts;
-  var body=document.getElementById('wd-body');
-  var btns=document.getElementById('wd-btns');
+  document.getElementById('ab-pts').textContent=pts;
+  var body=document.getElementById('ab-body');
+  var btns=document.getElementById('ab-btns');
   btns.innerHTML='';
-  var d=_wdGetData();
+  var d=_abGetData();
   var html='';
-  html+='<div class="wd-slot-grid">';
+  html+='<div class="ab-slot-grid">';
   for(var i=0;i<3;i++){
-    var tier=WD_TIERS[i];
+    var tier=ABILITY_BUILDER_TIERS[i];
     var unlocked=lv>=tier.lv;
     var slot=d.data.slots[i];
     var icon='*',name='',sub='';
     if(!unlocked){icon='x';name=tier.lv+'级解锁';sub='';}
     else if(!slot){icon='+';name='选择方向';sub='点击进入';}
-    else if(slot==='绝学位'){icon='=';name='传说能力位+1';sub='已选择';}
+    else if(slot==='稀有能力位'){icon='=';name='扩展构筑槽+1';sub='已选择';}
     else if(slot.confirmed){icon='';name=slot.name;sub='已创建';}
     else{icon='';name=slot.name||'创建中';sub='未确认';}
-    html+='<div class="wd-slot'+(unlocked?'':' locked')+(slot?' active':'')+'" data-idx="'+i+'" '+(unlocked?'':'data-lock-text="'+tier.lv+'级解锁"')+'>';
-    html+='<div class="wd-slot-icon">'+icon+'</div>';
-    html+='<div class="wd-slot-name">'+name+'</div>';
-    html+='<div class="wd-slot-sub">'+sub+'</div></div>';
+    html+='<div class="ab-slot'+(unlocked?'':' locked')+(slot?' active':'')+'" data-idx="'+i+'" '+(unlocked?'':'data-lock-text="'+tier.lv+'级解锁"')+'>';
+    html+='<div class="ab-slot-icon">'+icon+'</div>';
+    html+='<div class="ab-slot-name">'+name+'</div>';
+    html+='<div class="ab-slot-sub">'+sub+'</div></div>';
   }
   html+='</div>';
   body.innerHTML=html;
-  body.querySelectorAll('.wd-slot:not(.locked)').forEach(function(el){
+  body.querySelectorAll('.ab-slot:not(.locked)').forEach(function(el){
     el.addEventListener('click',function(){
       var idx=+el.dataset.idx;
-      var dd=_wdGetData().data;
+      var dd=_abGetData().data;
       var slot=dd.slots[idx];
       if(!slot){
         if(idx===0){
-          dd.slots[idx]=_wdGenKungfu(idx);
-          _wdSave(dd);
-          _wdRenderDetail(idx);
+          dd.slots[idx]=_abGenAbility(idx);
+          _abSave(dd);
+          _abRenderDetail(idx);
         }else{
-          _wdRenderChoice(idx);
+          _abRenderChoice(idx);
         }
-      }else if(slot==='绝学位'){
-        _wdRenderChoice(idx);
+      }else if(slot==='稀有能力位'){
+        _abRenderChoice(idx);
       }else{
-        _wdRenderDetail(idx);
+        _abRenderDetail(idx);
       }
     });
   });
 }
-function _wdRandFloat(min,max){return min+Math.random()*(max-min);}
-function _wdRandInt(min,max){return Math.floor(min+Math.random()*(max+1-min));}
-function _wdGenFloatRange(){
+function _abRandFloat(min,max){return min+Math.random()*(max-min);}
+function _abRandInt(min,max){return Math.floor(min+Math.random()*(max+1-min));}
+function _abGenFloatRange(){
   var r=Math.random(), minV, maxV;
-  if(r<0.02){ minV=_wdRandFloat(0.85,0.98); maxV=_wdRandFloat(2.0,2.3); }
+  if(r<0.02){ minV=_abRandFloat(0.85,0.98); maxV=_abRandFloat(2.0,2.3); }
   else{
     var risk=Math.random();
-    minV=0.98-(0.58*risk)+_wdRandFloat(-0.03,0.03);
-    maxV=1.0+(1.3*risk)+_wdRandFloat(-0.05,0.05);
+    minV=0.98-(0.58*risk)+_abRandFloat(-0.03,0.03);
+    maxV=1.0+(1.3*risk)+_abRandFloat(-0.05,0.05);
     minV=Math.max(0.4,Math.min(0.98,minV));
     maxV=Math.max(1.0,Math.min(2.3,maxV));
   }
   return [+minV.toFixed(2),+maxV.toFixed(2)];
 }
-function _wdGenStatus(){
-  var name=WD_STATUSES[Math.floor(Math.random()*WD_STATUSES.length)];
-  var cfg=WD_STATUS_CFG[name];
+function _abGenStatus(){
+  var name=ABILITY_BUILDER_STATUSES[Math.floor(Math.random()*ABILITY_BUILDER_STATUSES.length)];
+  var cfg=ABILITY_BUILDER_STATUS_CFG[name];
   var prob=cfg.prob;
   var val=cfg.val;
-  if(Array.isArray(val)) val=+_wdRandFloat(val[0],val[1]).toFixed(3);
+  if(Array.isArray(val)) val=+_abRandFloat(val[0],val[1]).toFixed(3);
   return {n:name,prob:prob,val:val,turns:cfg.turns||1,_probUp:0,_turnUp:0,_valUp:0};
 }
-function _wdGenKungfu(tierIdx){
-  var tier=WD_TIERS[tierIdx];
-  var base=Math.round(tier.baseOff*_wdRandFloat(0.95,1.05));
-  var floatRange=_wdGenFloatRange();
-  var attr=WD_ATTRS[Math.floor(Math.random()*WD_ATTRS.length)];
-  var mp=_wdRandInt(tier.mpRange[0],tier.mpRange[1]);
-  var hit=+_wdRandFloat(0.7,0.98).toFixed(2);
-  var cat=WD_CATS[Math.floor(Math.random()*WD_CATS.length)];
+function _abGenAbility(tierIdx){
+  var tier=ABILITY_BUILDER_TIERS[tierIdx];
+  var base=Math.round(tier.baseOff*_abRandFloat(0.95,1.05));
+  var floatRange=_abGenFloatRange();
+  var attr=ABILITY_BUILDER_ATTRS[Math.floor(Math.random()*ABILITY_BUILDER_ATTRS.length)];
+  var mp=_abRandInt(tier.mpRange[0],tier.mpRange[1]);
+  var hit=+_abRandFloat(0.7,0.98).toFixed(2);
+  var cat=ABILITY_BUILDER_CATS[Math.floor(Math.random()*ABILITY_BUILDER_CATS.length)];
   return {
     confirmed:false, tierIdx:tierIdx, name:'',
     desc:'',
@@ -1972,106 +1965,78 @@ function _wdGenKungfu(tierIdx){
     upgrades:{hit:0}
   };
 }
-function _wdRenderChoice(idx){
-  var body=document.getElementById('wd-body');
-  var btns=document.getElementById('wd-btns');
+function _abRenderChoice(idx){
+  var body=document.getElementById('ab-body');
+  var btns=document.getElementById('ab-btns');
   btns.innerHTML='';
-  var dd=_wdGetData().data;
+  var dd=_abGetData().data;
   var current=dd.slots[idx];
   var html='<div style="text-align:center;padding:20px 0;color:var(--text-main);font-size:14px;letter-spacing:1px">选择此槽位的用途</div>';
   html+='<div style="display:flex;flex-direction:column;gap:10px;padding:0 20px">';
-  html+='<button class="wd-btn" id="wd-ch-create">自创能力</button>';
-  html+='<button class="wd-btn" id="wd-ch-jx">增加传说能力位（当前上限'+(3+_wdExtraJxSlots())+'）</button>';
-  html+='<button class="wd-btn" id="wd-ch-back">返回</button>';
+  html+='<button class="ab-btn" id="ab-ch-create">自创能力</button>';
+  html+='<button class="ab-btn" id="ab-ch-extra">增加扩展能力位（当前槽位上限'+(3+_abExtraAbilitySlots())+'）</button>';
+  html+='<button class="ab-btn" id="ab-ch-back">返回</button>';
   html+='</div>';
   body.innerHTML=html;
-  document.getElementById('wd-ch-back').addEventListener('click',function(){_wdRenderMain();});
-  document.getElementById('wd-ch-jx').addEventListener('click',function(){
-    dd.slots[idx]='绝学位';
-    _wdSave(dd);
-    _wdMsg('已选择：增加传说能力位');
-    _wdRenderMain();
+  document.getElementById('ab-ch-back').addEventListener('click',function(){_abRenderMain();});
+  document.getElementById('ab-ch-extra').addEventListener('click',function(){
+    dd.slots[idx]='稀有能力位';
+    _abSave(dd);
+    _abMsg('已选择：增加扩展能力位');
+    _abRenderMain();
   });
-  document.getElementById('wd-ch-create').addEventListener('click',function(){
-    if(current==='绝学位'){
-      var newLimit=3+_wdExtraJxSlots()-1;
-      var learned=(_state&&_state.玩家)?_state.玩家.领悟功法||[]:[];
-      var lib=window.parent&&window.parent.WX_GET_ALL_KUNGFU?window.parent.WX_GET_ALL_KUNGFU():{};
-      var jxList=[];
-      for(var j=0;j<learned.length;j++){
-        var kf=lib[learned[j]];
-        if(kf&&kf.类别==='绝学') jxList.push(learned[j]);
-      }
-      if(jxList.length>newLimit){
-        var toForget=jxList.length-newLimit;
-        var acts=[];
-        for(var k=0;k<jxList.length;k++){
-          (function(nm){
-            acts.push({label:'遗忘 '+nm,cls:'danger',cb:function(){
-              callParent('WX_FORGET_KUNGFU',{kungfuName:nm,charKey:'player'}).then(function(){
-                loadState().then(function(){
-                  dd.slots[idx]=_wdGenKungfu(idx);_wdSave(dd);_wdRenderDetail(idx);
-                });
-              });
-            }});
-          })(jxList[k]);
-        }
-        acts.push({label:'取消',cls:'',cb:function(){}});
-        showModal({title:'需要遗忘绝学',text:'切换后绝学上限变为'+newLimit+'，需遗忘'+toForget+'门绝学',actions:acts});
-        return;
-      }
-    }
-    dd.slots[idx]=_wdGenKungfu(idx);
-    _wdSave(dd);
-    _wdRenderDetail(idx);
+  document.getElementById('ab-ch-create').addEventListener('click',function(){
+    dd.slots[idx]=_abGenAbility(idx);
+    _abSave(dd);
+    _abRenderDetail(idx);
   });
 }
-function _wdRenderDetail(idx){
-  var nameEl=document.getElementById('wd-name');
-  var descEl=document.getElementById('wd-desc');
+function _abRenderDetail(idx){
+  var nameEl=document.getElementById('ab-name');
+  var descEl=document.getElementById('ab-desc');
   if(nameEl||descEl){
-    var _dd=_wdGetData().data;var _sl=_dd.slots[idx];
-    if(_sl&&_sl!=='绝学位'){
+    var _dd=_abGetData().data;var _sl=_dd.slots[idx];
+    if(_sl&&_sl!=='稀有能力位'){
       if(nameEl) _sl.name=nameEl.value.slice(0,12);
       if(descEl) _sl.desc=descEl.value;
-      _dd.slots[idx]=_sl;_wdSave(_dd);
+      _dd.slots[idx]=_sl;_abSave(_dd);
     }
   }
-  var body=document.getElementById('wd-body');
-  var btns=document.getElementById('wd-btns');
-  var dd=_wdGetData().data;
+  var body=document.getElementById('ab-body');
+  var btns=document.getElementById('ab-btns');
+  var dd=_abGetData().data;
   var slot=dd.slots[idx];
-  if(!slot||slot==='绝学位'){slot=_wdGenKungfu(idx);dd.slots[idx]=slot;_wdSave(dd);}
-  var tier=WD_TIERS[idx];
-  var pts=_wdGetPoints();
+  if(!slot||slot==='稀有能力位'){slot=_abGenAbility(idx);dd.slots[idx]=slot;_abSave(dd);}
+  var tier=ABILITY_BUILDER_TIERS[idx];
+  var pts=_abGetPoints();
   var hitFinal=Math.min(0.98,slot.hit+(slot.upgrades.hit*0.1));
   var rangeLbls=['敌方单体','敌方相邻','敌方群体'];
   var rangeCosts=[0,3,5];
   var curRi=rangeLbls.indexOf(slot.range);if(curRi<0)curRi=0;
   var html='';
   if(slot.confirmed){
-    html+='<div style="margin-bottom:12px"><label style="font-size:11px;color:var(--text-dim);margin-bottom:4px;display:block">能力命名：</label><div style="padding:8px 12px;font-size:14px;color:var(--text-main)">'+_wdEsc(slot.name)+'</div></div>';
+    html+='<div style="margin-bottom:12px"><label style="font-size:11px;color:var(--text-dim);margin-bottom:4px;display:block">能力命名：</label><div style="padding:8px 12px;font-size:14px;color:var(--text-main)">'+_abEsc(slot.name)+'</div></div>';
   }else{
-    html+='<div style="margin-bottom:12px"><label style="font-size:11px;color:var(--text-dim);margin-bottom:4px;display:block">能力命名：</label><input id="wd-name" value="'+_wdEsc(slot.name)+'" placeholder="请输入能力名称" maxlength="12" style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--gold-line);background:var(--glass);color:var(--text-main);font-size:14px;outline:none"></div>';
+    html+='<div style="margin-bottom:12px"><label style="font-size:11px;color:var(--text-dim);margin-bottom:4px;display:block">能力命名：</label><input id="ab-name" value="'+_abEsc(slot.name)+'" placeholder="请输入能力名称" maxlength="12" style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--gold-line);background:var(--glass);color:var(--text-main);font-size:14px;outline:none"></div>';
   }
   // 类别选择
   html+='<div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">';
   if(slot.confirmed){
-    html+='<button class="wd-cat-btn active" disabled>'+slot.category+'</button>';
+    html+='<button class="ab-cat-btn active" disabled>'+slot.category+'</button>';
   }else{
-    for(var ci=0;ci<WD_CATS.length;ci++){
-      var ac=WD_CATS[ci]===slot.category?' active':'';
-      html+='<button class="wd-cat-btn'+ac+'" data-cat="'+WD_CATS[ci]+'">'+WD_CATS[ci]+'</button>';
+    for(var ci=0;ci<ABILITY_BUILDER_CATS.length;ci++){
+      var ac=ABILITY_BUILDER_CATS[ci]===slot.category?' active':'';
+      html+='<button class="ab-cat-btn'+ac+'" data-cat="'+ABILITY_BUILDER_CATS[ci]+'">'+ABILITY_BUILDER_CATS[ci]+'</button>';
     }
   }
   html+='</div>';
   // 参数表
   html+='<table style="width:100%;font-size:12px;color:var(--text-main);border-collapse:collapse">';
-  html+=_wdRow('基础效果',slot.base,'base',slot,pts);
-  html+=_wdRow('效果强度浮动','['+Math.round(slot.floatRange[0]*100)+'%, '+Math.round(slot.floatRange[1]*100)+'%]','float',slot,pts);
-  html+=_wdRow('属性附加',slot.attr,'attr',slot,pts);
-  html+=_wdRow('魔力消耗',slot.mp,'mp',slot,pts);
-  html+=_wdRow('命中率',Math.round(hitFinal*100)+'%','hit',slot,pts);
+  html+=_abRow('基础效果',slot.base,'base',slot,pts);
+  html+=_abRow('效果强度浮动','['+Math.round(slot.floatRange[0]*100)+'%, '+Math.round(slot.floatRange[1]*100)+'%]','float',slot,pts);
+  html+=_abRow('属性附加',slot.attr,'attr',slot,pts);
+  html+=_abRow('魔力消耗',slot.mp,'mp',slot,pts);
+  html+=_abRow('命中率',Math.round(hitFinal*100)+'%','hit',slot,pts);
   html+='<tr><td style="padding:6px 0;color:var(--text-dim)">冷却</td><td>'+tier.cd+'回合</td><td></td></tr>';
   // 作用范围
   html+='<tr><td style="padding:6px 0;color:var(--text-dim)">作用范围</td><td>';
@@ -2079,7 +2044,7 @@ function _wdRenderDetail(idx){
     var riActive=ri===curRi;
     var riCan=!slot.confirmed||(ri<=curRi)||(ri===curRi+1&&pts>=rangeCosts[ri]);
     var riStyle=riActive?'border-color:var(--gold);color:var(--gold-l);background:var(--gold-glow)':(!riCan?'opacity:.4;cursor:not-allowed':'');
-    html+='<button class="wd-rng-btn" data-ri="'+ri+'" style="padding:3px 8px;border-radius:5px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;margin-right:4px;'+riStyle+'">'+rangeLbls[ri].replace('敌方','')+(rangeCosts[ri]&&!riActive?'('+rangeCosts[ri]+'点)':'')+'</button>';
+    html+='<button class="ab-rng-btn" data-ri="'+ri+'" style="padding:3px 8px;border-radius:5px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;margin-right:4px;'+riStyle+'">'+rangeLbls[ri].replace('敌方','')+(rangeCosts[ri]&&!riActive?'('+rangeCosts[ri]+'点)':'')+'</button>';
   }
   html+='</td><td></td></tr>';
   // 附加状态
@@ -2087,11 +2052,11 @@ function _wdRenderDetail(idx){
   if(slot.confirmed){
     html+='<span style="font-size:10px;color:var(--text-dim)">'+(slot.statusOn?'开启':'关闭')+'</span>';
   }else{
-    html+='<button id="wd-st-toggle" style="padding:3px 10px;border-radius:5px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer">'+(slot.statusOn?'开启':'关闭')+'</button>';
+    html+='<button id="ab-st-toggle" style="padding:3px 10px;border-radius:5px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer">'+(slot.statusOn?'开启':'关闭')+'</button>';
   }
   if(slot.statusOn&&slot.status){
     var st=slot.status;
-    var stCfg=WD_STATUS_CFG[st.n];
+    var stCfg=ABILITY_BUILDER_STATUS_CFG[st.n];
     var curProb=Math.min(stCfg.maxProb,st.prob+(st._probUp*(stCfg.probStep||0.02)));
     html+=' <span style="color:var(--gold-l)">'+st.n+'</span>';
     if(!slot.confirmed){
@@ -2103,7 +2068,7 @@ function _wdRenderDetail(idx){
   if(slot.confirmed){
     html+='</td><td></td></tr>';
   }else{
-    html+='</td><td>'+(slot.locks.status?'<button class="wd-lock-tag locked" data-key="status">[已锁]</button>':'<button class="wd-lock-tag" data-key="status">[锁定1点]</button>')+'</td></tr>';
+    html+='</td><td>'+(slot.locks.status?'<button class="ab-lock-tag locked" data-key="status">[已锁]</button>':'<button class="ab-lock-tag" data-key="status">[锁定1点]</button>')+'</td></tr>';
   }
   html+='</table>';
   // 确认后的成长面板
@@ -2111,224 +2076,224 @@ function _wdRenderDetail(idx){
     var growHit=Math.min(0.98,slot.hit+(slot.upgrades.hit*0.1));
     html+='<div style="margin-top:10px;padding:10px;border-radius:8px;border:1px solid var(--gold-line);background:var(--glass)">';
     html+='<div style="font-size:11px;color:var(--gold-l);margin-bottom:10px;letter-spacing:1px">成长</div>';
-    html+='<div class="wd-grow-grid" style="display:grid;grid-template-columns:auto 60px 28px auto;gap:6px 8px;align-items:center;font-size:12px">';
+    html+='<div class="ab-grow-grid" style="display:grid;grid-template-columns:auto 60px 28px auto;gap:6px 8px;align-items:center;font-size:12px">';
     // 技能命中率
     html+='<span style="color:var(--text-dim)">技能命中率</span>';
-    html+='<span id="wd-g-hit" style="color:var(--text-main)">'+Math.round(growHit*100)+'%</span>';
+    html+='<span id="ab-g-hit" style="color:var(--text-main)">'+Math.round(growHit*100)+'%</span>';
     if(growHit>=0.98){html+='<span></span><span style="font-size:10px;color:var(--vermilion-l)">已满</span>';}
-    else{html+='<button id="wd-hit-down" style="padding:2px 6px;border-radius:4px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;text-align:center">-</button><button id="wd-hit-up" style="padding:2px 8px;border-radius:4px;border:1px solid var(--gold-line);background:var(--glass);color:var(--gold-l);font-size:10px;cursor:pointer">+10% (1点)</button>';}
+    else{html+='<button id="ab-hit-down" style="padding:2px 6px;border-radius:4px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;text-align:center">-</button><button id="ab-hit-up" style="padding:2px 8px;border-radius:4px;border:1px solid var(--gold-line);background:var(--glass);color:var(--gold-l);font-size:10px;cursor:pointer">+10% (1点)</button>';}
     if(slot.statusOn&&slot.status){
       var st2=slot.status;
-      var stCfg2=WD_STATUS_CFG[st2.n];
+      var stCfg2=ABILITY_BUILDER_STATUS_CFG[st2.n];
       var pUp=st2._probUp||0, tUp=st2._turnUp||0, vUp=st2._valUp||0;
       var growProb=Math.min(stCfg2.maxProb,st2.prob+pUp*(stCfg2.probStep||0.02));
       // 状态附加概率
       html+='<span style="color:var(--text-dim)">状态附加概率</span>';
-      html+='<span id="wd-g-prob" style="color:var(--text-main)">'+Math.round(growProb*100)+'%</span>';
+      html+='<span id="ab-g-prob" style="color:var(--text-main)">'+Math.round(growProb*100)+'%</span>';
       if(growProb>=stCfg2.maxProb){html+='<span></span><span style="font-size:10px;color:var(--vermilion-l)">已满</span>';}
-      else{html+='<button id="wd-prob-down" style="padding:2px 6px;border-radius:4px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;text-align:center">-</button><button id="wd-prob-up" style="padding:2px 8px;border-radius:4px;border:1px solid var(--gold-line);background:var(--glass);color:var(--gold-l);font-size:10px;cursor:pointer">+'+Math.round((stCfg2.probStep||0.02)*100)+'% (1点)</button>';}
+      else{html+='<button id="ab-prob-down" style="padding:2px 6px;border-radius:4px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;text-align:center">-</button><button id="ab-prob-up" style="padding:2px 8px;border-radius:4px;border:1px solid var(--gold-line);background:var(--glass);color:var(--gold-l);font-size:10px;cursor:pointer">+'+Math.round((stCfg2.probStep||0.02)*100)+'% (1点)</button>';}
       // 状态持续回合
       if(stCfg2.maxTurns){
         var growTurns=st2.turns+tUp;
         html+='<span style="color:var(--text-dim)">状态持续回合</span>';
-        html+='<span id="wd-g-turn" style="color:var(--text-main)">'+growTurns+'</span>';
+        html+='<span id="ab-g-turn" style="color:var(--text-main)">'+growTurns+'</span>';
         if(growTurns>=stCfg2.maxTurns){html+='<span></span><span style="font-size:10px;color:var(--vermilion-l)">已满</span>';}
-        else{html+='<button id="wd-turn-down" style="padding:2px 6px;border-radius:4px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;text-align:center">-</button><button id="wd-turn-up" style="padding:2px 8px;border-radius:4px;border:1px solid var(--gold-line);background:var(--glass);color:var(--gold-l);font-size:10px;cursor:pointer">+1 ('+(stCfg2.turnCost||2)+'点)</button>';}
+        else{html+='<button id="ab-turn-down" style="padding:2px 6px;border-radius:4px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;text-align:center">-</button><button id="ab-turn-up" style="padding:2px 8px;border-radius:4px;border:1px solid var(--gold-line);background:var(--glass);color:var(--gold-l);font-size:10px;cursor:pointer">+1 ('+(stCfg2.turnCost||2)+'点)</button>';}
       }
       // 状态效果数值
       if(stCfg2.valGrow){
         var growVal=Math.min(stCfg2.maxVal,st2.val+vUp*(stCfg2.valStep||0.02));
         html+='<span style="color:var(--text-dim)">状态效果数值</span>';
-        html+='<span id="wd-g-val" style="color:var(--text-main)">'+Math.round(growVal*100)+'%</span>';
+        html+='<span id="ab-g-val" style="color:var(--text-main)">'+Math.round(growVal*100)+'%</span>';
         if(growVal>=stCfg2.maxVal){html+='<span></span><span style="font-size:10px;color:var(--vermilion-l)">已满</span>';}
-        else{html+='<button id="wd-val-down" style="padding:2px 6px;border-radius:4px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;text-align:center">-</button><button id="wd-val-up" style="padding:2px 8px;border-radius:4px;border:1px solid var(--gold-line);background:var(--glass);color:var(--gold-l);font-size:10px;cursor:pointer">+'+Math.round((stCfg2.valStep||0.02)*100)+'% (1点)</button>';}
+        else{html+='<button id="ab-val-down" style="padding:2px 6px;border-radius:4px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text-dim);font-size:10px;cursor:pointer;text-align:center">-</button><button id="ab-val-up" style="padding:2px 8px;border-radius:4px;border:1px solid var(--gold-line);background:var(--glass);color:var(--gold-l);font-size:10px;cursor:pointer">+'+Math.round((stCfg2.valStep||0.02)*100)+'% (1点)</button>';}
       }
     }
     html+='</div>';
-    html+='<div style="font-size:10px;color:var(--text-dim);margin-top:8px" id="wd-grow-cost">预计花费：0 构筑点</div>';
+    html+='<div style="font-size:10px;color:var(--text-dim);margin-top:8px" id="ab-grow-cost">预计花费：0 构筑点</div>';
     html+='</div>';
   }
   // 描述
   if(slot.confirmed){
-    html+='<div style="margin-top:10px"><label style="font-size:11px;color:var(--text-dim);margin-bottom:4px;display:block">能力描述：</label><div style="padding:6px 10px;font-size:11px;color:var(--text-dim)">'+_wdEsc(slot.desc||'无')+'</div></div>';
+    html+='<div style="margin-top:10px"><label style="font-size:11px;color:var(--text-dim);margin-bottom:4px;display:block">能力描述：</label><div style="padding:6px 10px;font-size:11px;color:var(--text-dim)">'+_abEsc(slot.desc||'无')+'</div></div>';
   }else{
-    html+='<div style="margin-top:10px"><label style="font-size:11px;color:var(--text-dim);margin-bottom:4px;display:block">能力描述：</label><textarea id="wd-desc" placeholder="请输入能力描述" style="width:100%;padding:6px 10px;border-radius:6px;border:1px solid var(--gold-line);background:var(--glass);color:var(--text-main);font-size:11px;resize:none;height:40px;outline:none">'+_wdEsc(slot.desc)+'</textarea></div>';
+    html+='<div style="margin-top:10px"><label style="font-size:11px;color:var(--text-dim);margin-bottom:4px;display:block">能力描述：</label><textarea id="ab-desc" placeholder="请输入能力描述" style="width:100%;padding:6px 10px;border-radius:6px;border:1px solid var(--gold-line);background:var(--glass);color:var(--text-main);font-size:11px;resize:none;height:40px;outline:none">'+_abEsc(slot.desc)+'</textarea></div>';
   }
   body.innerHTML=html;
-  document.getElementById('wd-pts').textContent=pts;
+  document.getElementById('ab-pts').textContent=pts;
   // 按钮区
   if(!slot.confirmed){
-    btns.innerHTML='<button class="wd-btn" id="wd-rand">随机</button><button class="wd-btn primary" id="wd-confirm">确认创建</button><button class="wd-btn danger" id="wd-reset">重置</button>'+(idx>0?'<button class="wd-btn" id="wd-to-jx">切换为绝学位</button>':'')+'<button class="wd-btn" id="wd-back">返回</button>';
+    btns.innerHTML='<button class="ab-btn" id="ab-rand">随机</button><button class="ab-btn primary" id="ab-confirm">确认创建</button><button class="ab-btn danger" id="ab-reset">重置</button>'+(idx>0?'<button class="ab-btn" id="ab-to-extra">切换为扩展能力位</button>':'')+'<button class="ab-btn" id="ab-back">返回</button>';
   }else{
-    btns.innerHTML='<button class="wd-btn primary" id="wd-grow-confirm">确认成长</button><button class="wd-btn danger" id="wd-reset">删除此自创</button>'+(idx>0?'<button class="wd-btn" id="wd-to-jx">切换为绝学位</button>':'')+'<button class="wd-btn" id="wd-back">返回</button>';
+    btns.innerHTML='<button class="ab-btn primary" id="ab-grow-confirm">确认成长</button><button class="ab-btn danger" id="ab-reset">删除此自创</button>'+(idx>0?'<button class="ab-btn" id="ab-to-extra">切换为扩展能力位</button>':'')+'<button class="ab-btn" id="ab-back">返回</button>';
   }
   // 事件绑定
-  document.getElementById('wd-back').addEventListener('click',function(){
-    _wdSaveSlot(dd,idx); _wdRenderMain();
+  document.getElementById('ab-back').addEventListener('click',function(){
+    _abSaveSlot(dd,idx); _abRenderMain();
   });
   // 类别按钮
-  body.querySelectorAll('.wd-cat-btn').forEach(function(el){
+  body.querySelectorAll('.ab-cat-btn').forEach(function(el){
     el.addEventListener('click',function(){
       if(slot.locks.cat)return;
       slot.category=el.dataset.cat;
-      dd.slots[idx]=slot;_wdSave(dd);_wdRenderDetail(idx);
+      dd.slots[idx]=slot;_abSave(dd);_abRenderDetail(idx);
     });
   });
   // 锁定按钮（点击锁定/解锁）
-  body.querySelectorAll('.wd-lock-tag').forEach(function(el){
+  body.querySelectorAll('.ab-lock-tag').forEach(function(el){
     el.addEventListener('click',function(){
       var key=el.dataset.key;
       if(slot.locks[key]){
         slot.locks[key]=false;
         dd.spent=Math.max(0,dd.spent-1);
         // 解锁时触发一次随机（防止白嫖）
-        var newKf=_wdGenKungfu(idx);
-        newKf.confirmed=slot.confirmed; newKf.upgrades=slot.upgrades;
+        var newAbility=_abGenAbility(idx);
+        newAbility.confirmed=slot.confirmed; newAbility.upgrades=slot.upgrades;
         if(slot.locks.status){
-          newKf.statusOn=slot.statusOn;newKf.status=slot.status;
-          if(slot.statusOn&&!slot.locks.base) newKf.base=Math.round(tier.baseOn*_wdRandFloat(0.95,1.05));
-        }else if(slot.statusOn){newKf.statusOn=true;newKf.status=_wdGenStatus();newKf.base=Math.round(tier.baseOn*_wdRandFloat(0.95,1.05));}
-        if(slot.locks.base) newKf.base=slot.base;
-        if(slot.locks.float) newKf.floatRange=slot.floatRange;
-        if(slot.locks.attr) newKf.attr=slot.attr;
-        if(slot.locks.mp) newKf.mp=slot.mp;
-        if(slot.locks.hit) newKf.hit=slot.hit;
-        newKf.category=slot.category;
-        newKf.locks=JSON.parse(JSON.stringify(slot.locks));
-        newKf.name=slot.name; newKf.desc=slot.desc; newKf.range=slot.range;
-        slot=newKf; dd.slots[idx]=slot;_wdSave(dd);_wdRenderDetail(idx);
+          newAbility.statusOn=slot.statusOn;newAbility.status=slot.status;
+          if(slot.statusOn&&!slot.locks.base) newAbility.base=Math.round(tier.baseOn*_abRandFloat(0.95,1.05));
+        }else if(slot.statusOn){newAbility.statusOn=true;newAbility.status=_abGenStatus();newAbility.base=Math.round(tier.baseOn*_abRandFloat(0.95,1.05));}
+        if(slot.locks.base) newAbility.base=slot.base;
+        if(slot.locks.float) newAbility.floatRange=slot.floatRange;
+        if(slot.locks.attr) newAbility.attr=slot.attr;
+        if(slot.locks.mp) newAbility.mp=slot.mp;
+        if(slot.locks.hit) newAbility.hit=slot.hit;
+        newAbility.category=slot.category;
+        newAbility.locks=JSON.parse(JSON.stringify(slot.locks));
+        newAbility.name=slot.name; newAbility.desc=slot.desc; newAbility.range=slot.range;
+        slot=newAbility; dd.slots[idx]=slot;_abSave(dd);_abRenderDetail(idx);
       }else{
-        if(pts<1){_wdMsg('构筑点不足');return;}
+        if(pts<1){_abMsg('构筑点不足');return;}
         slot.locks[key]=true;dd.spent++;
-        dd.slots[idx]=slot;_wdSave(dd);_wdRenderDetail(idx);
+        dd.slots[idx]=slot;_abSave(dd);_abRenderDetail(idx);
       }
     });
   });
   // 作用范围
-  body.querySelectorAll('.wd-rng-btn').forEach(function(el){
+  body.querySelectorAll('.ab-rng-btn').forEach(function(el){
     el.addEventListener('click',function(){
       var ri=+el.dataset.ri;
       if(ri===curRi)return;
       var oldCost=rangeCosts[curRi];
       var newCost=rangeCosts[ri];
       var diff=newCost-oldCost;
-      if(diff>0&&pts<diff){_wdMsg('构筑点不足');return;}
+      if(diff>0&&pts<diff){_abMsg('构筑点不足');return;}
       dd.spent+=diff;
       slot.range=rangeLbls[ri];
-      dd.slots[idx]=slot;_wdSave(dd);_wdRenderDetail(idx);
+      dd.slots[idx]=slot;_abSave(dd);_abRenderDetail(idx);
     });
   });
   // 状态开关
-  var stBtn=document.getElementById('wd-st-toggle');
+  var stBtn=document.getElementById('ab-st-toggle');
   if(stBtn) stBtn.addEventListener('click',function(){
     if(slot.locks.status)return;
-    if(!slot.statusOn&&slot.locks.base){_wdMsg('需要解锁基础效果值');return;}
+    if(!slot.statusOn&&slot.locks.base){_abMsg('需要解锁基础效果值');return;}
     slot.statusOn=!slot.statusOn;
-    if(slot.statusOn&&!slot.status) slot.status=_wdGenStatus();
+    if(slot.statusOn&&!slot.status) slot.status=_abGenStatus();
     if(!slot.locks.base){
-      slot.base=Math.round((slot.statusOn?tier.baseOn:tier.baseOff)*_wdRandFloat(0.95,1.05));
+      slot.base=Math.round((slot.statusOn?tier.baseOn:tier.baseOff)*_abRandFloat(0.95,1.05));
     }
-    dd.slots[idx]=slot;_wdSave(dd);_wdRenderDetail(idx);
+    dd.slots[idx]=slot;_abSave(dd);_abRenderDetail(idx);
   });
   // 成长预览（确认后）
   var _growCost=0;
   var _gProbUp=0,_gTurnUp=0,_gValUp=0,_gHitUp=0;
   function _updateGrowCost(){
-    var el=document.getElementById('wd-grow-cost');
+    var el=document.getElementById('ab-grow-cost');
     if(el) el.textContent='预计花费：'+_growCost+' 构筑点';
-    document.getElementById('wd-pts').textContent=(pts-_growCost);
+    document.getElementById('ab-pts').textContent=(pts-_growCost);
   }
-  var hitBtn=document.getElementById('wd-hit-up');
+  var hitBtn=document.getElementById('ab-hit-up');
   if(hitBtn) hitBtn.addEventListener('click',function(){
     var curHit=Math.min(0.98,slot.hit+((slot.upgrades.hit+_gHitUp)*0.1));
     if(curHit>=0.98)return;
-    if((pts-_growCost)<1){_wdMsg('构筑点不足');return;}
+    if((pts-_growCost)<1){_abMsg('构筑点不足');return;}
     _gHitUp++;_growCost+=1;
     var newHit=Math.min(0.98,slot.hit+((slot.upgrades.hit+_gHitUp)*0.1));
-    var el=document.getElementById('wd-g-hit');if(el)el.textContent=Math.round(newHit*100)+'%';
+    var el=document.getElementById('ab-g-hit');if(el)el.textContent=Math.round(newHit*100)+'%';
     if(newHit>=0.98)hitBtn.disabled=true;
     _updateGrowCost();
   });
-  var probBtn=document.getElementById('wd-prob-up');
+  var probBtn=document.getElementById('ab-prob-up');
   if(probBtn&&slot.status) probBtn.addEventListener('click',function(){
-    var stCfg3=WD_STATUS_CFG[slot.status.n];
+    var stCfg3=ABILITY_BUILDER_STATUS_CFG[slot.status.n];
     var cur=Math.min(stCfg3.maxProb,slot.status.prob+((slot.status._probUp+_gProbUp)*(stCfg3.probStep||0.02)));
     if(cur>=stCfg3.maxProb)return;
-    if((pts-_growCost)<1){_wdMsg('构筑点不足');return;}
+    if((pts-_growCost)<1){_abMsg('构筑点不足');return;}
     _gProbUp++;_growCost+=1;
     var nv=Math.min(stCfg3.maxProb,slot.status.prob+((slot.status._probUp+_gProbUp)*(stCfg3.probStep||0.02)));
-    var el=document.getElementById('wd-g-prob');if(el)el.textContent=Math.round(nv*100)+'%';
+    var el=document.getElementById('ab-g-prob');if(el)el.textContent=Math.round(nv*100)+'%';
     if(nv>=stCfg3.maxProb)probBtn.disabled=true;
     _updateGrowCost();
   });
-  var turnBtn=document.getElementById('wd-turn-up');
+  var turnBtn=document.getElementById('ab-turn-up');
   if(turnBtn&&slot.status) turnBtn.addEventListener('click',function(){
-    var stCfg3=WD_STATUS_CFG[slot.status.n];
+    var stCfg3=ABILITY_BUILDER_STATUS_CFG[slot.status.n];
     var cur=slot.status.turns+((slot.status._turnUp||0)+_gTurnUp);
     if(cur>=stCfg3.maxTurns)return;
-    if((pts-_growCost)<(stCfg3.turnCost||2)){_wdMsg('构筑点不足');return;}
+    if((pts-_growCost)<(stCfg3.turnCost||2)){_abMsg('构筑点不足');return;}
     _gTurnUp++;_growCost+=(stCfg3.turnCost||2);
     var nv=slot.status.turns+((slot.status._turnUp||0)+_gTurnUp);
-    var el=document.getElementById('wd-g-turn');if(el)el.textContent=nv;
+    var el=document.getElementById('ab-g-turn');if(el)el.textContent=nv;
     if(nv>=stCfg3.maxTurns)turnBtn.disabled=true;
     _updateGrowCost();
   });
-  var valBtn=document.getElementById('wd-val-up');
+  var valBtn=document.getElementById('ab-val-up');
   if(valBtn&&slot.status) valBtn.addEventListener('click',function(){
-    var stCfg3=WD_STATUS_CFG[slot.status.n];
+    var stCfg3=ABILITY_BUILDER_STATUS_CFG[slot.status.n];
     var cur=Math.min(stCfg3.maxVal,slot.status.val+((slot.status._valUp+_gValUp)*(stCfg3.valStep||0.02)));
     if(cur>=stCfg3.maxVal)return;
-    if((pts-_growCost)<1){_wdMsg('构筑点不足');return;}
+    if((pts-_growCost)<1){_abMsg('构筑点不足');return;}
     _gValUp++;_growCost+=1;
     var nv=Math.min(stCfg3.maxVal,slot.status.val+((slot.status._valUp+_gValUp)*(stCfg3.valStep||0.02)));
-    var el=document.getElementById('wd-g-val');if(el)el.textContent=Math.round(nv*100)+'%';
+    var el=document.getElementById('ab-g-val');if(el)el.textContent=Math.round(nv*100)+'%';
     if(nv>=stCfg3.maxVal)valBtn.disabled=true;
     _updateGrowCost();
   });
   // 减按钮
-  var hitDown=document.getElementById('wd-hit-down');
+  var hitDown=document.getElementById('ab-hit-down');
   if(hitDown) hitDown.addEventListener('click',function(){
     if(_gHitUp<=0)return;
     _gHitUp--;_growCost-=1;
     var nv=Math.min(0.98,slot.hit+((slot.upgrades.hit+_gHitUp)*0.1));
-    var el=document.getElementById('wd-g-hit');if(el)el.textContent=Math.round(nv*100)+'%';
-    var upBtn=document.getElementById('wd-hit-up');if(upBtn)upBtn.disabled=false;
+    var el=document.getElementById('ab-g-hit');if(el)el.textContent=Math.round(nv*100)+'%';
+    var upBtn=document.getElementById('ab-hit-up');if(upBtn)upBtn.disabled=false;
     _updateGrowCost();
   });
-  var probDown=document.getElementById('wd-prob-down');
+  var probDown=document.getElementById('ab-prob-down');
   if(probDown&&slot.status) probDown.addEventListener('click',function(){
     if(_gProbUp<=0)return;
     _gProbUp--;_growCost-=1;
-    var stCfg3=WD_STATUS_CFG[slot.status.n];
+    var stCfg3=ABILITY_BUILDER_STATUS_CFG[slot.status.n];
     var nv=Math.min(stCfg3.maxProb,slot.status.prob+((slot.status._probUp+_gProbUp)*(stCfg3.probStep||0.02)));
-    var el=document.getElementById('wd-g-prob');if(el)el.textContent=Math.round(nv*100)+'%';
-    var upBtn=document.getElementById('wd-prob-up');if(upBtn)upBtn.disabled=false;
+    var el=document.getElementById('ab-g-prob');if(el)el.textContent=Math.round(nv*100)+'%';
+    var upBtn=document.getElementById('ab-prob-up');if(upBtn)upBtn.disabled=false;
     _updateGrowCost();
   });
-  var turnDown=document.getElementById('wd-turn-down');
+  var turnDown=document.getElementById('ab-turn-down');
   if(turnDown&&slot.status) turnDown.addEventListener('click',function(){
     if(_gTurnUp<=0)return;
-    var stCfg3=WD_STATUS_CFG[slot.status.n];
+    var stCfg3=ABILITY_BUILDER_STATUS_CFG[slot.status.n];
     _gTurnUp--;_growCost-=(stCfg3.turnCost||2);
     var nv=slot.status.turns+((slot.status._turnUp||0)+_gTurnUp);
-    var el=document.getElementById('wd-g-turn');if(el)el.textContent=nv;
-    var upBtn=document.getElementById('wd-turn-up');if(upBtn)upBtn.disabled=false;
+    var el=document.getElementById('ab-g-turn');if(el)el.textContent=nv;
+    var upBtn=document.getElementById('ab-turn-up');if(upBtn)upBtn.disabled=false;
     _updateGrowCost();
   });
-  var valDown=document.getElementById('wd-val-down');
+  var valDown=document.getElementById('ab-val-down');
   if(valDown&&slot.status) valDown.addEventListener('click',function(){
     if(_gValUp<=0)return;
     _gValUp--;_growCost-=1;
-    var stCfg3=WD_STATUS_CFG[slot.status.n];
+    var stCfg3=ABILITY_BUILDER_STATUS_CFG[slot.status.n];
     var nv=Math.min(stCfg3.maxVal,slot.status.val+((slot.status._valUp+_gValUp)*(stCfg3.valStep||0.02)));
-    var el=document.getElementById('wd-g-val');if(el)el.textContent=Math.round(nv*100)+'%';
-    var upBtn=document.getElementById('wd-val-up');if(upBtn)upBtn.disabled=false;
+    var el=document.getElementById('ab-g-val');if(el)el.textContent=Math.round(nv*100)+'%';
+    var upBtn=document.getElementById('ab-val-up');if(upBtn)upBtn.disabled=false;
     _updateGrowCost();
   });
   // 确认成长
-  var growCfmBtn=document.getElementById('wd-grow-confirm');
+  var growCfmBtn=document.getElementById('ab-grow-confirm');
   if(growCfmBtn) growCfmBtn.addEventListener('click',function(){
-    if(_growCost===0){_wdMsg('没有需要确认的成长');return;}
+    if(_growCost===0){_abMsg('没有需要确认的成长');return;}
     slot.upgrades.hit+=_gHitUp;
     if(slot.status){
       slot.status._probUp+=_gProbUp;
@@ -2336,51 +2301,51 @@ function _wdRenderDetail(idx){
       slot.status._valUp+=_gValUp;
     }
     dd.spent+=_growCost;
-    dd.slots[idx]=slot;_wdSave(dd);
-    try{window.parent.WX_WUDAO_RECORD({action:'grow',kungfuName:slot.name});}catch(e){}
-    _wdMsg('成长确认，花费'+_growCost+'构筑点');
-    _wdRenderDetail(idx);
+    dd.slots[idx]=slot;_abSave(dd);
+    recordAbilityResearch('grow', slot.name).catch(error=>console.warn('[能力构筑]',error));
+    _abMsg('成长确认，花费'+_growCost+'构筑点');
+    _abRenderDetail(idx);
   });
   // 随机
-  var randBtn=document.getElementById('wd-rand');
+  var randBtn=document.getElementById('ab-rand');
   if(randBtn) randBtn.addEventListener('click',function(){
-    _wdSaveSlot(dd,idx);
-    var newKf=_wdGenKungfu(idx);
-    newKf.confirmed=slot.confirmed; newKf.upgrades=slot.upgrades;
+    _abSaveSlot(dd,idx);
+    var newAbility=_abGenAbility(idx);
+    newAbility.confirmed=slot.confirmed; newAbility.upgrades=slot.upgrades;
     if(slot.locks.status){
-      newKf.statusOn=slot.statusOn;newKf.status=slot.status;
-      if(slot.statusOn&&!slot.locks.base) newKf.base=Math.round(tier.baseOn*_wdRandFloat(0.95,1.05));
+      newAbility.statusOn=slot.statusOn;newAbility.status=slot.status;
+      if(slot.statusOn&&!slot.locks.base) newAbility.base=Math.round(tier.baseOn*_abRandFloat(0.95,1.05));
     }
-    else if(slot.statusOn){newKf.statusOn=true;newKf.status=_wdGenStatus();newKf.base=Math.round(tier.baseOn*_wdRandFloat(0.95,1.05));}
-    if(slot.locks.base) newKf.base=slot.base;
-    if(slot.locks.float) newKf.floatRange=slot.floatRange;
-    if(slot.locks.attr) newKf.attr=slot.attr;
-    if(slot.locks.mp) newKf.mp=slot.mp;
-    if(slot.locks.hit) newKf.hit=slot.hit;
-    newKf.category=slot.category;
-    newKf.locks=JSON.parse(JSON.stringify(slot.locks));
-    newKf.name=slot.name; newKf.desc=slot.desc; newKf.range=slot.range;
-    dd.slots[idx]=newKf; _wdSave(dd); _wdRenderDetail(idx);
+    else if(slot.statusOn){newAbility.statusOn=true;newAbility.status=_abGenStatus();newAbility.base=Math.round(tier.baseOn*_abRandFloat(0.95,1.05));}
+    if(slot.locks.base) newAbility.base=slot.base;
+    if(slot.locks.float) newAbility.floatRange=slot.floatRange;
+    if(slot.locks.attr) newAbility.attr=slot.attr;
+    if(slot.locks.mp) newAbility.mp=slot.mp;
+    if(slot.locks.hit) newAbility.hit=slot.hit;
+    newAbility.category=slot.category;
+    newAbility.locks=JSON.parse(JSON.stringify(slot.locks));
+    newAbility.name=slot.name; newAbility.desc=slot.desc; newAbility.range=slot.range;
+    dd.slots[idx]=newAbility; _abSave(dd); _abRenderDetail(idx);
   });
   // 确认
-  var cfmBtn=document.getElementById('wd-confirm');
+  var cfmBtn=document.getElementById('ab-confirm');
   if(cfmBtn) cfmBtn.addEventListener('click',function(){
-    _wdSaveSlot(dd,idx);
-    if(!slot.name||!slot.name.trim()){_wdMsg('请先输入能力名称');return;}
-    var lib=window.parent&&window.parent.WX_GET_ALL_KUNGFU?window.parent.WX_GET_ALL_KUNGFU():{};
-    if(lib[slot.name]){_wdMsg('能力名称与已有能力重复，请换一个');return;}
-    slot.confirmed=true; dd.slots[idx]=slot; _wdSave(dd);
-    try{window.parent.WX_WUDAO_RECORD({action:'create',kungfuName:slot.name});}catch(e){}
-    _wdMsg('能力创建成功');_wdRenderDetail(idx);
+    _abSaveSlot(dd,idx);
+    if(!slot.name||!slot.name.trim()){_abMsg('请先输入能力名称');return;}
+    var lib=window.parent&&window.parent.WX_GET_ALL_ABILITIES?window.parent.WX_GET_ALL_ABILITIES():{};
+    if(lib[slot.name]){_abMsg('能力名称与已有能力重复，请换一个');return;}
+    slot.confirmed=true; dd.slots[idx]=slot; _abSave(dd);
+    recordAbilityResearch('create', slot.name).catch(error=>console.warn('[能力构筑]',error));
+    _abMsg('能力创建成功');_abRenderDetail(idx);
   });
   // 重置/删除
-  var rstBtn=document.getElementById('wd-reset');
+  var rstBtn=document.getElementById('ab-reset');
   if(rstBtn) rstBtn.addEventListener('click',function(){
     var refund=Object.values(slot.locks).filter(Boolean).length;
     refund+=slot.upgrades.hit;
     if(slot.status){
       refund+=(slot.status._probUp||0);
-      refund+=(slot.status._turnUp||0)*(WD_STATUS_CFG[slot.status.n].turnCost||2);
+      refund+=(slot.status._turnUp||0)*(ABILITY_BUILDER_STATUS_CFG[slot.status.n].turnCost||2);
       refund+=(slot.status._valUp||0);
     }
     if(curRi>=1) refund+=rangeCosts[curRi];
@@ -2388,48 +2353,48 @@ function _wdRenderDetail(idx){
     msg+=' 将退还'+refund+'构筑点';
     showModal({title:slot.confirmed?'删除自创能力':'重置',text:msg,
       actions:[{label:'确认',cls:'danger',cb:function(){
-        if(slot.confirmed){try{window.parent.WX_WUDAO_RECORD({action:'delete',kungfuName:slot.name});}catch(e){}}
+        if(slot.confirmed) recordAbilityResearch('delete', slot.name).catch(error=>console.warn('[能力构筑]',error));
         dd.spent=Math.max(0,dd.spent-refund);
-        dd.slots[idx]=null; _wdSave(dd);
-        _wdMsg('已'+(slot.confirmed?'删除':'重置')+'，退还'+refund+'构筑点');
-        if(idx===0) _wdRenderMain(); else _wdRenderChoice(idx);
+        dd.slots[idx]=null; _abSave(dd);
+        _abMsg('已'+(slot.confirmed?'删除':'重置')+'，退还'+refund+'构筑点');
+        if(idx===0) _abRenderMain(); else _abRenderChoice(idx);
       }},{label:'取消',cls:'',cb:function(){}}]
     });
   });
-  // 切换为绝学位
-  var jxBtn=document.getElementById('wd-to-jx');
+  // 切换为扩展能力位
+  var jxBtn=document.getElementById('ab-to-extra');
   if(jxBtn) jxBtn.addEventListener('click',function(){
     var refund=Object.values(slot.locks).filter(Boolean).length;
     refund+=slot.upgrades.hit;
     if(slot.status){
       refund+=(slot.status._probUp||0);
-      refund+=(slot.status._turnUp||0)*(WD_STATUS_CFG[slot.status.n].turnCost||2);
+      refund+=(slot.status._turnUp||0)*(ABILITY_BUILDER_STATUS_CFG[slot.status.n].turnCost||2);
       refund+=(slot.status._valUp||0);
     }
     if(curRi>=1) refund+=rangeCosts[curRi];
-    if(slot.confirmed){try{window.parent.WX_WUDAO_RECORD({action:'delete',kungfuName:slot.name});}catch(e){}}
+    if(slot.confirmed) recordAbilityResearch('delete', slot.name).catch(error=>console.warn('[能力构筑]',error));
     dd.spent=Math.max(0,dd.spent-refund);
-    dd.slots[idx]='绝学位'; _wdSave(dd);
-    _wdMsg('已切换为绝学位，退还'+refund+'构筑点');
-    _wdRenderMain();
+    dd.slots[idx]='稀有能力位'; _abSave(dd);
+    _abMsg('已切换为扩展能力位，退还'+refund+'构筑点');
+    _abRenderMain();
   });
 }
-function _wdRow(label,val,key,slot,pts){
+function _abRow(label,val,key,slot,pts){
   if(slot.confirmed) return '<tr><td style="padding:6px 0;color:var(--text-dim)">'+label+'</td><td>'+val+'</td><td></td></tr>';
-  var lockHtml=slot.locks[key]?'<button class="wd-lock-tag locked" data-key="'+key+'">[已锁]</button>':'<button class="wd-lock-tag" data-key="'+key+'">[锁定1点]</button>';
+  var lockHtml=slot.locks[key]?'<button class="ab-lock-tag locked" data-key="'+key+'">[已锁]</button>':'<button class="ab-lock-tag" data-key="'+key+'">[锁定1点]</button>';
   return '<tr><td style="padding:6px 0;color:var(--text-dim)">'+label+'</td><td>'+val+'</td><td>'+lockHtml+'</td></tr>';
 }
-function _wdSaveSlot(dd,idx){
-  var nameEl=document.getElementById('wd-name');
-  var descEl=document.getElementById('wd-desc');
+function _abSaveSlot(dd,idx){
+  var nameEl=document.getElementById('ab-name');
+  var descEl=document.getElementById('ab-desc');
   var slot=dd.slots[idx];
-  if(slot&&slot!=='绝学位'){
+  if(slot&&slot!=='稀有能力位'){
     if(nameEl) slot.name=nameEl.value.slice(0,12);
     if(descEl) slot.desc=descEl.value;
-    dd.slots[idx]=slot; _wdSave(dd);
+    dd.slots[idx]=slot; _abSave(dd);
   }
 }
-function _wdEsc(s){
+function _abEsc(s){
   if(!s)return '';
   return String(s).replace(/&/g,String.fromCharCode(38)+'amp;').replace(/</g,String.fromCharCode(38)+'lt;').replace(/>/g,String.fromCharCode(38)+'gt;').replace(/"/g,String.fromCharCode(38)+'quot;');
 }
@@ -2523,22 +2488,23 @@ async function doXinmoChallenge() {
     if (!data.stat_data.敌人) data.stat_data.敌人 = {};
     data.stat_data.敌人[xinmoKey] = {
       基础信息: {
-        ...JSON.parse(JSON.stringify(p.基础信息 || {})),
+        ...(p.基础信息 || {}),
         姓名: xinmoKey,
         称号: '幻影映像',
+        等级: p.基础信息?.等级 || 1,
       },
       核心状态: {
-        血量: { 当前: Number(p.核心状态?.血量?.上限 ?? p.核心状态?.血量?.当前 ?? 100), 上限: Number(p.核心状态?.血量?.上限 ?? 100) },
-        内力: { 当前: Number(p.核心状态?.内力?.上限 ?? p.核心状态?.内力?.当前 ?? 100), 上限: Number(p.核心状态?.内力?.上限 ?? 100) },
-        体力: { 当前: Number(p.核心状态?.体力?.上限 ?? p.核心状态?.体力?.当前 ?? 100), 上限: Number(p.核心状态?.体力?.上限 ?? 100) },
-        护盾: { 当前: Number(p.核心状态?.护盾?.上限 ?? p.核心状态?.护盾?.当前 ?? 0), 上限: Number(p.核心状态?.护盾?.上限 ?? 0) },
+        血量: { 当前: Number(p.核心状态?.血量?.当前 ?? p.核心状态?.血量?.上限) || 100, 上限: Number(p.核心状态?.血量?.上限) || 100 },
+        [ABILITY_SCHEMA_FIELDS.mana]: { 当前: Number(p.核心状态?.[ABILITY_SCHEMA_FIELDS.mana]?.当前 ?? p.核心状态?.[ABILITY_SCHEMA_FIELDS.mana]?.上限) || 100, 上限: Number(p.核心状态?.[ABILITY_SCHEMA_FIELDS.mana]?.上限) || 100 },
+        体力: { 当前: Number(p.核心状态?.体力?.当前 ?? p.核心状态?.体力?.上限) || 0, 上限: Number(p.核心状态?.体力?.上限) || 0 },
+        护盾: { 当前: Number(p.核心状态?.护盾?.当前 ?? p.核心状态?.护盾?.上限) || 0, 上限: Number(p.核心状态?.护盾?.上限) || 0 },
         状态列表: [],
       },
       属性: { ...(p.属性 || {}) },
       基本功加点: JSON.parse(JSON.stringify(p.基本功加点 || { 点数: 0, 基本功: {} })),
-      领悟功法: [...(p.领悟功法 || [])],
-      主运内功: p.主运内功 || '',
       装备: JSON.parse(JSON.stringify(p.装备 || {})),
+      [ABILITY_SCHEMA_FIELDS.learned]: [...getKnownAbilities(p)],
+      [ABILITY_SCHEMA_FIELDS.focused]: getFocusedAbility(p),
     };
     await Mvu.replaceMvuData(data, { type: 'message', message_id: aiMsgId });
     localStorage.setItem(`wx_${chatId}_心魔_${gameDate}`, '1');
@@ -2552,10 +2518,10 @@ async function doXinmoChallenge() {
 
 // ── 星界回廊 ──
 let _lyOverlay = null;
-function _getJueXuePool() {
+function _getAbilityRewardPool() {
   let lib = {};
-  try { lib = window.parent.WX_GET_ALL_ABILITIES?.() || window.parent.WX_GET_ALL_KUNGFU?.() || {}; } catch (_) {}
-  const learned = new Set(Array.isArray(_state?.玩家?.领悟功法) ? _state.玩家.领悟功法 : []);
+  try { lib = window.parent.WX_GET_ALL_ABILITIES?.() || {}; } catch (_) {}
+  const learned = new Set(getKnownAbilities(_state?.玩家));
   const valid = new Set(['战技','法术','职业能力','种族能力','被动技能']);
   return Object.entries(lib).filter(([name, item]) => {
     const category = typeof item === 'string' ? item : item?.类别;
@@ -2563,7 +2529,7 @@ function _getJueXuePool() {
   }).map(([name]) => name);
 }
 function _getLyPrize(chatId) {
-  const pool = _getJueXuePool();
+  const pool = _getAbilityRewardPool();
   if (!pool.length) return '';
   const saved = localStorage.getItem(`wx_${chatId}_梦境奖品`);
   if (saved && pool.includes(saved)) return saved;
@@ -2572,8 +2538,8 @@ function _getLyPrize(chatId) {
   return selected;
 }
 function _getStarterAbility() {
-  const pool = _getJueXuePool();
-  return pool.find(name => ['法术','战技','种族能力','职业能力'].includes((window.parent.WX_GET_ABILITY?.(name)||{}).类别)) || pool[0] || '';
+  const pool = _getAbilityRewardPool();
+  return pool.find(name => ['法术','战技','种族能力','职业能力'].includes(getAbilityMeta(name)?.类别)) || pool[0] || '';
 }
 function _getLyProb(chatId) {
   return parseFloat(localStorage.getItem(`wx_${chatId}_梦境概率`)) || 1;
@@ -2584,8 +2550,8 @@ function _setLyProb(chatId, v) {
 function _setLyPrize(chatId, name) {
   localStorage.setItem(`wx_${chatId}_梦境奖品`, name);
 }
-function _randomJueXue(exclude) {
-  const all = _getJueXuePool();
+function _randomAbilityReward(exclude) {
+  const all = _getAbilityRewardPool();
   const pool = all.filter(n => n !== exclude);
   const candidates = pool.length ? pool : all;
   return candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : '';
@@ -2702,7 +2668,7 @@ function openLangyaDream() {
       const res = await callParent('WX_MODIFY_GOLD', { amount: -200 });
       if (!res?.ok) { showToast(res?.msg || '扣除货币失败'); return; }
       await loadState();
-      const newPrize = _randomJueXue('');
+      const newPrize = _randomAbilityReward('');
       _setLyPrize(chatId, newPrize);
       _setLyProb(chatId, 1);
       _lyOverlay.querySelector('#ly-prize-name').textContent = newPrize;
@@ -2759,7 +2725,7 @@ async function doLotteryDraw(chatId, gameDate) {
     // 更新localStorage奖品/概率
     if (won && !isFirst) {
       _setLyProb(chatId, 1);
-      const newPrize = _randomJueXue(reward);
+      const newPrize = _randomAbilityReward(reward);
       _setLyPrize(chatId, newPrize);
     } else if (!won) {
       _setLyProb(chatId, prob + 0.5);
@@ -2835,19 +2801,30 @@ function callParent(fn,...args){
   if(typeof f !== 'function') return Promise.resolve({ok:false,msg:`控制脚本未加载：${fn}`});
   return f(...args);
 }
-const BAD_STATUS  = new Set(['眩晕','冰冻','冻结','灼烧','流血','中毒','诅咒','失明','沉默','束缚','恐惧','虚弱','攻击下降','防御下降','点穴','封穴','内伤']);
+// MVU compatibility adapter: the underlying schema retains historical field keys,
+// while all UI wording and logic consistently use Aetherland ability/mana concepts.
+const ABILITY_SCHEMA_FIELDS = Object.freeze({ learned: '领悟功法', focused: '主运内功', mana: '内力', magicControl: '内功修为' });
+function getKnownAbilities(character) {
+  const list = character?.[ABILITY_SCHEMA_FIELDS.learned];
+  return Array.isArray(list) ? list.filter(v => typeof v === 'string' && v.trim()) : [];
+}
+function getFocusedAbility(character) { return String(character?.[ABILITY_SCHEMA_FIELDS.focused] || ''); }
+function getAbilityMeta(name) {
+  try { return window.parent?.WX_GET_ABILITY?.(name) || window.parent?.WX_GET_ALL_ABILITIES?.()?.[name] || null; }
+  catch (_) { return null; }
+}
+
+const BAD_STATUS  = new Set(['眩晕','冰冻','冻结','灼烧','流血','中毒','诅咒','失明','沉默','束缚','恐惧','虚弱','攻击下降','防御下降']);
 const GOOD_STATUS = new Set(['攻击上升','防御上升','力量强化','迅捷','再生','护盾','魔力恢复','体力恢复','回血','回内','反弹','反击']);
-const STAT_KEYS_ATTR  = ['力量','速度','防御力','体质','智力','感知','意志','魅力','幸运','魔法亲和','内功修为','身法'];
-const STAT_LABELS = {力量:'力量',速度:'敏捷',防御力:'防御',体质:'体质',智力:'智力',感知:'感知',意志:'意志',魅力:'魅力',幸运:'幸运',魔法亲和:'魔法亲和',内功修为:'魔力操控',身法:'机动'};
+const STAT_KEYS_ATTR  = ['力量','速度','防御力','体质','智力','感知','意志','魅力','幸运','魔法亲和',ABILITY_SCHEMA_FIELDS.magicControl,'身法'];
+const STAT_LABELS = {力量:'力量',速度:'敏捷',防御力:'防御',体质:'体质',智力:'智力',感知:'感知',意志:'意志',魅力:'魅力',幸运:'幸运',魔法亲和:'魔法亲和',[ABILITY_SCHEMA_FIELDS.magicControl]:'魔力操控',身法:'机动'};
 const STAT_KEYS_BASIC = ['近战技艺','远程技艺','防护技艺','奥术学识','神术学识','自然魔法','精神魔法','召唤学识','炼金术','锻造工艺','潜行','生存','交涉'];
 const TRAINING_LABELS = {近战技艺:'近战技艺',远程技艺:'远程技艺',防护技艺:'防护技艺',奥术学识:'奥术学识',神术学识:'神术学识',自然魔法:'自然魔法',精神魔法:'精神魔法',召唤学识:'召唤学识',炼金术:'炼金术',锻造工艺:'锻造工艺',潜行:'潜行',生存:'野外生存',交涉:'交涉'};
-const LEGACY_TRAINING_KEYS = ['拳掌','棍枪','剑','刀','暗器','内功底蕴'];
-const LEGACY_TRAINING_LABELS = {拳掌:'徒手格斗',棍枪:'长柄武器',剑:'剑术',刀:'斩击武器',暗器:'远程投射',内功底蕴:'魔法基础'};
 
 // ══════════════════════════════════════════════
 //  全局状态
 // ══════════════════════════════════════════════
-let _state = null, _allocPending = {}, _expandedKungfu = {}, _expandedChar = {}, _activeTab = {}, _itemFilter = {};
+let _state = null, _allocPending = {}, _expandedAbility = {}, _expandedChar = {}, _activeTab = {}, _itemFilter = {};
 let _allocMul = 1;
 
 async function loadState(retries=3){
@@ -2931,16 +2908,35 @@ function extractContent(raw) {
 // ══════════════════════════════════════════════
 function extractOptions(raw) {
   if (!raw) return [];
-  const all = [...raw.matchAll(/<w3g>([\s\S]*?)<\/w3g>/gi)];
-  if (!all.length) return [];
-  return all[all.length - 1][1]
-    .split('\n')
-    .map(l => l.trim())
-    .filter(l => /^[A-Za-z][\uff1a:]/.test(l))
-    .map(l => l.replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
+  const blocks = [...String(raw).matchAll(/<w3g\b[^>]*>([\s\S]*?)<\/w3g\s*>/gi)];
+  if (!blocks.length) return [];
+  const body = blocks[blocks.length - 1][1]
+    .replace(/<\/?(?:w3g|UIUI)\b[^>]*>/gi, '')
+    .replace(/\r\n?/g, '\n');
+  const options = [];
+  let current = '';
+  const push = () => {
+    const value = current.replace(/\s+/g, ' ').trim();
+    if (value) options.push(value);
+    current = '';
+  };
+  const marker = /^\s*(?:(\d{1,3})\s*[.．、)）:：]\s*|([A-Da-d])\s*[.．、)）:：]\s*|[-*•]\s+)/;
+  for (const rawLine of body.split('\n')) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    if (/^<\/?(?:UIUI|w3g)\b/i.test(line)) continue;
+    const match = line.match(marker);
+    if (match) {
+      push();
+      current = line.replace(marker, '').trim();
+      continue;
+    }
+    // A wrapped continuation belongs to the preceding numbered option.
+    if (current) current += ` ${line}`;
+  }
+  push();
+  return options;
 }
-
 function formatInline(raw) {
   if (!raw) return '';
   const ph = [];
@@ -2991,10 +2987,11 @@ function renderOptions(raw) {
         try {
           const ta = doc.getElementById('send_textarea');
           if (ta) {
-            if (_optMode === 'append') { ta.value = ta.value + opt; }
+            if (_optMode === 'append') { ta.value = ta.value ? ta.value.replace(/\s*$/, '') + '\n' + opt : opt; }
             else { ta.value = opt; }
-            ta.dispatchEvent(new Event('input',{bubbles:true}));
-            ta.dispatchEvent(new Event('change',{bubbles:true}));
+            const EventCtor = ta.ownerDocument?.defaultView?.Event || doc.defaultView?.Event || Event;
+            ta.dispatchEvent(new EventCtor('input',{bubbles:true}));
+            ta.dispatchEvent(new EventCtor('change',{bubbles:true}));
             ta.focus();
             if (_optMode === 'send') {
               const sendBtn = doc.getElementById('send_but');
@@ -3019,16 +3016,16 @@ function renderParty() {
   // 工具栏：角色交集按钮 + 金钱
   const money = _state.玩家?.金钱 ?? 0;
   const moneyStr = Number(money).toLocaleString('zh-CN')+' 枚货币';
-  const _wdLv = _state?.玩家?.基础信息?.等级||1;
+  const _abLv = _state?.玩家?.基础信息?.等级||1;
   const toolbar = document.createElement('div');
   toolbar.className = 'wx-toolbar';
-  toolbar.innerHTML = `<button class="wx-npc-btn" id="wx-npc-open">人物 · 关系</button><button class="wx-npc-btn" id="wx-daily-open">星界机缘</button><button class="wx-npc-btn" id="wx-jh-open">旅途日志</button><button class="wx-npc-btn" id="wx-dz-open">营地休整</button>${_wdLv>=10?'<button class="wx-npc-btn" id="wx-wd-open">能力构筑</button>':''}${_battleAlert?'<button class="wx-battle-alert" id="wx-battle-go"><svg viewBox="0 0 24 24"><path d="M14.5 3L12 1L9.5 3L6.5 2L5.5 5L2.5 5.5L3 8.5L1 11L3 13.5L2 16.5L5 17.5L5.5 20.5L8.5 20L11 22L13.5 20L16.5 21L17.5 18L20.5 17.5L20 14.5L22 12L20 9.5L21 6.5L18 5.5L17.5 2.5Z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>开始战斗</button>':''}<div class="wx-money"><svg class="wx-money-icon" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><rect x="10" y="10" width="4" height="4" rx="0.5"/><line x1="12" y1="2" x2="12" y2="10"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="2" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="22" y2="12"/></svg><span class="wx-money-label">货币</span><span class="wx-money-val">${moneyStr}</span></div>`;
+  toolbar.innerHTML = `<button class="wx-npc-btn" id="wx-npc-open">人物 · 关系</button><button class="wx-npc-btn" id="wx-daily-open">星界机缘</button><button class="wx-npc-btn" id="wx-jh-open">旅途日志</button><button class="wx-npc-btn" id="wx-rest-open">营地休整</button>${_abLv>=10?'<button class="wx-npc-btn" id="wx-ab-open">能力构筑</button>':''}${_battleAlert?'<button class="wx-battle-alert" id="wx-battle-go"><svg viewBox="0 0 24 24"><path d="M14.5 3L12 1L9.5 3L6.5 2L5.5 5L2.5 5.5L3 8.5L1 11L3 13.5L2 16.5L5 17.5L5.5 20.5L8.5 20L11 22L13.5 20L16.5 21L17.5 18L20.5 17.5L20 14.5L22 12L20 9.5L21 6.5L18 5.5L17.5 2.5Z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>开始战斗</button>':''}<div class="wx-money"><svg class="wx-money-icon" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><rect x="10" y="10" width="4" height="4" rx="0.5"/><line x1="12" y1="2" x2="12" y2="10"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="2" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="22" y2="12"/></svg><span class="wx-money-label">货币</span><span class="wx-money-val">${moneyStr}</span></div>`;
   c.appendChild(toolbar);
   toolbar.querySelector('#wx-npc-open').addEventListener('click', openNpcPanel);
   toolbar.querySelector('#wx-daily-open').addEventListener('click', openDailyPanel);
   toolbar.querySelector('#wx-jh-open').addEventListener('click', openJhPanel);
-  toolbar.querySelector('#wx-dz-open').addEventListener('click', openDzPanel);
-  toolbar.querySelector('#wx-wd-open')?.addEventListener('click', openWdPanel);
+  toolbar.querySelector('#wx-rest-open').addEventListener('click', openRestPanel);
+  toolbar.querySelector('#wx-ab-open')?.addEventListener('click', openAbilityBuilderPanel);
   if(_battleAlert){
     toolbar.querySelector('#wx-battle-go').addEventListener('click', async()=>{
       _battleAlert=false;
@@ -3039,176 +3036,22 @@ function renderParty() {
       }catch(e){ showToast('战斗启动失败'); }
     });
   }
-  toolbar.querySelector('.wx-money').addEventListener('click', async () => {
-    const _WX_BASE = 'https://raw.githubusercontent.com/bibilabu2026/tswx/main/';
-    const _WX_KEYS = { ctrl:'wx_ctrl_code', daily:'wx_daily_code', battle:'wx_battle_code', opening:'wx_opening_code' };
-    const _WX_NAMES = { ctrl:'控制脚本', daily:'日常ui', battle:'战斗ui', opening:'开场ui' };
-    const _WX_FILES = { ctrl:'控制脚本.txt', daily:'日常ui.txt', battle:'战斗ui.txt', opening:'开场ui.txt' };
-    let localVer = {}; try { localVer = JSON.parse(localStorage.getItem('wx_versions')||'{}'); } catch(_){}
-    let remoteVer = null;
-    try { remoteVer = await fetch(_WX_BASE+'version.json?t='+Date.now()).then(r=>r.json()); } catch(e){ showToast('版本信息获取失败'); }
-    let rows = '';
-    for (const k of ['ctrl','daily','battle','opening']) {
-      const local = localVer[_WX_NAMES[k]] || '未知';
-      const remote = remoteVer ? (remoteVer[_WX_NAMES[k]] || '?') : '获取失败';
-      const diff = (remoteVer && local !== remote) ? ' style="color:var(--vermilion-l)"' : '';
-      rows += `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--gold-dim)"><span>${_WX_NAMES[k]}</span><span>本地: ${local}</span><span${diff}>最新: ${remote}</span></div>`;
-    }
+  toolbar.querySelector('.wx-money').addEventListener('click', () => {
+    const keys = [
+      ['控制脚本','wx_ctrl_code'],['日常 UI','wx_daily_code'],
+      ['战斗 UI','wx_battle_code'],['开场 UI','wx_opening_code']
+    ];
+    let versions = {};
+    try { versions = JSON.parse(localStorage.getItem('wx_versions') || '{}'); } catch (_) {}
+    const rows = keys.map(([label,key]) => {
+      const code = localStorage.getItem(key);
+      const version = versions[label.replace(' UI','ui')] || versions[label] || '未登记';
+      return `<div class="wx-version-row"><span>${label}</span><span>${code ? `已缓存 · ${code.length.toLocaleString()} 字符` : '未缓存'}</span><span>${version}</span></div>`;
+    }).join('');
     showModal({
-      title: '版本管理&修正玩家属性',
-      text: rows,
-      actions: [
-        { label: '一键更新/修正', cls: 'confirm', cb: async () => {
-          try {
-            showToast('正在更新脚本...');
-            const [newVer, ctrl, daily, battle, opening] = await Promise.all([
-              fetch(_WX_BASE+'version.json?t='+Date.now()).then(r=>r.json()),
-              fetch(_WX_BASE+_WX_FILES.ctrl+'?t='+Date.now()).then(r=>r.text()),
-              fetch(_WX_BASE+_WX_FILES.daily+'?t='+Date.now()).then(r=>r.text()),
-              fetch(_WX_BASE+_WX_FILES.battle+'?t='+Date.now()).then(r=>r.text()),
-              fetch(_WX_BASE+_WX_FILES.opening+'?t='+Date.now()).then(r=>r.text()),
-            ]);
-            localStorage.setItem(_WX_KEYS.ctrl, ctrl);
-            localStorage.setItem(_WX_KEYS.daily, daily);
-            localStorage.setItem(_WX_KEYS.battle, battle);
-            localStorage.setItem(_WX_KEYS.opening, opening);
-            localStorage.setItem('wx_versions', JSON.stringify(newVer));
-            showToast('脚本已更新，正在执行数据迁移...');
-            const lib = window.parent.WX_GET_ALL_KUNGFU?.();
-            if (!lib || !Object.keys(lib).length) { showToast('能力库读取失败'); return; }
-            const allKungfuRecord = Object.fromEntries(Object.values(lib).map(k => [k.名字, k.类别 || '普通']));
-            const Mvu = window.parent?.Mvu; if (!Mvu) { showToast('MVU未就绪'); return; }
-            const lastId = window.parent.getLastMessageId?.();
-            const msgs = await window.parent.getChatMessages?.(`0-${lastId}`);
-            let aiMsgId = lastId;
-            if (msgs) { for (let i = msgs.length - 1; i >= 0; i--) { if (msgs[i].role === 'assistant') { aiMsgId = msgs[i].message_id; break; } } }
-            const data = await Mvu.getMvuData({ type: 'message', message_id: aiMsgId });
-            if (!data) { showToast('数据读取失败'); return; }
-            data.stat_data = data.stat_data || {};
-            data.stat_data.技能 = allKungfuRecord;
-            data.stat_data.武功 = allKungfuRecord; // 同步旧字段，供兼容脚本读取
-            // ── 修正领悟功法：移除不在能力库中的武功（含自创能力残留）──
-            const _cleanLearned = function(charObj, label){
-              if(!charObj) return;
-              const arr = Array.isArray(charObj.领悟功法) ? charObj.领悟功法 : [];
-              const cleaned = []; const removed = [];
-              for(var i=0;i<arr.length;i++){
-                if(lib[arr[i]]) cleaned.push(arr[i]);
-                else removed.push(arr[i]);
-              }
-              if(removed.length){
-                charObj.领悟功法 = cleaned;
-                showToast(label+'移除无效能力：'+removed.join('、'));
-              }
-            };
-            _cleanLearned(data.stat_data.玩家, '玩家');
-            const _allies = data.stat_data.我方队友;
-            if(_allies){ for(const ak of Object.keys(_allies)) _cleanLearned(_allies[ak], ak); }
-            // ── 越狱审查：删除超等级武功 ──
-            const _auditLevel = function(charObj){
-              if(!charObj) return;
-              const lv = charObj.基础信息?.等级 || 1;
-              const arr = Array.isArray(charObj.领悟功法) ? charObj.领悟功法 : [];
-              for(let i=arr.length-1; i>=0; i--){
-                const kf = lib[arr[i]]; if(!kf) continue;
-                if((kf.等级要求||1) > lv){
-                  if(charObj.主运内功 === arr[i]) charObj.主运内功 = '';
-                  arr.splice(i, 1);
-                }
-              }
-            };
-            if(!data.stat_data.$mod || !data.stat_data.$mod.魂穿) _auditLevel(data.stat_data.玩家);
-            if(_allies){ for(const ak of Object.keys(_allies)) _auditLevel(_allies[ak]); }
-            // ── 修正玩家属性 ──
-            const player = data.stat_data?.玩家;
-            if (player) {
-              const F = Math.floor;
-              const lv = player.基础信息?.等级 || 1;
-              const learned = Array.isArray(player.领悟功法) ? player.领悟功法 : [];
-              const bsk = player.基本功加点?.基本功 || {};
-              const eqP = player.装备 || {};
-              const itemsP = player.物品 || {};
-              const LV_G = {力量:0.8, 速度:0.8, 防御力:0.6, 内功修为:1.0, 身法:0.6};
-              const BMAP = {拳掌:{力量:0.5,防御力:0.2},棍枪:{力量:0.3,速度:0.3},剑:{速度:0.4,身法:0.3},刀:{力量:0.4,防御力:0.3},暗器:{速度:0.4,身法:0.4},内功底蕴:{内功修为:0.8,防御力:0.2}};
-              const AK = ['力量','速度','防御力','内功修为','身法'];
-              const BK = ['拳掌','棍枪','剑','刀','暗器','内功底蕴'];
-              // 1) 记录手动分配（首次，趁基本功增幅没改过）
-              if (!player.基本功加点?.手动分配) {
-                const manual = {};
-                for (const k of BK) {
-                  let kfB = 0;
-                  for (const kn of learned) { const kf = lib[kn]; if (kf) kfB += (kf.基本功和属性增幅?.[k] || 0); }
-                  manual[k] = Math.max(0, (bsk[k] || 0) - 5 - kfB);
-                }
-                if (!player.基本功加点) player.基本功加点 = {};
-                player.基本功加点.手动分配 = manual;
-              }
-              // 1.5) 修正基本功剩余点数
-              {
-                const totalPool = 55 + lv * 5;
-                let realBskSum = 0;
-                for (const k of BK) {
-                  let kfB = 0;
-                  for (const kn of learned) { const kf = lib[kn]; if (kf) kfB += (kf.基本功和属性增幅?.[k] || 0); }
-                  realBskSum += Math.max(0, (bsk[k] || 0) - kfB);
-                }
-                const correctPts = Math.max(0, totalPool - realBskSum);
-                const oldPts = player.基本功加点?.点数 || 0;
-                if (!player.基本功加点) player.基本功加点 = {};
-                player.基本功加点.点数 = correctPts;
-                if (correctPts !== oldPts) showToast(`基本功点数修正：${oldPts}→${correctPts}`);
-              }
-              // 2) 重算正确属性
-              const correct = {};
-              for (const a of AK) correct[a] = 10 + F(lv * LV_G[a]) - F(1 * LV_G[a]);
-              for (const [sk, mp] of Object.entries(BMAP)) {
-                const val = bsk[sk] || 0; if (!val) continue;
-                for (const [a, rate] of Object.entries(mp)) correct[a] += F(val * rate);
-              }
-              const wnP = eqP.主武器;
-              if (wnP && itemsP.主武器类?.[wnP]?.增幅效果) { for (const a of AK) correct[a] += (itemsP.主武器类[wnP].增幅效果[a] || 0); }
-              for (const sn of (eqP.饰品 || [])) { if (sn && itemsP.饰品类?.[sn]?.增幅效果) { for (const a of AK) correct[a] += (itemsP.饰品类[sn].增幅效果[a] || 0); } }
-              for (const kn of learned) { const kf = lib[kn]; if (!kf) continue; const b = kf.基本功和属性增幅 || {}; for (const a of AK) correct[a] += (b[a] || 0); }
-              // 3) 对比修正
-              const attr = player.属性 || {};
-              const diffs = [];
-              for (const a of AK) { const old = attr[a] || 0; if (old !== correct[a]) { diffs.push(`${a}:${old}→${correct[a]}`); attr[a] = correct[a]; } }
-              player.属性 = attr;
-              // 4) 重算血量/内力上限
-              let hpB = 0, mpB = 0;
-              for (const kn of learned) { const kf = lib[kn]; if (!kf) continue; hpB += (kf.基本功和属性增幅?.血量上限 || 0); mpB += (kf.基本功和属性增幅?.内力上限 || 0); }
-              if (wnP && itemsP.主武器类?.[wnP]?.增幅效果) { hpB += (itemsP.主武器类[wnP].增幅效果.血量值 || 0); mpB += (itemsP.主武器类[wnP].增幅效果.内力值 || 0); }
-              for (const sn of (eqP.饰品 || [])) { if (sn && itemsP.饰品类?.[sn]?.增幅效果) { hpB += (itemsP.饰品类[sn].增幅效果.血量值 || 0); mpB += (itemsP.饰品类[sn].增幅效果.内力值 || 0); } }
-              const nHpMax = 300 + lv * 60 + (attr.力量 || 0) * 20 + hpB;
-              const nMpMax = 300 + lv * 60 + (attr.内功修为 || 0) * 20 + mpB;
-              const core = player.核心状态 || {};
-              const hp = core.血量 || {}, mp = core.内力 || {};
-              const oHpMax = hp.上限 || 0, oMpMax = mp.上限 || 0;
-              hp.上限 = nHpMax; hp.当前 = Math.max(1, Math.min((hp.当前 || 0) + nHpMax - oHpMax, nHpMax));
-              mp.上限 = nMpMax; mp.当前 = Math.max(0, Math.min((mp.当前 || 0) + nMpMax - oMpMax, nMpMax));
-              if (diffs.length) showToast(`属性修正：${diffs.join('，')}`);
-            }
-            // ── 队友key同步姓名 ──
-            const allies = data.stat_data?.我方队友;
-            if(allies){
-              const renames=[];
-              for(const [k,v] of Object.entries(allies)){
-                const realName=v.基础信息?.姓名;
-                if(realName && realName!==k && !allies[realName]){
-                  allies[realName]=v; delete allies[k];
-                  renames.push(`${k}→${realName}`);
-                }
-              }
-              if(renames.length) showToast(`队友同步：${renames.join('，')}`);
-            }
-            await Mvu.replaceMvuData(data, { type: 'message', message_id: aiMsgId });
-            showToast('更新完成，即将刷新...');
-            var _mu=document.querySelector('.wx-money');if(_mu)_mu.classList.remove('has-update');
-            setTimeout(() => callParent('WX_RELOAD_CHAT'), 1200);
-          } catch(e) { showToast('更新失败：' + (e.message || e)); }
-        }},
-        { label: '取消', cls: '' }
-      ]
+      title: '本地脚本状态',
+      text: `${rows}<p class="wx-readonly-note" style="margin-top:12px">此处只检查本地缓存，不再从旧远程仓库覆盖脚本，也不会自动重算或改写角色属性、资源与已掌握能力。替换脚本请使用你当前确认过的艾瑟兰版本。</p>`,
+      actions: [{ label: '关闭', cls: '' }]
     });
   });
   if (_state.玩家) c.appendChild(buildCharCard('player', _state.玩家, true));
@@ -3218,7 +3061,7 @@ function renderParty() {
 function buildCharCard(charKey, char, isPlayer) {
   const wrap=document.createElement('div');wrap.className='wx-char-card';wrap.id=`wx-char-${charKey}`;
   const info=char.基础信息||{},state=char.核心状态||{};
-  const hp=state.血量||{当前:0,上限:0},mp=state.内力||{当前:0,上限:0};
+  const hp=state.血量||{当前:0,上限:0},mp=state[ABILITY_SCHEMA_FIELDS.mana]||{当前:0,上限:0};
   const sta=state.体力||{当前:0,上限:0},shield=state.护盾||{当前:0,上限:0};
   const statuses=state.状态列表||[],hpLow=hp.上限>0&&hp.当前/hp.上限<.25;
   const name=isPlayer?(info.姓名||'未命名冒险者'):(info.姓名||charKey);
@@ -3229,18 +3072,18 @@ function buildCharCard(charKey, char, isPlayer) {
   const specialty=Array.isArray(info.职业专精)?info.职业专精.filter(Boolean).join(' / '):(info.职业专精||'');
   const sub=[`Lv.${info.等级||1}`,age,race,profession,specialty,rank,title].filter(Boolean).join('　·　');
   const expanded=_expandedChar[charKey]??false,tab=_activeTab[charKey]||'attr';
-  const TABS_BASE=['attr','basic','equip','kungfu','traits'],TABS_PLAYER=['attr','basic','equip','items','kungfu','quests'];
-  const TABS_LABEL={attr:'属性',basic:'职业专精',equip:'装备',items:'物资',kungfu:'技能与法术',quests:'任务与特性',traits:'种族与职业特性'};
-  const tabNames=isPlayer?TABS_PLAYER:TABS_BASE,learned=char.领悟功法||[];
-  const main=char.主运内功||'';
-  const meta=n=>{try{return window.parent?.WX_GET_KUNGFU?.(n)||null;}catch(e){return null;}};
-  const needHint=learned.some(n=>['法术','内功','职业能力','被动技能'].includes(meta(n)?.类别))&&!main;
+  const TABS_BASE=['attr','basic','equip','abilities','traits'],TABS_PLAYER=['attr','basic','equip','items','abilities','quests'];
+  const TABS_LABEL={attr:'属性',basic:'职业专精',equip:'装备',items:'物资',abilities:'技能与法术',quests:'任务与特性',traits:'种族与职业特性'};
+  const tabNames=isPlayer?TABS_PLAYER:TABS_BASE,learned=getKnownAbilities(char);
+  const main=getFocusedAbility(char);
+  const meta=n=>getAbilityMeta(n);
+  const needHint=learned.some(n=>['法术','职业能力','种族能力','战技'].includes(meta(n)?.类别))&&!main;
   const statusHtml=statuses.filter(v=>v&&v!=='无').map(v=>`<span class="wx-status-tag ${BAD_STATUS.has(v)?'bad':GOOD_STATUS.has(v)?'good':''}">${v}</span>`).join('');
   const bar=(label,v,cls,low=false)=>`<div class="wx-bar-row"><div class="wx-bar-lbl">${label}</div><div class="wx-bar-bg"><div class="wx-bar-fill ${cls}${low?' low':''}" style="width:${pct(v?.当前||0,v?.上限||0)}%"></div></div><div class="wx-bar-num">${v?.当前??0}/${v?.上限??0}</div></div>`;
   wrap.innerHTML=`<div class="wx-char-head"><div class="wx-char-avatar">${String(name).slice(0,1)}</div><div class="wx-char-info"><div class="wx-char-name">${name}</div><div class="wx-char-sub">${sub||'尚无角色档案'}</div></div><svg class="wx-char-caret ${expanded?'open':''}" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
     <div class="wx-bars">${bar('生命',hp,'hp',hpLow)}${bar('魔力',mp,'mp')}${sta.上限>0?bar('体力',sta,'sta'):''}${shield.上限>0?bar('护盾',shield,'shield'):''}</div>
     ${statusHtml?`<div class="wx-status-row">${statusHtml}</div>`:''}
-    <div class="wx-char-detail ${expanded?'open':''}"><div class="wx-tabs">${tabNames.map(t=>`<button class="wx-tab ${t===tab?'active':''}${t==='kungfu'&&needHint?' hint-kf':''}" data-t="${t}">${TABS_LABEL[t]}</button>`).join('')}</div>
+    <div class="wx-char-detail ${expanded?'open':''}"><div class="wx-tabs">${tabNames.map(t=>`<button class="wx-tab ${t===tab?'active':''}${t==='abilities'&&needHint?' hint-ability':''}" data-t="${t}">${TABS_LABEL[t]}</button>`).join('')}</div>
       ${tabNames.map(t=>`<div class="wx-tab-panel ${t===tab?'active':''}" id="tp-${t}-${charKey}">${buildPanel(t,charKey,char,isPlayer)}</div>`).join('')}
       ${!isPlayer?`<button class="wx-kick-btn" data-kick="${charKey}">移出队伍</button>`:''}
     </div>`;
@@ -3254,7 +3097,7 @@ function buildPanel(t, charKey, char, isPlayer) {
   if (t==='basic')  return buildBasicPanel(charKey, char);
   if (t==='equip')  return buildEquipPanel(charKey, char);
   if (t==='items')  return isPlayer ? buildItemsPanel(charKey, char) : '';
-  if (t==='kungfu') return buildKungfuPanel(charKey, char);
+  if (t==='abilities') return buildAbilityPanel(charKey, char);
   if (t==='quests') return isPlayer ? buildQuestPanel(char) : '';
   if (t==='traits') return buildTraitsPanel(char);
   return '';
@@ -3294,15 +3137,14 @@ function buildAttrPanel(char) {
   STAT_KEYS_ATTR.forEach(k=>{equipBonus[k]=0;abilityBonus[k]=0;trainingBonus[k]=0;});
   const refs=[[eq.主武器,items.主武器类],[eq.防具,items.防具类],[eq.副手,items.副手类],...(eq.饰品||[]).map(n=>[n,items.饰品类])];
   for(const [name,pool] of refs){const item=name&&pool?.[name];for(const [k,v] of Object.entries(item?.增幅效果||{}))if(k in equipBonus)equipBonus[k]+=Number(v)||0;}
-  const learned=Array.isArray(char.领悟功法)?char.领悟功法:Object.keys(char.领悟功法||{});
-  for(const name of learned){let d=null;try{d=window.parent?.WX_GET_KUNGFU?.(name);}catch(e){}const boosts=d?.基本功和属性增幅||d?.属性增幅||{};for(const [k,v] of Object.entries(boosts))if(k in abilityBonus)abilityBonus[k]+=Number(v)||0;}
+  const learned=getKnownAbilities(char);
+  for(const name of learned){const d=getAbilityMeta(name);const boosts=d?.基本功和属性增幅||d?.属性增幅||{};for(const [k,v] of Object.entries(boosts))if(k in abilityBonus)abilityBonus[k]+=Number(v)||0;}
   const train=(char.基本功加点||{}).基本功||{};
   const ratios={
     近战技艺:{力量:.35,速度:.15},远程技艺:{速度:.35,感知:.25},防护技艺:{防御力:.35,体质:.25},
     奥术学识:{智力:.35,魔法亲和:.3},神术学识:{意志:.35,魔法亲和:.2},自然魔法:{感知:.3,魔法亲和:.25},
     精神魔法:{意志:.35,智力:.2},召唤学识:{意志:.25,智力:.25},炼金术:{智力:.35,感知:.15},
-    锻造工艺:{力量:.2,体质:.3},潜行:{速度:.3,感知:.2},生存:{体质:.2,感知:.3},交涉:{魅力:.35,意志:.15},
-    拳掌:{力量:.5,防御力:.2},棍枪:{力量:.3,速度:.3},剑:{速度:.4,身法:.3},刀:{力量:.4,防御力:.3},暗器:{速度:.4,身法:.4},内功底蕴:{内功修为:.8,防御力:.2}
+    锻造工艺:{力量:.2,体质:.3},潜行:{速度:.3,感知:.2},生存:{体质:.2,感知:.3},交涉:{魅力:.35,意志:.15}
   };
   for(const [key,value] of Object.entries(train)){const map=ratios[key];if(map)for(const [stat,ratio] of Object.entries(map))if(stat in trainingBonus)trainingBonus[stat]+=Math.floor((Number(value)||0)*ratio);}
   html+='<div class="wx-attr-grid">';
@@ -3373,9 +3215,9 @@ function buildEquipPanel(charKey,char){
 function buildItemsPanel(charKey,char){
   const items=char.物品||{},filter=_itemFilter[charKey]||'all';
   const groups=[['主武器类','主手装备'],['防具类','防具'],['副手类','副手与施法媒介'],['饰品类','饰品']];
-  const skills={...(items.武功类||{}),...(items.技能类||{})},goods=items.其他类||{};
+  const skills=items.技能类||{},goods=items.其他类||{},knownSet=new Set(getKnownAbilities(char));
   const equipCount=groups.reduce((n,[k])=>n+Object.keys(items[k]||{}).length,0),skillCount=Object.keys(skills).length,goodCount=Object.keys(goods).length;
-  let html=`<div class="wx-item-filter"><button class="wx-filter-btn ${filter==='all'?'active':''}" data-filter="all" data-key="${charKey}">全部 ${equipCount+skillCount+goodCount}</button><button class="wx-filter-btn ${filter==='equip'?'active':''}" data-filter="equip" data-key="${charKey}">装备 ${equipCount}</button><button class="wx-filter-btn ${filter==='skill'?'active':''}" data-filter="skill" data-key="${charKey}">技能记录 ${skillCount}</button><button class="wx-filter-btn ${filter==='other'?'active':''}" data-filter="other" data-key="${charKey}">消耗品与材料 ${goodCount}</button></div><div class="wx-items-scroll">`;
+  let html=`<div class="wx-item-filter"><button class="wx-filter-btn ${filter==='all'?'active':''}" data-filter="all" data-key="${charKey}">全部 ${equipCount+skillCount+goodCount}</button><button class="wx-filter-btn ${filter==='equip'?'active':''}" data-filter="equip" data-key="${charKey}">装备 ${equipCount}</button><button class="wx-filter-btn ${filter==='skill'?'active':''}" data-filter="skill" data-key="${charKey}">能力记录 ${skillCount}</button><button class="wx-filter-btn ${filter==='other'?'active':''}" data-filter="other" data-key="${charKey}">消耗品与材料 ${goodCount}</button></div><div class="wx-items-scroll">`;
   const showEquip=filter==='all'||filter==='equip',showSkill=filter==='all'||filter==='skill',showGoods=filter==='all'||filter==='other';let any=false;
   if(showEquip){
     const worn=getWornMap();let rows='';
@@ -3389,9 +3231,9 @@ function buildItemsPanel(charKey,char){
   }
   if(showSkill){
     const rows=Object.entries(skills).map(([name,d])=>{
-      let meta=null;try{meta=window.parent?.WX_GET_KUNGFU?.(name)||null;}catch(e){}
+      const meta=getAbilityMeta(name);
       const cat=_abilityMeta(name).类别||d?.类别||meta?.类别||(typeof d==='string'?d:'技能'),desc=d?.描述||meta?.描述||'';
-      return `<div class="wx-book-row"><div class="wx-book-name">${name}</div><span class="wx-skill-cat">${cat}</span><button class="wx-book-btn" data-bookdetail="${name}">详情</button><button class="wx-book-btn" data-learnbook="${name}">掌握</button></div>${desc?`<div class="wx-good-sub">${desc}</div>`:''}`;
+      return `<div class="wx-book-row"><div class="wx-book-name">${name}</div><span class="wx-skill-cat">${cat}</span><button class="wx-book-btn" data-bookdetail="${name}">详情</button>${knownSet.has(name)?'<button class="wx-book-btn" disabled>已掌握</button>':`<button class="wx-book-btn" data-learnability="${name}">掌握</button>`}</div>${desc?`<div class="wx-good-sub">${desc}</div>`:''}`;
     }).join('');
     if(rows){html+=`<div class="wx-goods-list" style="margin-bottom:10px">${rows}</div>`;any=true;}else if(filter==='skill'){html+='<div class="wx-empty">尚无技能卷轴或能力记录</div>';any=true;}
   }
@@ -3408,51 +3250,113 @@ function buildItemsPanel(charKey,char){
   html+='</div>';return html;
 }
 
-function _getCustomKfList(){
-  try{const r=_wdLoad();if(!r.ok||!r.data)return [];const objs=r.data.kfObjs||[];return objs.filter(x=>x&&x['名字']);}catch(e){return [];}
+function _getCustomAbilityList(){
+  try {
+    const result = _abLoad();
+    if (!result.ok || !result.data) return [];
+    const objects = result.data.abilityObjects || [];
+    return objects.filter(item => item && item['名字']);
+  } catch (_) { return []; }
 }
 function _abilityMeta(name){
-  let d=null;try{d=window.parent?.WX_GET_KUNGFU?.(name)||null;}catch(e){}
-  const saved=_state?.技能?.[name]??_state?.武功?.[name],raw=d?.类别||saved||'战技';
-  const map={普通:'战技',绝学:'奥义',内功:'法术',轻功:'机动技艺',自创:'自创能力'};
-  return {...(d||{}),类别:(d?.来源==='自创能力'?'自创能力':(map[raw]||raw))};
+  const meta = getAbilityMeta(name) || {};
+  const stored = _state?.技能?.[name];
+  const category = meta.类别 || (typeof stored === 'string' ? stored : '') || '战技';
+  return { ...meta, 类别: category === '普通' ? '战技' : category };
 }
-function buildKungfuPanel(charKey,char){
-  const isPlayer=charKey==='player',learned=Array.isArray(char.领悟功法)?char.领悟功法:Object.keys(char.领悟功法||{});
-  const focused=char.主运内功||'',custom=isPlayer?_getCustomKfList():[];
-  const categories=['战技','法术','被动技能','职业能力','种族能力','生活技能','奥义','机动技艺','自创能力'],counts={};
-  categories.forEach(c=>counts[c]=0);learned.forEach(n=>{const c=_abilityMeta(n).类别;if(c in counts)counts[c]++;});
-  const badges=`<div class="wx-kungfu-limit">${categories.filter(c=>counts[c]).map(c=>`<span class="wx-kungfu-limit-item">${c} ${counts[c]}</span>`).join('')}<span class="wx-kungfu-limit-item">已掌握 ${learned.length} 项</span>${isPlayer?`<span class="wx-kungfu-limit-item">自创能力 ${custom.length}/3</span>`:''}</div>`;
+function getAbilityRange(meta){
+  const explicit = meta?.作用范围 || meta?.技能作用范围 || meta?.目标范围 || meta?.目标类型 || meta?.目标;
+  if (explicit && String(explicit).trim() && explicit !== '未注明') return String(explicit);
+  const effect = String(meta?.效果类型 || meta?.效果 || meta?.日常效果?.类型 || meta?.日常效果?.名称 || '');
+  if (/被动|自身|姿态|架势|防御架势|强化自身/i.test(effect)) return '自身';
+  if (/治疗|恢复|净化|护盾|增益|复活/i.test(effect)) return '我方单体（具体目标由效果决定）';
+  if (/群体|范围|全体|区域/i.test(effect)) return '范围目标（依技能描述判定）';
+  if (/召唤/i.test(effect)) return '召唤目标／指定区域';
+  return '单体目标（依技能描述判定）';
+}
+function isDailyActivatable(meta){
+  const effect = String(meta?.日常效果?.名称 || meta?.日常效果?.类型 || meta?.恢复效果?.名称 || meta?.恢复效果?.类型 || meta?.效果类型 || meta?.影响状态?.名称 || '');
+  return /生命恢复|恢复生命|治疗|回血|魔力恢复|恢复魔力|回内|体力恢复|恢复体力|护盾恢复|恢复护盾|状态恢复|净化|解除异常状态|清除状态/.test(effect);
+}
+function buildAbilityPanel(charKey,char){
+  const isPlayer=charKey==='player';
+  const learned=getKnownAbilities(char);
+  const focused=getFocusedAbility(char);
+  const custom=isPlayer?_getCustomAbilityList():[];
+  const validCategories=['战技','法术','被动技能','职业能力','种族能力','生活技能'];
+  const counts=Object.fromEntries(validCategories.map(category=>[category,0]));
+  learned.forEach(name=>{const category=_abilityMeta(name).类别;if(category in counts)counts[category]++;});
+  const badges=`<div class="wx-ability-limit">${validCategories.filter(category=>counts[category]).map(category=>`<span class="wx-ability-limit-item">${category} ${counts[category]}</span>`).join('')}<span class="wx-ability-limit-item">已掌握 ${learned.length} 项</span>${isPlayer?`<span class="wx-ability-limit-item">自创能力 ${custom.length}/3</span>`:''}</div>`;
   if(!learned.length&&!custom.length)return `${badges}<div class="wx-empty">尚未掌握战技、法术或职业能力</div>`;
   const normal=learned.map(name=>{
-    const d=_abilityMeta(name),cat=d.类别||'战技',opened=_expandedKungfu[charKey]?.[name]||false,isFocused=name===focused;
-    const canUse=!!(d.影响状态&&d.影响状态.名称&&d.影响状态.名称!=='无');
-    const _effect=d.效果类型||d.效果||'',_rawRange=d.作用范围||d.目标范围||d.目标类型||d.目标||'',range=_rawRange&&_rawRange!=='未注明'?_rawRange:(['治疗','护盾','净化','增益','魔力恢复','体力恢复'].includes(_effect)?'我方单体':(_effect==='被动'?'仅自身':'敌方单体')),mana=d.魔力消耗??d.消耗魔力??d.内力消耗??d.消耗内力??0;
-    const cooldown=Array.isArray(d.冷却)?d.冷却[0]:(d.冷却回合??0),req=d.职业要求||d.种族要求||d.专精要求||d.基本功要求||{};
-    const boosts=d.属性增幅||d.基本功和属性增幅||{};
-    return `<div class="wx-kungfu-item" data-kungfu="${name}" data-key="${charKey}"><div class="wx-kungfu-item-head"><div class="wx-kungfu-item-name">${name}${isFocused?'<span style="font-size:9px;color:var(--jade-l);margin-left:6px;border:1px solid var(--jade-glow);padding:1px 6px;border-radius:3px">当前专注</span>':''}</div><span class="wx-kungfu-cat">${cat}</span></div>
-      <div class="wx-kungfu-detail ${opened?'open':''}">${d.描述?`<div class="wx-kungfu-desc">${d.描述}</div>`:''}<div class="wx-kungfu-stats">
-        <div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">作用范围：</span><span class="wx-kungfu-stat-v">${range}</span></div>
-        <div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">魔力消耗：</span><span class="wx-kungfu-stat-v">${mana}</span></div>
-        <div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">冷却：</span><span class="wx-kungfu-stat-v">${cooldown}</span></div>
-        ${d.等级要求!=null?`<div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">等级要求：</span><span class="wx-kungfu-stat-v">${d.等级要求}</span></div>`:''}
-        ${Object.keys(req).length?`<div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">掌握条件：</span><span class="wx-kungfu-stat-v">${Object.entries(req).filter(([,v])=>v).map(([k,v])=>`${k} ≥ ${v}`).join('　')}</span></div>`:''}
-        ${Object.keys(boosts).length?`<div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">属性增幅：</span><span class="wx-kungfu-stat-v">${Object.entries(boosts).filter(([,v])=>v).map(([k,v])=>`${STAT_LABELS[k]||k} +${v}`).join('　')}</span></div>`:''}
-        ${d.影响状态?.名称&&d.影响状态.名称!=='无'?`<div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">附加效果：</span><span class="wx-kungfu-stat-v">${d.影响状态.名称}</span></div>`:''}
-      </div><div class="wx-kungfu-actions">${['法术','职业能力','被动技能','机动技艺'].includes(cat)?(isFocused?`<button class="wx-kungfu-act-btn forget" data-unsetmainkf="${name}" data-key="${charKey}">解除专注</button>`:`<button class="wx-kungfu-act-btn use" data-setmainkf="${name}" data-key="${charKey}">设为专注</button>`):''}${canUse?`<button class="wx-kungfu-act-btn use" data-usekungfu="${name}" data-key="${charKey}">启用</button>`:''}<button class="wx-kungfu-act-btn forget" data-forgetkungfu="${name}" data-key="${charKey}">遗忘</button></div></div></div>`;
+    const meta=_abilityMeta(name),category=validCategories.includes(meta.类别)?meta.类别:'战技';
+    const opened=_expandedAbility[charKey]?.[name]||false,isFocused=name===focused;
+    const range=getAbilityRange(meta);
+    const mana=meta.魔力消耗??meta.消耗魔力??0;
+    const stamina=meta.体力消耗??meta.消耗体力??0;
+    const cooldown=Array.isArray(meta.冷却)?meta.冷却[0]:(meta.冷却回合??0);
+    const requirement=meta.职业要求||meta.种族要求||meta.专精要求||{};
+    const boosts=meta.属性增幅||meta.基本功和属性增幅||{};
+    const focusable=!['被动技能','生活技能'].includes(category);
+    const activate=isDailyActivatable(meta);
+    return `<div class="wx-ability-item" data-ability="${name}" data-key="${charKey}">
+      <div class="wx-ability-item-head"><div class="wx-ability-item-name">${name}${isFocused?'<span class="wx-focus-tag">当前专注</span>':''}</div><span class="wx-ability-cat">${category}</span></div>
+      <div class="wx-ability-detail ${opened?'open':''}">
+        ${meta.描述?`<div class="wx-ability-desc">${meta.描述}</div>`:''}
+        <div class="wx-ability-stats">
+          <div class="wx-ability-stat"><span class="wx-ability-stat-k">作用范围：</span><span class="wx-ability-stat-v">${range}</span></div>
+          <div class="wx-ability-stat"><span class="wx-ability-stat-k">魔力消耗：</span><span class="wx-ability-stat-v">${mana}</span></div>
+          <div class="wx-ability-stat"><span class="wx-ability-stat-k">体力消耗：</span><span class="wx-ability-stat-v">${stamina}</span></div>
+          <div class="wx-ability-stat"><span class="wx-ability-stat-k">冷却：</span><span class="wx-ability-stat-v">${cooldown}</span></div>
+          ${meta.等级要求!=null?`<div class="wx-ability-stat"><span class="wx-ability-stat-k">等级要求：</span><span class="wx-ability-stat-v">${meta.等级要求}</span></div>`:''}
+          ${Object.keys(requirement).length?`<div class="wx-ability-stat"><span class="wx-ability-stat-k">掌握条件：</span><span class="wx-ability-stat-v">${Object.entries(requirement).filter(([,value])=>value).map(([key,value])=>`${key} ≥ ${value}`).join('　')}</span></div>`:''}
+          ${Object.keys(boosts).length?`<div class="wx-ability-stat"><span class="wx-ability-stat-k">属性增幅：</span><span class="wx-ability-stat-v">${Object.entries(boosts).filter(([,value])=>value).map(([key,value])=>`${STAT_LABELS[key]||key} +${value}`).join('　')}</span></div>`:''}
+          ${meta.影响状态?.名称&&meta.影响状态.名称!=='无'?`<div class="wx-ability-stat"><span class="wx-ability-stat-k">附加效果：</span><span class="wx-ability-stat-v">${meta.影响状态.名称}</span></div>`:''}
+        </div>
+        <div class="wx-ability-actions">
+          ${focusable?(isFocused?`<button class="wx-ability-act-btn forget" data-unsetfocus="${name}" data-key="${charKey}">解除专注</button>`:`<button class="wx-ability-act-btn use" data-setfocus="${name}" data-key="${charKey}">设为当前专注</button>`):''}
+          ${activate?`<button class="wx-ability-act-btn use" data-useability="${name}" data-key="${charKey}">启用</button>`:''}
+          <button class="wx-ability-act-btn forget" data-forgetability="${name}" data-key="${charKey}">遗忘</button>
+        </div>
+      </div>
+    </div>`;
   }).join('');
-  const customHtml=custom.map(kf=>{
-    const name=kf['名字'],opened=_expandedKungfu[charKey]?.[name]||false;
-    return `<div class="wx-kungfu-item" data-kungfu="${name}" data-key="${charKey}"><div class="wx-kungfu-item-head"><div class="wx-kungfu-item-name">${name}</div><span class="wx-kungfu-cat">自创能力</span></div><div class="wx-kungfu-detail ${opened?'open':''}"><div class="wx-kungfu-desc">${kf['描述']||''}</div><div class="wx-kungfu-stats"><div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">类型：</span><span class="wx-kungfu-stat-v">${kf['类型']||'自创能力'}</span></div><div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">魔力消耗：</span><span class="wx-kungfu-stat-v">${kf['消耗魔力']??kf['魔力消耗']??0}</span></div><div class="wx-kungfu-stat"><span class="wx-kungfu-stat-k">冷却：</span><span class="wx-kungfu-stat-v">${kf['冷却']?.[0]??0}</span></div></div><div class="wx-kungfu-actions"><button class="wx-kungfu-act-btn forget" data-forgetcustom="${name}" data-key="${charKey}">移除自创能力</button></div></div></div>`;
+  const customHtml=custom.map(ability=>{
+    const name=ability['名字'],opened=_expandedAbility[charKey]?.[name]||false;
+    const category=ability['类别']||'职业能力';
+    const range=getAbilityRange(ability);
+    return `<div class="wx-ability-item" data-ability="${name}" data-key="${charKey}"><div class="wx-ability-item-head"><div class="wx-ability-item-name">${name}</div><span class="wx-ability-cat">${category}</span></div>
+      <div class="wx-ability-detail ${opened?'open':''}"><div class="wx-ability-desc">${ability['描述']||''}</div>
+      <div class="wx-ability-stats"><div class="wx-ability-stat"><span class="wx-ability-stat-k">作用范围：</span><span class="wx-ability-stat-v">${range}</span></div>
+      <div class="wx-ability-stat"><span class="wx-ability-stat-k">魔力消耗：</span><span class="wx-ability-stat-v">${ability['魔力消耗']??ability['消耗魔力']??0}</span></div>
+      <div class="wx-ability-stat"><span class="wx-ability-stat-k">冷却：</span><span class="wx-ability-stat-v">${ability['冷却']?.[0]??0}</span></div></div>
+      <div class="wx-ability-actions"><button class="wx-ability-act-btn forget" data-forgetcustom="${name}" data-key="${charKey}">移除自创能力</button></div></div></div>`;
   }).join('');
-  return `${badges}<div class="wx-kungfu-list">${normal}${customHtml}</div>`;
+  return `${badges}<div class="wx-ability-list">${normal}${customHtml}</div>`;
+}
+// ── 新版 MVU 适配：防具、副手、消耗品与训练点，旧控制接口继续兼容。
+async function recordAbilityResearch(action, abilityName){
+  const name=String(abilityName||'').trim();
+  if(!name) throw new Error('能力名称为空');
+  return mutateLatestMvu(stat=>{
+    stat.技能=stat.技能||{};
+    if(action==='create') stat.技能[name]='职业能力';
+    if(action==='delete'){
+      const learned=getKnownAbilities(stat.玩家);
+      const stored=!!stat.玩家?.物品?.技能类?.[name];
+      if(!learned.includes(name)&&!stored) delete stat.技能[name];
+    }
+    stat.后台操作记录=stat.后台操作记录||{};
+    const id=Number(window.parent?.getLastMessageId?.());
+    const key=`${Number.isFinite(id)?id:'current'}楼操作记录`;
+    stat.后台操作记录[key]=[...(stat.后台操作记录[key]||[]),`${action==='create'?'创建':action==='delete'?'移除':'完善'}自创能力「${name}」`];
+  });
 }
 
-// ── 新版 MVU 适配：防具、副手、消耗品与训练点，旧控制接口继续兼容。
 async function mutateLatestMvu(mutator){
   const Mvu=window.parent?.Mvu;if(!Mvu)throw new Error('MVU 接口未加载');
   let msgId=null;
-  try{const lastId=getLastMessageId();if(lastId>=0){const msgs=getChatMessages(-1,{role:'assistant'});msgId=msgs?.[0]?.message_id??lastId;}}catch(e){}
+  try{const host=window.parent||window;const lastId=host.getLastMessageId?.();if(lastId>=0){const msgs=await host.getChatMessages?.(-1,{role:'assistant'});msgId=msgs?.[0]?.message_id??lastId;}}catch(e){}
   if(msgId==null)throw new Error('找不到当前 AI 楼层，请先生成一条回复');
   const data=await Mvu.getMvuData({type:'message',message_id:msgId});
   if(!data?.stat_data)throw new Error('当前楼层没有 MVU 数据');
@@ -3609,48 +3513,49 @@ function bindEvents(wrap, charKey, char, isPlayer) {
     btn.addEventListener('click', e=>{
       e.stopPropagation();
       const name=btn.dataset.bookdetail;
-      let kf=null; try{kf=window.parent.WX_GET_KUNGFU(name);}catch(e){}
-      if(!kf){showToast('技能库中未找到此能力');return;}
-      // ── 分组构建详情 HTML ──
-      let html='';
-      // 第一组：基本信息
-      html+='<div class="wx-kf-group">';
-      html+=`<div class="wx-kf-row"><span class="wx-kf-label">类别：</span>${_abilityMeta(name).类别||kf.类别||'战技'}</div>`;
-      if(kf.描述) html+=`<div class="wx-kf-row" style="font-size:11.5px;color:var(--text-dim);line-height:1.7">${kf.描述}</div>`;
-      html+=`<div class="wx-kf-row"><span class="wx-kf-label">作用范围：</span>${kf.作用范围||kf.目标范围||'未注明'}　<span class="wx-kf-label">魔力消耗：</span>${kf.魔力消耗??kf.消耗魔力??0}</div>`;
-      const baseEffect=Number(kf.基础效果值??kf.基础效果??0),hitRate=Number(kf.命中率??0);
-       html+=`<div class="wx-kf-row"><span class="wx-kf-label">基础效果：</span>${baseEffect<1&&baseEffect>0?Math.round(baseEffect*100)+'%':(baseEffect||'未注明')}　<span class="wx-kf-label">命中率：</span>${hitRate?Math.round(hitRate*100)+'%':'未注明'}</div>`;
-      const spread=Array.isArray(kf.伤害浮动)?kf.伤害浮动:(Array.isArray(kf.效果浮动)?kf.效果浮动:null),cooldown=Array.isArray(kf.冷却)?kf.冷却[0]:(kf.冷却回合??0);
-       html+=`<div class="wx-kf-row"><span class="wx-kf-label">效果强度浮动：</span>${spread?spread[0]+'~'+spread[1]:'未注明'}　<span class="wx-kf-label">冷却：</span>${cooldown}回合</div>`;
-      html+='</div>';
-      // 第二组：学习与专精要求
-      const req=Object.entries(kf.专精要求||kf.基本功要求||{}).filter(([,v])=>v);
-      html+='<div class="wx-kf-group">';
-      html+=`<div class="wx-kf-group-title">学习与专精要求</div>`;
-      html+=`<div class="wx-kf-row"><span class="wx-kf-label">等级要求：</span>${kf.等级要求??1}</div>`;
-      if(req.length) html+=`<div class="wx-kf-row"><span class="wx-kf-label">专精要求：</span>${req.map(([k,v])=>`${k}≥${v}`).join('　')}</div>`;
-      html+='</div>';
-      // 第三组：增幅与状态
-      const boost=Object.entries(kf.基本功和属性增幅||{}).filter(([,v])=>v);
-      const hasSt=kf.影响状态?.名称!=='无';
-      if(boost.length||hasSt){
-        html+='<div class="wx-kf-group">';
-        html+=`<div class="wx-kf-group-title">增幅与状态</div>`;
-        if(boost.length) html+=`<div class="wx-kf-row"><span class="wx-kf-label">增幅加成：</span>${boost.map(([k,v])=>`${k}+${v}`).join('　')}</div>`;
-        if(hasSt) html+=`<div class="wx-kf-row"><span class="wx-kf-label">状态附加：</span>${kf.影响状态.名称} | 成功率${Math.round(kf.影响状态.成功率*100)}%${kf.影响状态.数值?' | 效果'+(kf.影响状态.数值>0&&kf.影响状态.数值<1?Math.round(kf.影响状态.数值*100)+'%':kf.影响状态.数值):''} | 持续${kf.影响状态.影响回合===-1?'永久':kf.影响状态.影响回合+'回合'}</div>`;
+      const ability=getAbilityMeta(name);
+      if(!ability){showToast('能力库中未找到此项资料');return;}
+      const category=_abilityMeta(name).类别||ability.类别||'战技';
+      const baseEffect=Number(ability.基础效果值??ability.基础效果??0);
+      const hitRaw=Number(ability.命中率??0),hitRate=hitRaw>1?hitRaw/100:hitRaw;
+      const cooldown=Array.isArray(ability.冷却)?ability.冷却[0]:(ability.冷却回合??0);
+      const range=getAbilityRange(ability);
+      const requirements=Object.entries(ability.专精要求||{}).filter(([,value])=>value);
+      const boosts=Object.entries(ability.属性增幅||ability.基本功和属性增幅||{}).filter(([,value])=>value);
+      const status=ability.影响状态;
+      let html='<div class="wx-ability-meta-group">';
+      html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">类别：</span>${category}</div>`;
+      if(ability.描述) html+=`<div class="wx-ability-meta-row">${ability.描述}</div>`;
+      html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">作用范围：</span>${range}</div>`;
+      html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">魔力消耗：</span>${ability.魔力消耗??ability.消耗魔力??0}　<span class="wx-ability-meta-label">体力消耗：</span>${ability.体力消耗??ability.消耗体力??0}</div>`;
+      html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">基础效果：</span>${baseEffect<1&&baseEffect>0?Math.round(baseEffect*100)+'%':(baseEffect||'未注明')}　<span class="wx-ability-meta-label">命中率：</span>${hitRate?Math.round(hitRate*100)+'%':'未注明'}</div>`;
+      html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">冷却：</span>${cooldown} 回合</div></div>`;
+      if(ability.等级要求!=null||requirements.length){
+        html+='<div class="wx-ability-meta-group"><div class="wx-ability-meta-group-title">学习与专精要求</div>';
+        html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">等级要求：</span>${ability.等级要求??1}</div>`;
+        if(requirements.length) html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">专精要求：</span>${requirements.map(([key,value])=>`${key} ≥ ${value}`).join('　')}</div>`;
         html+='</div>';
       }
-      showModal({title:`「${name}」详情`,text:html,actions:[{label:'关闭',cls:''}]});
+      if(boosts.length||(status&&status.名称&&status.名称!=='无')){
+        html+='<div class="wx-ability-meta-group"><div class="wx-ability-meta-group-title">增幅与附加效果</div>';
+        if(boosts.length) html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">属性增幅：</span>${boosts.map(([key,value])=>`${STAT_LABELS[key]||key} +${value}`).join('　')}</div>`;
+        if(status&&status.名称&&status.名称!=='无'){
+          const chance=Number(status.成功率??0),chancePct=chance>1?chance:chance*100;
+          html+=`<div class="wx-ability-meta-row"><span class="wx-ability-meta-label">附加效果：</span>${status.名称} · 成功率 ${chancePct}% · 持续 ${status.影响回合===-1?'永久':(status.影响回合??0)+' 回合'}</div>`;
+        }
+        html+='</div>';
+      }
+      showModal({title:`「${name}」能力详情`,text:html,actions:[{label:'关闭',cls:''}]});
     });
   });
   // 学习能力
-  wrap.querySelectorAll('[data-learnbook]').forEach(btn=>{
+  wrap.querySelectorAll('[data-learnability]').forEach(btn=>{
     btn.addEventListener('click', async e=>{
       e.stopPropagation();
-      const bookName=btn.dataset.learnbook, targets=buildTargets();
-      if(targets.length===1) await doLearnKungfu(bookName,'player');
+      const bookName=btn.dataset.learnability, targets=buildTargets();
+      if(targets.length===1) await doLearnAbility(bookName,'player');
       else showModal({title:'学习能力',text:`「${bookName}」由谁来学习？`,
-        actions:targets.map(t=>({label:t.label,cls:'confirm',cb:()=>doLearnKungfu(bookName,t.key)})).concat([{label:'取消',cls:''}])});
+        actions:targets.map(t=>({label:t.label,cls:'confirm',cb:()=>doLearnAbility(bookName,t.key)})).concat([{label:'取消',cls:''}])});
     });
   });
   // 使用物品
@@ -3684,54 +3589,54 @@ function bindEvents(wrap, charKey, char, isPlayer) {
           document.getElementById('wx-qty-inc')?.addEventListener('click',e=>{e.stopPropagation();if(inp)inp.value=Math.min(maxQty,(parseInt(inp.value)||1)+1);});
         },0);
       } else {
-        const suffix=category==='武功类'?'技能记录':'';
+        const suffix=category==='技能类'?'能力记录':'';
         showModal({title:'丢弃物品',text:`确定丢弃「${itemName}」${suffix}？`,
           actions:[{label:'丢弃',cls:'danger',cb:()=>doDiscardItem(itemName,category,1)},{label:'取消',cls:''}]});
       }
     });
   });
-  // 武功展开/折叠
-  wrap.querySelectorAll('[data-kungfu]').forEach(item=>{
+  // 能力详情展开/折叠
+  wrap.querySelectorAll('[data-ability]').forEach(item=>{
     item.addEventListener('click', e=>{
       // 不在按钮上触发折叠
-      if(e.target.closest('.wx-kungfu-act-btn')) return;
+      if(e.target.closest('.wx-ability-act-btn')) return;
       e.stopPropagation();
-      const name=item.dataset.kungfu;
-      if(!_expandedKungfu[charKey]) _expandedKungfu[charKey]={};
-      _expandedKungfu[charKey][name]=!_expandedKungfu[charKey][name];
-      item.querySelector('.wx-kungfu-detail')?.classList.toggle('open',_expandedKungfu[charKey][name]);
+      const name=item.dataset.ability;
+      if(!_expandedAbility[charKey]) _expandedAbility[charKey]={};
+      _expandedAbility[charKey][name]=!_expandedAbility[charKey][name];
+      item.querySelector('.wx-ability-detail')?.classList.toggle('open',_expandedAbility[charKey][name]);
     });
   });
   // 能力详情按钮
-  // 设为专注内功
-  wrap.querySelectorAll('[data-setmainkf]').forEach(btn=>{
+  // 设置当前专注能力
+  wrap.querySelectorAll('[data-setfocus]').forEach(btn=>{
     btn.addEventListener('click', async e=>{
       e.stopPropagation();
-      const name=btn.dataset.setmainkf, ck=btn.dataset.key;
-      const res=await callParent('WX_SET_MAIN_KUNGFU',{charKey:ck,kungfuName:name});
-      if(res?.ok){showToast(`已将「${name}」设为专注内功`);await loadState();refreshCard(ck);}
+      const name=btn.dataset.setfocus, ck=btn.dataset.key;
+      const res=await callParent('WX_SET_FOCUS_ABILITY',{charKey:ck,abilityName:name});
+      if(res?.ok){showToast(`已将「${name}」设为当前专注能力`);await loadState();refreshCard(ck);}
       else showToast(res?.msg||'设置失败');
     });
   });
-  // 解除专注内功
-  wrap.querySelectorAll('[data-unsetmainkf]').forEach(btn=>{
+  // 解除当前专注能力
+  wrap.querySelectorAll('[data-unsetfocus]').forEach(btn=>{
     btn.addEventListener('click', async e=>{
       e.stopPropagation();
-      const name=btn.dataset.unsetmainkf, ck=btn.dataset.key;
-      const res=await callParent('WX_SET_MAIN_KUNGFU',{charKey:ck,kungfuName:''});
-      if(res?.ok){showToast(`已解除专注内功`);await loadState();refreshCard(ck);}
+      const name=btn.dataset.unsetfocus, ck=btn.dataset.key;
+      const res=await callParent('WX_SET_FOCUS_ABILITY',{charKey:ck,abilityName:''});
+      if(res?.ok){showToast(`已解除当前专注`);await loadState();refreshCard(ck);}
       else showToast(res?.msg||'操作失败');
     });
   });
-  // 武功遗忘
-  wrap.querySelectorAll('[data-forgetkungfu]').forEach(btn=>{
+  // 遗忘已掌握能力
+  wrap.querySelectorAll('[data-forgetability]').forEach(btn=>{
     btn.addEventListener('click', e=>{
       e.stopPropagation();
-      const kungfuName=btn.dataset.forgetkungfu, ck=btn.dataset.key;
-      showModal({title:'遗忘能力',text:`确定遗忘「${kungfuName}」？此操作不可恢复。`,
+      const abilityName=btn.dataset.forgetability, ck=btn.dataset.key;
+      showModal({title:'遗忘能力',text:`确定遗忘「${abilityName}」？此操作不可恢复。`,
         actions:[{label:'遗忘',cls:'danger',cb:async()=>{
-          const res=await callParent('WX_FORGET_KUNGFU',{kungfuName,charKey:ck});
-          if(res?.ok){showToast(`已遗忘「${kungfuName}」`);await loadState();renderParty();}
+          const res=await callParent('WX_FORGET_ABILITY',{abilityName,charKey:ck});
+          if(res?.ok){showToast(`已遗忘「${abilityName}」`);await loadState();renderParty();}
           else showToast(res?.msg||'遗忘失败');
         }},{label:'取消',cls:''}]});
     });
@@ -3740,24 +3645,24 @@ function bindEvents(wrap, charKey, char, isPlayer) {
   wrap.querySelectorAll('[data-forgetcustom]').forEach(btn=>{
     btn.addEventListener('click', e=>{
       e.stopPropagation();
-      const kungfuName=btn.dataset.forgetcustom;
-      showModal({title:'遗忘自创能力',text:'自创能力的管理请在能力构筑面板中操作。是否打开能力构筑面板？',
-        actions:[{label:'打开能力构筑',cls:'confirm',cb:()=>{openWdPanel();}},{label:'取消',cls:''}]});
+      const abilityName=btn.dataset.forgetcustom;
+      showModal({title:'遗忘自创能力',text:'自创能力请在能力构筑面板中管理。是否打开能力构筑面板？',
+        actions:[{label:'打开能力构筑',cls:'confirm',cb:()=>{openAbilityBuilderPanel();}},{label:'取消',cls:''}]});
     });
   });
-  // 技能日常使用（生命/魔力恢复）
-  wrap.querySelectorAll('[data-usekungfu]').forEach(btn=>{
+  // 能力日常使用（生命/魔力恢复）
+  wrap.querySelectorAll('[data-useability]').forEach(btn=>{
     btn.addEventListener('click', e=>{
       e.stopPropagation();
-      const kungfuName=btn.dataset.usekungfu, ck=btn.dataset.key;
+      const abilityName=btn.dataset.useability, ck=btn.dataset.key;
       const targets=buildTargets();
       const doUse=async(targetKey)=>{
-        const res=await callParent('WX_USE_KUNGFU_DAILY',{kungfuName,charKey:ck,targetKey});
+        const res=await callParent('WX_ACTIVATE_ABILITY',{abilityName,charKey:ck,targetKey});
         if(res?.ok){showToast(res.msg);await loadState();renderParty();}
         else showToast(res?.msg||'使用失败');
       };
       if(targets.length===1) doUse('player');
-      else showModal({title:'使用能力',text:`「${kungfuName}」由谁使用？`,
+      else showModal({title:'使用能力',text:`「${abilityName}」由谁使用？`,
         actions:targets.map(t=>({label:t.label,cls:'confirm',cb:()=>doUse(t.key)})).concat([{label:'取消',cls:''}])});
     });
   });
@@ -3789,7 +3694,7 @@ function showSwapModal(slot, charKey, currentName, candidates, char) {
   const wornMap=getWornMap();
   const items=_state.玩家?.物品||{};
   const currentData=slot==='weapon'?(items.主武器类||{})[currentName]:(items.饰品类||{})[currentName];
-  const COMPARE_KEYS=['力量','速度','防御力','内功修为','身法','血量值','内力值'];
+  const COMPARE_KEYS=['力量','速度','防御力',ABILITY_SCHEMA_FIELDS.magicControl,'身法','血量值','魔力值'];
 
   function buildCompareHtml(curData, newData, newName) {
     const curBonus=curData?.增幅效果||{};
@@ -3802,7 +3707,7 @@ function showSwapModal(slot, charKey, currentName, candidates, char) {
       const diffCls=diff>0?'up':diff<0?'down':'same';
       const diffTxt=diff>0?`↑${diff}`:diff<0?`↓${Math.abs(diff)}`:'—';
       rows+=`<div class="wx-compare-row">
-        <span class="wx-compare-key">${k}</span>
+        <span class="wx-compare-key">${STAT_LABELS[k]||({'血量值':'生命上限','魔力值':'魔力上限'}[k]||k)}</span>
         <span class="wx-compare-val">${nv} <span class="wx-compare-diff ${diffCls}">${diffTxt}</span></span>
       </div>`;
     });
@@ -3876,9 +3781,9 @@ function buildTargets() {
   Object.entries(_state?.我方队友||{}).forEach(([k,c])=>t.push({label:c.基础信息?.姓名||k,key:k}));
   return t;
 }
-async function doLearnKungfu(bookName,charKey){ const res=await callParent('WX_LEARN_KUNGFU',{bookName,charKey}); if(res?.ok){showToast(`「${bookName}」已领悟`);await loadState();renderParty();}else showToast(res?.msg||'学习失败'); }
+async function doLearnAbility(bookName,charKey){ const res=await callParent('WX_LEARN_ABILITY',{abilityName:bookName,charKey}); if(res?.ok){showToast(`「${bookName}」已掌握`);await loadState();renderParty();}else showToast(res?.msg||'学习失败'); }
 async function doUseItem(itemName,targetKey){ const res=await callParent('WX_ITEM_OP',{op:'use',itemName,count:1,targetKey}); if(res?.ok){showToast(res.msg||'使用成功');await loadState();renderParty();}else showToast(res?.msg||'使用失败'); }
-async function doDiscardItem(itemName,category='其他类',count=1){ const suffix=category==='武功类'?'技能记录':''; const res=await callParent('WX_ITEM_OP',{op:'discard',itemName,count,category}); if(res?.ok){showToast(`已丢弃「${itemName}」${suffix}×${count}`);await loadState();renderParty();}else showToast(res?.msg||'丢弃失败'); }
+async function doDiscardItem(itemName,category='其他类',count=1){ const suffix=category==='技能类'?'能力记录':''; const res=await callParent('WX_ITEM_OP',{op:'discard',itemName,count,category}); if(res?.ok){showToast(`已丢弃「${itemName}」${suffix}×${count}`);await loadState();renderParty();}else showToast(res?.msg||'丢弃失败'); }
 
 // ══════════════════════════════════════════════
 //  全局属性tooltip（延迟到DOM ready）
@@ -3981,17 +3886,7 @@ if(typeof eventOn==='function'&&typeof tavern_events!=='undefined'){
 }
 loadContent();
 
-// ── 版本检查：有新版本时金钱区域闪烁 ──
-(async function(){
-  try{
-    var localVer=JSON.parse(localStorage.getItem('wx_versions')||'{}');
-    var remoteVer=await fetch('https://raw.githubusercontent.com/bibilabu2026/tswx/main/version.json?t='+Date.now()).then(function(r){return r.json();});
-    var keys=['控制脚本','日常ui','战斗ui','开场ui'];
-    var hasNew=false;
-    for(var i=0;i<keys.length;i++){if((localVer[keys[i]]||'')!==(remoteVer[keys[i]]||'')){hasNew=true;break;}}
-    if(hasNew){var el=document.querySelector('.wx-money');if(el)el.classList.add('has-update');}
-  }catch(e){}
-})();
+// ── 本地版本管理：仅显示脚本缓存状态，不自动拉取远程脚本。 ──
 
 // ── 行动选项模式切换 ──
 (function(){
